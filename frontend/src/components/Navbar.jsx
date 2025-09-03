@@ -1,101 +1,184 @@
-import { Link, NavLink } from "react-router-dom"
+import { useState, useRef, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaCaretDown, FaBars, FaTimes } from "react-icons/fa";
 
 const Navbar = () => {
+    const [openMenu, setOpenMenu] = useState(null);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const navRef = useRef(null);
+
+    // Toggle dropdown menu
+    const toggleMenu = (menu) => {
+        setOpenMenu(openMenu === menu ? null : menu);
+    };
+
+    // Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (navRef.current && !navRef.current.contains(event.target)) {
+                setOpenMenu(null);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    // Reusable Dropdown Component
+    const Dropdown = ({ menuKey, title, links }) => (
+        <li className="relative cursor-pointer">
+            <div
+                className="flex items-center gap-1"
+                onClick={() => toggleMenu(menuKey)}
+            >
+                <NavLink
+                    to={`/${menuKey}`}
+                    className={({ isActive }) =>
+                        `${isActive ? "border-b-2 border-red-500" : "text-black"}`
+                    }
+                >
+                    {title}
+                </NavLink>
+                <FaCaretDown className="text-gray-600" />
+            </div>
+            {openMenu === menuKey && (
+                <ul className="absolute bg-white shadow-lg rounded-md mt-2 w-44 p-2 z-50">
+                    {links.map((link) => (
+                        <li key={link.to}>
+                            <Link
+                                to={link.to}
+                                className="block px-3 py-1 hover:bg-gray-100"
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </li>
+    );
+
     return (
-        <div className="bg-white shadow-2xl py-3">
-            <div className="max-w-6xl mx-auto flex justify-between items-center">
-
+        <div className="bg-white shadow-md py-3">
+            <div className="max-w-6xl mx-auto flex justify-between items-center px-4">
                 {/* Logo */}
-                <div className="flex gap-7 items-center">
-                    <Link to={"/"}> <h1 className="text-3xl font-bold">HMS</h1></Link>
+                <Link to="/">
+                    <h1 className="text-3xl font-bold">HMS</h1>
+                </Link>
 
-                </div>
+                {/* Hamburger button (mobile only) */}
+                <button
+                    className="md:hidden text-2xl"
+                    onClick={() => setMobileOpen(!mobileOpen)}
+                >
+                    {mobileOpen ? <FaTimes /> : <FaBars />}
+                </button>
 
-                <nav className="">
-
+                {/* Desktop Navigation */}
+                <nav ref={navRef} className="hidden md:block">
                     <ul className="flex gap-7 items-center font-semibold text-sm">
-                        <NavLink to={"/dashboard"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Dashboard</li></NavLink>
-                        <NavLink to={"/doctor"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Doctor</li></NavLink>
-                        <NavLink to={"/patient"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Patient</li></NavLink>
-                        <NavLink to={"/appointment"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Appointment</li></NavLink>
-                        <NavLink to={"/lab"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Lab</li></NavLink>
-                        <NavLink to={"/pharmacy"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Pharmacy</li></NavLink>
+                        <Dropdown
+                            menuKey="dashboard"
+                            title="Dashboard"
+                            links={[
+                                { to: "/dashboard/overview", label: "Overview" },
+                                { to: "/dashboard/reports", label: "Reports" },
+                                { to: "/dashboard/settings", label: "Settings" },
+                            ]}
+                        />
+                        <Dropdown
+                            menuKey="doctor"
+                            title="Doctor"
+                            links={[
+                                { to: "/doctor/list", label: "Doctor List" },
+                                { to: "/doctor/schedule", label: "Schedule" },
+                                { to: "/doctor/specializations", label: "Specializations" },
+                            ]}
+                        />
+                        <Dropdown
+                            menuKey="patient"
+                            title="Patient"
+                            links={[
+                                { to: "/patient/list", label: "Patient List" },
+                                { to: "/patient/admissions", label: "Admissions" },
+                                { to: "/patient/history", label: "Medical History" },
+                            ]}
+                        />
+                        <Dropdown
+                            menuKey="appointment"
+                            title="Appointment"
+                            links={[
+                                { to: "/appointment/new", label: "New Appointment" },
+                                { to: "/appointment/upcoming", label: "Upcoming" },
+                                { to: "/appointment/history", label: "History" },
+                            ]}
+                        />
+                        <Dropdown
+                            menuKey="lab"
+                            title="Lab"
+                            links={[
+                                { to: "/lab/tests", label: "Lab Tests" },
+                                { to: "/lab/results", label: "Results" },
+                                { to: "/lab/requests", label: "Requests" },
+                            ]}
+                        />
+                        <Dropdown
+                            menuKey="pharmacy"
+                            title="Pharmacy"
+                            links={[
+                                { to: "/pharmacy/inventory", label: "Inventory" },
+                                { to: "/pharmacy/orders", label: "Orders" },
+                                { to: "/pharmacy/billing", label: "Billing" },
+                            ]}
+                        />
+                    </ul>
+                </nav>
+
+                {/* Login Button (desktop only) */}
+                <div className="hidden md:block">
+                    <Link
+                        to="/login"
+                        className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition"
+                    >
+                        Login
+                    </Link>
+                </div>
+            </div>
+
+            {/* Mobile Menu */}
+            {mobileOpen && (
+                <div className="md:hidden bg-gray-50 px-4 py-4 space-y-4">
+                    <ul className="flex flex-col gap-4 font-semibold text-sm">
+                        <li>
+                            <NavLink to="/dashboard" className="block">Dashboard</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/doctor" className="block">Doctor</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/patient" className="block">Patient</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/appointment" className="block">Appointment</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/lab" className="block">Lab</NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/pharmacy" className="block">Pharmacy</NavLink>
+                        </li>
                     </ul>
 
-                </nav>
-            </div>
+                    {/* Mobile Login Button */}
+                    <Link
+                        to="/login"
+                        className="block w-full text-center mt-3 px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition"
+                    >
+                        Login
+                    </Link>
+                </div>
+            )}
         </div>
-    )
-}
-export default Navbar
+    );
+};
 
-
-
-// import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
-// import { useState } from "react";
-// import { BiMapPin } from "react-icons/bi";
-// import { CgClose } from "react-icons/cg";
-// import { FaCaretDown } from "react-icons/fa";
-// import { IoCartOutline } from "react-icons/io5";
-// import { Link, NavLink } from "react-router-dom"
-
-// const Navbar = ({ location, getLocation, openDropDown, setOpenDropDown }) => {
-
-
-//     const toggleDropDown = () => {
-//         setOpenDropDown(!openDropDown)
-//     }
-
-//     return (
-//         <div className="bg-white shadow-2xl py-3">
-//             <div className="max-w-6xl mx-auto flex justify-between items-center">
-
-//                 {/* Logo */}
-//                 <div className="flex gap-7 items-center">
-//                     <Link to={"/"}> <h1 className="text-3xl font-bold"><span className="font-serif text-red-500">S</span>hop</h1></Link>
-//                     <div className="flex gap-1 cursor-pointer text-gray-600 items-center">
-//                         <BiMapPin className="text-red-500" />
-//                         <span className="font-semibold">{location ? <div className="-space-y-2">
-//                             <p>{location.county}</p>
-//                             <p>{location.state}</p>
-//                         </div> : "Add Address"}</span>
-//                         <FaCaretDown onClick={toggleDropDown} />
-//                     </div>
-//                     {
-//                         openDropDown ? <div className="w-[250px] h-max shadow-2xl z-50 bg-white fixed top-16 left-120 border-2 p-5 border-gray-100 rounded-md">
-//                             <h1 className="font-semibold mb-4 text-xl flex justify-between">
-//                                 Change Location <span onClick={toggleDropDown}><CgClose /></span>
-//                             </h1>
-//                             <button onClick={getLocation} className="bg-red-500 px-1 py-3 text-white rounded-md cursor-pointer hover:bg-red-300">Detect my location</button>
-//                         </div> : null
-//                     }
-//                 </div>
-
-//                 {/* Menu Items */}
-
-//                 <nav className="flex gap-7 items-center">
-//                     <ul className="flex gap-7 items-center font-semibold text-xl">
-//                         <NavLink to={"/"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Home</li></NavLink>
-//                         <NavLink to={"/products"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Product</li></NavLink>
-//                         <NavLink to={"/about"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>About</li></NavLink>
-//                         <NavLink to={"/contact"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Contact</li></NavLink>
-//                     </ul>
-//                     <Link to={"/cart"} className="relative">
-//                         <IoCartOutline className="w-7 h-7" />
-//                         <span className="bg-red-500 px-2 rounded-full absolute -top-3 -right-3 text-white">0</span>
-//                     </Link>
-
-//                     <div>
-//                         <SignedOut>
-//                             <SignInButton className="bg-gray-700 text-white rounded-md px-3 py-1 cursor-pointer" />
-//                         </SignedOut>
-//                         <SignedIn>
-//                             <UserButton />
-//                         </SignedIn>
-//                     </div>
-//                 </nav>
-//             </div>
-//         </div >
-//     )
-// }
-// export default Navbar;
+export default Navbar;

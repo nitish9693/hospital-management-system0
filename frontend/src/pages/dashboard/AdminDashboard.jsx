@@ -1,6 +1,10 @@
+import Layout from "../../components/Layout"
+
 const AdminDashboard = () => {
     return (
-        <div>AdminDashboard</div>
+        <Layout>
+            <div>AdminDashboard</div>
+        </Layout>
     )
 }
 export default AdminDashboard

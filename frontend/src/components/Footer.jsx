@@ -9,9 +9,9 @@ const Footer = () => {
     };
 
     return (
-        <footer className="bg-gray-900 text-gray-300 pt-10 pb-6">
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
-
+        <footer className="bg-gray-900 text-gray-300 pt-10 pb-6 w-full">
+            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+                {/* Company Info */}
                 <div>
                     <Link to={"/"}>
                         <h1 className="text-white text-3xl font-bold">🏥 HMS</h1>
@@ -24,32 +24,87 @@ const Footer = () => {
                     <p className="text-sm">Phone: (123) 451-6465</p>
                 </div>
 
-
+                {/* Quick Links */}
                 <div>
-                    <h3 className="text-xl font-semibold mb-3">Quick Links</h3>
+                    <h3 className="text-lg font-semibold mb-3">Quick Links</h3>
                     <ul className="space-y-2 text-sm">
-                        <li><Link to="/contact" className="hover:text-blue-400 transition">Contact Us</Link></li>
-                        <li><Link to="/faq" className="hover:text-blue-400 transition">FAQ</Link></li>
-                        <li><Link to="/appointments" className="hover:text-blue-400 transition">Appointments</Link></li>
-                        <li><Link to="/reports" className="hover:text-blue-400 transition">Reports</Link></li>
-                        <li><Link to="/support" className="hover:text-blue-400 transition">Support</Link></li>
+                        <li>
+                            <Link to="/contact" className="hover:text-blue-400 transition">
+                                Contact Us
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/faq" className="hover:text-blue-400 transition">
+                                FAQ
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                to="/appointments"
+                                className="hover:text-blue-400 transition"
+                            >
+                                Appointments
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/reports" className="hover:text-blue-400 transition">
+                                Reports
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/support" className="hover:text-blue-400 transition">
+                                Support
+                            </Link>
+                        </li>
                     </ul>
                 </div>
 
-
+                {/* Social Media */}
                 <div>
-                    <h3 className="text-xl font-semibold mb-3">Follow Us</h3>
+                    <h3 className="text-lg font-semibold mb-3">Follow Us</h3>
                     <div className="flex space-x-5 text-2xl">
-                        <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-blue-400 transition"><FaFacebook /></a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-pink-400 transition"><BsInstagram /></a>
-                        <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-red-500 transition"><BsYoutube /></a>
-                        <a href="https://x.com/" target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-sky-400 transition"><BsX /></a>
+                        <a
+                            href="https://www.facebook.com/"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Facebook"
+                            className="hover:text-blue-400 transition"
+                        >
+                            <FaFacebook />
+                        </a>
+                        <a
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Instagram"
+                            className="hover:text-pink-400 transition"
+                        >
+                            <BsInstagram />
+                        </a>
+                        <a
+                            href="https://www.youtube.com/"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="YouTube"
+                            className="hover:text-red-500 transition"
+                        >
+                            <BsYoutube />
+                        </a>
+                        <a
+                            href="https://x.com/"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Twitter"
+                            className="hover:text-sky-400 transition"
+                        >
+                            <BsX />
+                        </a>
                     </div>
                 </div>
 
-
+                {/* Newsletter */}
                 <div>
-                    <h3 className="text-xl font-semibold mb-3">Stay Updated</h3>
+                    <h3 className="text-lg font-semibold mb-3">Stay Updated</h3>
                     <p className="text-sm mb-4">
                         Subscribe to get health tips, reports, and patient care updates.
                     </p>
@@ -82,7 +137,7 @@ const Footer = () => {
                 </div>
             </div>
 
-
+            {/* Copyright */}
             <div className="mt-10 border-t border-gray-700 pt-4 text-center text-sm text-gray-400">
                 <p>
                     &copy; {new Date().getFullYear()}{" "}
