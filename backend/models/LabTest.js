@@ -3,27 +3,20 @@ const mongoose = require("mongoose");
 const labTestSchema = new mongoose.Schema(
   {
     patient: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", 
-      required: true,
+      type: String
     },
     lab_staff: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
+      type: String
     },
     test_name: {
-      type: String,
-      required: true,
+      type: String
     },
     result: {
-      type: String,
-      default: "",
+      type: String
     },
     status: {
       type: String,
-      enum: ["pending", "completed"],
-      default: "pending",
+      enum: ["pending", "completed"]
     },
   },
   {
@@ -31,4 +24,6 @@ const labTestSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("LabTest", labTestSchema);
+const LabTest = mongoose.model("LabTest", labTestSchema);
+
+module.exports = LabTest;

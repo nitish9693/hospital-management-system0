@@ -3,32 +3,27 @@ const mongoose = require("mongoose");
 const pharmacySchema = new mongoose.Schema(
   {
     patient: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", 
-      required: true,
+      type: String
     },
     pharmacy_staff: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
+      type: String
     },
     medicine_name: {
-      type: String,
-      required: true,
+      type: String
     },
     quantity: {
-      type: Number,
-      default: 1,
+      type: Number
     },
     status: {
       type: String,
-      enum: ["dispensed", "pending"],
-      default: "pending",
-    },
+      enum: ["dispensed", "pending"]
+    }
   },
   {
     timestamps: true, 
   }
 );
 
-module.exports = mongoose.model("Pharmacy", pharmacySchema);
+const Pharmacy = mongoose.model("Pharmacy", pharmacySchema);
+
+module.exports = Pharmacy;

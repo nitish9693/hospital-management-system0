@@ -3,23 +3,17 @@ const mongoose = require("mongoose");
 const billSchema = new mongoose.Schema(
   {
     patient: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", 
-      required: true,
+      type: String
     },
     appointment: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Appointment", 
-      default: null, 
+      type: String
     },
     total_amount: {
-      type: Number,
-      required: true,
+      type: Number
     },
     paid_status: {
       type: String,
-      enum: ["paid", "unpaid", "partial"],
-      default: "unpaid",
+      enum: ["paid", "unpaid", "partial"]
     },
   },
   {
@@ -27,4 +21,6 @@ const billSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Bill", billSchema);
+const Bills = mongoose.model("Bill", billSchema);
+
+module.exports = Bills;

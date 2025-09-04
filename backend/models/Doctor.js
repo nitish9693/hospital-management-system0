@@ -2,15 +2,11 @@ const mongoose = require("mongoose");
 
 const doctorSchema = new mongoose.Schema(
   {
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
+    doctor: {
+      type: String
     },
     specialization: {
-      type: String,
-      required: true,
-      trim: true,
+      type: String
     },
     contact_number: {
       type: String,
@@ -21,4 +17,6 @@ const doctorSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Doctor", doctorSchema);
+const Doctor = mongoose.model("Doctor", doctorSchema);
+
+module.exports = Doctor;

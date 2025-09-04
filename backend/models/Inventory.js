@@ -3,18 +3,13 @@ const mongoose = require("mongoose");
 const inventorySchema = new mongoose.Schema(
   {
     item_name: {
-      type: String,
-      required: true,
-      trim: true,
+      type: String
     },
     quantity: {
-      type: Number,
-      default: 0,
-      min: 0,
+      type: Number
     },
     location: {
-      type: String,
-      trim: true,
+      type: String
     },
   },
   {
@@ -22,4 +17,6 @@ const inventorySchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Inventory", inventorySchema);
+const Inventory = mongoose.model("Inventory", inventorySchema);
+
+module.exports = Inventory;
