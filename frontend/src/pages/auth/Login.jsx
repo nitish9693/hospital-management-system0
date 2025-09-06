@@ -1,44 +1,65 @@
 import { useState } from "react";
 import Layout from "./../../components/Layout";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useAuth } from "../../components/context/Auth";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const { auth, setAuth } = useAuth();
     const navigate = useNavigate();
 
-    // form submit function
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
+
         try {
             const res = await axios.post(
-                // "https://deepak-lfxu.onrender.com/api/v1/auth/login",
+                "https://dummy-hms-api.com/api/v1/auth/login",
                 { email, password }
             );
 
             if (res.data.success) {
                 toast.success(res.data.message);
 
-                // Save token & user in localStorage (for auth)
-                localStorage.setItem("auth", JSON.stringify(res.data));
 
-                // Navigate based on role
-                if (res.data.user.role === "admin") {
-                    navigate("/admin/dashboard");
-                } else {
-                    navigate("/");
+                localStorage.setItem("token", res.data.token);
+                localStorage.setItem("user", JSON.stringify(res.data.user));
+
+                setAuth({ token: res.data.token, user: res.data.user });
+
+                switch (res.data.user.role) {
+                    case "admin":
+                        navigate("/admin/dashboard");
+                        break;
+                    case "doctor":
+                        navigate("/doctor/dashboard");
+                        break;
+                    case "patient":
+                        navigate("/patient/dashboard");
+                        break;
+                    default:
+                        navigate("/login");
                 }
             } else {
                 toast.error(res.data.message);
             }
         } catch (error) {
-            console.log(error);
-            toast.error("Invalid credentials, please try again.");
+            console.error(error);
+            toast.error(error.response?.data?.message || "Login failed. Please check your credentials.");
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
         <Layout title="Login - HMS">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
                 <div className="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
                     <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
@@ -46,7 +67,6 @@ function Login() {
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        {/* Email */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Email
@@ -62,7 +82,6 @@ function Login() {
                             />
                         </div>
 
-                        {/* Password */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Password
@@ -77,16 +96,16 @@ function Login() {
                             />
                         </div>
 
-                        {/* Submit Button */}
                         <button
                             type="submit"
-                            className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-200"
+                            disabled={loading}
+                            className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
+                                }`}
                         >
-                            Login
+                            {loading ? "Logging in..." : "Login"}
                         </button>
                     </form>
 
-                    {/* Extra links */}
                     <div className="text-center mt-4 text-sm text-gray-600">
                         <p>
                             Don’t have an account?{" "}
