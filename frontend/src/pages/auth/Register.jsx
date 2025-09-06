@@ -1,6 +1,9 @@
 import { useState } from "react";
 import Layout from "./../../components/Layout";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function Register() {
     const [name, setName] = useState("");
@@ -8,31 +11,66 @@ function Register() {
     const [password, setPassword] = useState("");
     const [phone, setPhone] = useState("");
     const [role, setRole] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
 
     // form submit
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         try {
             const res = await axios.post(
-                "https://deepak-lfxu.onrender.com/api/v1/auth/register", // ✅ update API
+                "https://dummy-hms-api.com/api/v1/auth/register",
                 { name, email, password, phone, role }
             );
+
             if (res.data.success) {
                 toast.success(res.data.message);
-                navigate("/login");
+
+
+                switch (role) {
+                    case "admin":
+                        navigate("/admin/dashboard");
+                        break;
+                    case "doctor":
+                        navigate("/doctor/dashboard");
+                        break;
+                    case "nurse":
+                        navigate("/nurse/dashboard");
+                        break;
+                    case "receptionist":
+                        navigate("/receptionist/dashboard");
+                        break;
+                    case "lab":
+                        navigate("/lab/dashboard");
+                        break;
+                    case "pharmacy":
+                        navigate("/pharmacy/dashboard");
+                        break;
+                    case "medicalStore":
+                        navigate("/medical-store/dashboard");
+                        break;
+                    case "patient":
+                        navigate("/patient/dashboard");
+                        break;
+                    default:
+                        navigate("/login");
+                }
             } else {
                 toast.error(res.data.message);
             }
         } catch (error) {
             console.error(error);
-            toast.error("Something went wrong");
+            toast.error("Something went wrong. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
         <Layout title="Register - HMS">
+            <ToastContainer />
             <div className="flex items-center justify-center min-h-[80vh] bg-gradient-to-br from-indigo-50 to-blue-100 px-4">
                 <div className="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
                     <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
@@ -40,7 +78,6 @@ function Register() {
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        {/* Name */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Full Name
@@ -56,7 +93,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Email */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Email
@@ -71,7 +107,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Password */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Password
@@ -86,7 +121,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Phone */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Phone
@@ -100,7 +134,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Role */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Select Role
@@ -123,16 +156,16 @@ function Register() {
                             </select>
                         </div>
 
-                        {/* Submit */}
                         <button
                             type="submit"
-                            className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-200"
+                            disabled={loading}
+                            className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
+                                }`}
                         >
-                            Register
+                            {loading ? "Registering..." : "Register"}
                         </button>
                     </form>
 
-                    {/* Extra link */}
                     <div className="text-center mt-4 text-sm text-gray-600">
                         <p>
                             Already have an account?{" "}

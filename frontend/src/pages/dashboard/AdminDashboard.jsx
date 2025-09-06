@@ -13,7 +13,7 @@ const StatCard = ({ icon: Icon, title, value }) => (
     </div>
 );
 
-// Editable Table Component
+
 const EditableTable = ({ apiEndpoint, columns, title }) => {
     const [data, setData] = useState([]);
     const [editingId, setEditingId] = useState(null);
