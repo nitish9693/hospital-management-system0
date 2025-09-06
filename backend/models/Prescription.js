@@ -3,28 +3,23 @@ const mongoose = require("mongoose");
 const prescriptionSchema = new mongoose.Schema(
   {
     appointment: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Appointment", 
-      required: true,
+      type: String
     },
     doctor: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Doctor", 
-      required: true,
+      type: String
     },
     patient: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", 
-      required: true,
+      type: String
     },
     prescription_text: {
-      type: String,
-      required: true,
-    },
+      type: String
+    }
   },
   {
     timestamps: true,
   }
 );
 
-module.exports = mongoose.model("Prescription", prescriptionSchema);
+const Prescription = mongoose.model("Prescription", prescriptionSchema);
+
+module.exports = Prescription;

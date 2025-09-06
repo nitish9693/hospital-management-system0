@@ -3,18 +3,13 @@ const mongoose = require("mongoose");
 const appointmentSchema = new mongoose.Schema(
   {
     patient: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", // Patients collection se relation
-      required: true,
+      type: String
     },
     doctor: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Doctor", // Doctors collection se relation
-      required: true,
+      type: String
     },
     appointment_date: {
-      type: Date,
-      required: true,
+      type: Date
     },
     status: {
       type: String,
@@ -22,8 +17,7 @@ const appointmentSchema = new mongoose.Schema(
       default: "scheduled",
     },
     notes: {
-      type: String,
-      trim: true,
+      type: String
     },
   },
   {
@@ -31,4 +25,6 @@ const appointmentSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Appointment", appointmentSchema);
+const Appointment = mongoose.model("Appointment", appointmentSchema);
+
+module.exports = Appointment;

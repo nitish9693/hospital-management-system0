@@ -3,20 +3,19 @@ const mongoose = require("mongoose");
 const nurseSchema = new mongoose.Schema(
   {
     user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Users collection से relation
-      required: true,
+      type: String
     },
     department: {
-      type: String,
-      required: true,
-      trim: true,
+      type: String
     },
     contact_number: {
       type: String,
-    },
+    }
   },
   {
     timestamps: true, 
   }
 );
+const Nurse = mongoose.model("Nurse", nurseSchema);
+
+module.exports = Nurse;

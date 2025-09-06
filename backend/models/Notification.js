@@ -3,24 +3,21 @@ const mongoose = require("mongoose");
 const notificationSchema = new mongoose.Schema(
   {
     user_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
+      type: String
     },
     message: {
-      type: String,
-      required: true,
-      trim: true,
+      type: String
     },
     status: {
       type: String,
-      enum: ["unread", "read"],
-      default: "unread",
-    },
+      enum: ["unread", "read"]
+    }
   },
   {
     timestamps: true, 
   }
 );
 
-module.exports = mongoose.model("Notification", notificationSchema);
+const Notifications = mongoose.model("Notification", notificationSchema);
+
+module.exports = Notifications;

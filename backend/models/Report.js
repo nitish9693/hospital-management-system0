@@ -3,28 +3,23 @@ const mongoose = require("mongoose");
 const reportSchema = new mongoose.Schema(
   {
     patient_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Patient", 
-      required: true,
+      type: String,
     },
     report_name: {
-      type: String,
-      required: true,
-      trim: true,
+      type: String
     },
     report_file: {
-      type: String, 
-      trim: true,
+      type: String
     },
     uploaded_by: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
-    },
+      type: String
+    }
   },
   {
     timestamps: true, 
   }
 );
 
-module.exports = mongoose.model("Report", reportSchema);
+const Report= mongoose.model("Report", reportSchema);
+
+module.exports = Report;

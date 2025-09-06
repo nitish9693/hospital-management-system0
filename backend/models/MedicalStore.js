@@ -3,15 +3,13 @@ const mongoose = require("mongoose");
 const medicalStoreSchema = new mongoose.Schema(
   {
     name: {
-      type: String,
-      required: true,
+      type: String
     },
     location: {
-      type: String,
+      type: String
     },
     contact_number: {
-      type: String,
-      match: [/^\d{10}$/, "Invalid contact number"], 
+      type: String 
     },
   },
   {
@@ -19,4 +17,6 @@ const medicalStoreSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("MedicalStore", medicalStoreSchema);
+const MedicalStore = mongoose.model("MedicalStore", medicalStoreSchema);
+
+module.exports = MedicalStore;
