@@ -1,11 +1,16 @@
 const mongoose = require("mongoose");
 
-main()
-.then(() => {
-    console.log("Connected to MongoDB");
-})
-.catch((err) => console.log(err));
+const connectDB = async () => {
+    try {
+        await mongoose.connect('mongodb://localhost:27017/hospitalDB', {
+            useNewUrlParser: true,
+            useUnifiedTopology: true,
+        });
+        console.log('MongoDB connected.');
+    } catch (error) {
+        console.error('MongoDB connection failed:', error.message);
+        process.exit(1);
+    }
+};
 
-async function main() {
-    await mongoose.connect("mongodb://localhost:27017/hospitalDB");
-}
+module.exports = connectDB;
