@@ -3,7 +3,11 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors"); 
 require("dotenv").config(); // to load .env variables
-require("./config/db"); // to connect to MongoDB
+const connectDB = require("./config/db"); // to connect to MongoDB
+
+// Connect to MongoDB
+connectDB();
+
 
 // Initialize app
 const app = express();
