@@ -7,12 +7,12 @@ const Navbar = () => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const navRef = useRef(null);
 
-    // Toggle dropdown menu
+
     const toggleMenu = (menu) => {
         setOpenMenu(openMenu === menu ? null : menu);
     };
 
-    // Close dropdown when clicking outside
+
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (navRef.current && !navRef.current.contains(event.target)) {
@@ -23,7 +23,7 @@ const Navbar = () => {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // Reusable Dropdown Component
+
     const Dropdown = ({ menuKey, title, links }) => (
         <li className="relative cursor-pointer">
             <div
@@ -60,12 +60,12 @@ const Navbar = () => {
     return (
         <div className="bg-white shadow-md py-3">
             <div className="max-w-6xl mx-auto flex justify-between items-center px-4">
-                {/* Logo */}
+
                 <Link to="/">
                     <h1 className="text-3xl font-bold">HMS</h1>
                 </Link>
 
-                {/* Hamburger button (mobile only) */}
+
                 <button
                     className="md:hidden text-2xl"
                     onClick={() => setMobileOpen(!mobileOpen)}
@@ -73,7 +73,7 @@ const Navbar = () => {
                     {mobileOpen ? <FaTimes /> : <FaBars />}
                 </button>
 
-                {/* Desktop Navigation */}
+
                 <nav ref={navRef} className="hidden md:block">
                     <ul className="flex gap-7 items-center font-semibold text-sm">
                         <Dropdown
@@ -89,9 +89,9 @@ const Navbar = () => {
                             menuKey="doctor"
                             title="Doctor"
                             links={[
-                                { to: "/doctor/list", label: "Doctor List" },
-                                { to: "/doctor/schedule", label: "Schedule" },
-                                { to: "/doctor/specializations", label: "Specializations" },
+                                { to: "/doctor-list", label: "DoctorList" },
+                                { to: "/doctor-profile", label: "Profile" },
+                                { to: "/doctor-specializations", label: "Specializations" },
                             ]}
                         />
                         <Dropdown
@@ -133,7 +133,6 @@ const Navbar = () => {
                     </ul>
                 </nav>
 
-                {/* Login Button (desktop only) */}
                 <div className="hidden md:block">
                     <Link
                         to="/login"
@@ -144,7 +143,7 @@ const Navbar = () => {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
+
             {mobileOpen && (
                 <div className="md:hidden bg-gray-50 px-4 py-4 space-y-4">
                     <ul className="flex flex-col gap-4 font-semibold text-sm">
@@ -168,7 +167,7 @@ const Navbar = () => {
                         </li>
                     </ul>
 
-                    {/* Mobile Login Button */}
+
                     <Link
                         to="/login"
                         className="block w-full text-center mt-3 px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition"
