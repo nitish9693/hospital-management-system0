@@ -29,6 +29,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+// Protect Middleware
 exports.protect = async (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (token) {
@@ -43,3 +44,13 @@ exports.protect = async (req, res, next) => {
     res.status(401).json({ message: 'No token provided' });
   }
 };
+
+// Admin Only Middleware
+exports.adminOnly = (req, res, next) => {
+  if (req.user && req.user.role === "admin") {
+    next();
+  } else {
+    res.status(403).json({ message: "Admin access only" });
+  }
+};
+
