@@ -30,6 +30,7 @@ app.use(express.json());
 // Routes
 app.use("/api/admin", require("./routes/adminRoutes"));
 
+
 // Error test route
 app.get("/error-test", (req, res, next) => {
   next(new Error("🚨 Manual test error triggered!"));
