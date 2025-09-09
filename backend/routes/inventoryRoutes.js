@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const controller = require('../controllers/inventoryController');
+const inventoryController = require('../controllers/inventoryController');
 
-router.post('/', controller.addItem);
-router.get('/', controller.getAllItems);
-router.put('/:id', controller.updateItem);
-router.delete('/:id', controller.deleteItem);
+router.post('/', inventoryController.addItem);
+router.get('/', inventoryController.getAllItems);
+router.put('/:id', inventoryController.updateItem);
+router.delete('/:id', inventoryController.deleteItem);
 
 module.exports = router;
