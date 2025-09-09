@@ -6,8 +6,8 @@ const {
   getPatientReports
 } = require('../controllers/reportController');
 
-router.post('/', addReport);
-router.get('/', getReports);
-router.get('/patient/:patientId', getPatientReports);
+router.post('/', reportController.addReport);
+router.get('/', reportController.getReports);
+router.get('/patient/:patientId', reportController.getPatientReports);
 
 module.exports = router;

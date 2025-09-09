@@ -1,5 +1,3 @@
-// const jwt = require("jsonwebtoken");
-
 // // Verify JWT
 // exports.protect = (req, res, next) => {
 //   let token;
