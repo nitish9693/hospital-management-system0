@@ -6,8 +6,8 @@ const {
   updateReceptionist
 } = require('../controllers/receptionistController');
 
-router.post('/', addReceptionist);
-router.get('/', getReceptionists);
-router.put('/:id', updateReceptionist);
+router.post('/', receptionistController.addReceptionist);
+router.get('/', receptionistController.getReceptionists);
+router.put('/:id', receptionistController.updateReceptionist);
 
 module.exports = router;

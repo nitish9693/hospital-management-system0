@@ -1,6 +1,6 @@
-const Appointment = require('../models/appointment');
-const Patient = require('../models/patient');
-const Doctor = require('../models/doctor');
+const Appointment = require('./models/appointment');
+const Patient = require('./models/patient');
+const Doctor = require('./models/doctor');
 
 // Create a new appointment
 exports.createAppointment = async (req, res) => {

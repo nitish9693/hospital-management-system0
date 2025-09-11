@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const controller = require('../controllers/nurseController');
+const nurseController = require('../controllers/nurseController');
 
-router.post('/', controller.addNurse);
-router.get('/', controller.getAllNurses);
-router.put('/:id', controller.updateNurse);
-router.delete('/:id', controller.deleteNurse);
+router.post('/', nurseController.addNurse);
+router.get('/', nurseController.getAllNurses);
+router.put('/:id', nurseController.updateNurse);
+router.delete('/:id', nurseController.deleteNurse);
 
 module.exports = router;
