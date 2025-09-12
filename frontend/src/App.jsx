@@ -30,11 +30,9 @@ import PatientList from "./pages/Patient/PatientList";
 import PatientForm from "./pages/Patient/PatientForm"
 import PatientProfile from "./pages/Patient/PatientProfile"
 
-// import LabTests from "./pages/Lab/LabTest";
-// import LabTestForm from "./pages/Lab/LabTestForm"
-
-// import PharmacyList from "./pages/Pharmacy/PharmacyList";
-// import LabTestForm from "./pages/Lab/LabTestForm"
+import Inventory from "./pages/Pharmacy/Inventry"
+import Billing from "./pages/Pharmacy/Billing"
+import Orders from "./pages/Pharmacy/Order";
 
 function App() {
 
@@ -43,14 +41,19 @@ function App() {
       <Router>
 
         <Routes>
-          <Route path="/" element={<Layout />}></Route>
-          <Route index element={<Home />} />
+          {/* Home route */}
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+          </Route>
+
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/doctor" element={<Doctor />} />
           <Route path="/patient" element={<Patient />} />
           <Route path="/appointment" element={<Appointment />} />
           <Route path="/lab" element={<Lab />} />
           <Route path="/pharmacy" element={<Pharmacy />} />
+
+          {/* Dashboards */}
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
           <Route path="/lab-dashboard" element={<LabDashboard />} />
@@ -59,35 +62,31 @@ function App() {
           <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
           <Route path="/recptionist-dashboard" element={<ReceptionistDashboard />} />
 
-          <Route path="doctor-list" element={<DoctorList />} />
-          <Route path="doctor-profile" element={<DoctorProfile />} />
-          <Route path="doctor-specializations" element={<DoctorSpecializations />} />
+          {/* Doctor */}
+          <Route path="/doctor-list" element={<DoctorList />} />
+          <Route path="/doctor-profile" element={<DoctorProfile />} />
+          <Route path="/doctor-specializations" element={<DoctorSpecializations />} />
+          <Route path="/doctor-profile/:id" element={<DoctorProfile />} />
 
-          {/* Patient Routes */}
-          <Route path="patient-list" element={<PatientList />} />
-          <Route path="patient-from" element={<PatientForm />} />
-          <Route path="patient-Profile" element={<PatientProfile />} />
+          {/* Patient */}
+          <Route path="/patient-list" element={<PatientList />} />
+          <Route path="/patient-form" element={<PatientForm />} />
+          <Route path="/patient-profile" element={<PatientProfile />} />
 
-          {/* Lab Routes */}
-          {/* <Route path="lab-tests" element={<LabTests />} />
-          <Route path="labtest-from" element={<LabTestForm />} /> */}
-          {/* <Route path="lab-requests" element={<LabRequests />} /> */}
-
-          {/* Pharmacy Routes */}
-          {/* <Route path="pharmacy-list" element={<PharmacyList />} />
-          <Route path="pharmacy-orders" element={<PharmacyOrders />} /> */}
-          {/* <Route path="pharmacy-billing" element={<PharmacyBilling />} /> */}
-
-          <Route path="doctor-list" element={<DoctorList />} />
-          <Route path="doctor-profile/:id" element={<DoctorProfile />} />
-
-
-
+          {/* Auth */}
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgetPassword />} />
           <Route path="/login" element={<Login />} />
+
+
+          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/billing" element={<Billing />} />
+          <Route path="/orders" element={<Orders />} />
+
+          {/* 404 */}
           <Route path="*" element={<PageNotFound />} />
         </Routes>
+
 
       </Router>
     </>

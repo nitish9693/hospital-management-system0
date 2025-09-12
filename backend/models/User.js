@@ -5,10 +5,13 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String
     },
-    email: {
+     password: {
       type: String
     },
-    password: {
+    phone: {
+      type: Number
+    },
+    email: {
       type: String
     },
     role: {
@@ -24,9 +27,6 @@ const userSchema = new mongoose.Schema(
         "patient",
       ]
     },
-    phone: {
-      type: Number,
-    }
   },
   {
     timestamps: true, 
