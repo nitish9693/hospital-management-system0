@@ -98,9 +98,9 @@ const Navbar = () => {
                             menuKey="patient"
                             title="Patient"
                             links={[
-                                { to: "/patient/list", label: "Patient List" },
-                                { to: "/patient/admissions", label: "Admissions" },
-                                { to: "/patient/history", label: "Medical History" },
+                                { to: "/patient-list", label: "Patient List" },
+                                { to: "/patient-form", label: "Patient From" },
+                                { to: "/patient-profile", label: "Patient Profile" },
                             ]}
                         />
                         <Dropdown
@@ -125,9 +125,9 @@ const Navbar = () => {
                             menuKey="pharmacy"
                             title="Pharmacy"
                             links={[
-                                { to: "/pharmacy/inventory", label: "Inventory" },
-                                { to: "/pharmacy/orders", label: "Orders" },
-                                { to: "/pharmacy/billing", label: "Billing" },
+                                { to: "/inventory", label: "Inventory" },
+                                { to: "/orders", label: "Orders" },
+                                { to: "/billing", label: "Billing" },
                             ]}
                         />
                     </ul>
