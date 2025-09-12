@@ -8,7 +8,6 @@ const Appointment = require('./models/Appointment');
 const connectDB = require("./config/db"); // to connect to MongoDB
 const { PORT } = require('./config/env');
 const logger = require('./config/logger');
-
 // Connect to MongoDB
 connectDB();
 
@@ -30,46 +29,4 @@ app.get("/", (req, res) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
-});
-
-
-// Create a patient
-app.post('/patients', async (req, res) => {
-  const patient = new Patient(req.body);
-  await patient.save();
-  res.send(patient);
-});
-
-// Get all patients
-app.get('/patients', async (req, res) => {
-  const patients = await Patient.find();
-  res.send(patients);
-});
-
-// Create a doctor
-app.post('/doctors', async (req, res) => {
-  const doctor = new Doctor(req.body);
-  await doctor.save();
-  res.send(doctor);
-});
-
-// Get all doctors
-app.get('/doctors', async (req, res) => {
-  const doctors = await Doctor.find();
-  res.send(doctors);
-});
-
-// Book an appointment
-app.post('/appointments', async (req, res) => {
-  const appointment = new Appointment(req.body);
-  await appointment.save();
-  res.send(appointment);
-});
-
-// Get all appointments with patient & doctor details
-app.get('/appointments', async (req, res) => {
-  const appointments = await Appointment.find()
-    .populate('patientId')
-    .populate('doctorId');
-  res.send(appointments);
 });
