@@ -1,16 +1,13 @@
 
+// server.js
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config(); // load .env variables
-
-// Models
-const Patient = require("./models/Patient");
-const Doctor = require("./models/Doctor");
-const Appointment = require("./models/Appointment");
+require("dotenv").config();
 
 // Config
-const connectDB = require("./config/db"); // to connect to MongoDB
+const connectDB = require("./config/db");
 const { PORT } = require("./config/env");
 const logger = require("./config/logger");
 
@@ -29,6 +26,13 @@ app.use(express.json());
 
 // Routes
 app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/appointments", require("./routes/appointmentRoutes"));  
+app.use("/api/patients", require("./routes/patientRoutes"));
+app.use("/api/doctors", require("./routes/doctorRoutes"));
+app.use("/api/billing", require("./routes/billingRoutes"));
+app.use("/api/dashboard", require("./routes/dashboardRoutes"));
+app.use("/api/inventory", require("./routes/inventoryRoutes"));
 
 
 // Error test route
@@ -39,68 +43,6 @@ app.get("/error-test", (req, res, next) => {
 // Default route
 app.get("/", (req, res) => {
   res.send("Hospital Management System Backend Running 🚀");
-});
-
-// ========== Patients ==========
-app.post("/patients", async (req, res) => {
-  try {
-    const patient = new Patient(req.body);
-    await patient.save();
-    res.status(201).json(patient);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-app.get("/patients", async (req, res) => {
-  try {
-    const patients = await Patient.find();
-    res.json(patients);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// ========== Doctors ==========
-app.post("/doctors", async (req, res) => {
-  try {
-    const doctor = new Doctor(req.body);
-    await doctor.save();
-    res.status(201).json(doctor);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-app.get("/doctors", async (req, res) => {
-  try {
-    const doctors = await Doctor.find();
-    res.json(doctors);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// ========== Appointments ==========
-app.post("/appointments", async (req, res) => {
-  try {
-    const appointment = new Appointment(req.body);
-    await appointment.save();
-    res.status(201).json(appointment);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-app.get("/appointments", async (req, res) => {
-  try {
-    const appointments = await Appointment.find()
-      .populate("patientId")
-      .populate("doctorId");
-    res.json(appointments);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
 });
 
 // Error middleware
