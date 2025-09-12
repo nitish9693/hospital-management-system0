@@ -1,19 +1,19 @@
-// const { createLogger, format, transports } = require('winston');
-// const { LOG_LEVEL } = require('./env');
+const { createLogger, format, transports } = require('winston');
+const { LOG_LEVEL } = require('./env');
 
-// const logger = createLogger({
-//   level: LOG_LEVEL,
-//   format: format.combine(
-//     format.timestamp(),
-//     format.errors({ stack: true }),
-//     format.splat(),
-//     format.json()
-//   ),
-//   transports: [
-//     new transports.Console(),
-//     new transports.File({ filename: 'logs/error.log', level: 'error' }),
-//     new transports.File({ filename: 'logs/combined.log' })
-//   ]
-// });
+const logger = createLogger({
+  level: LOG_LEVEL,
+  format: format.combine(
+    format.timestamp(),
+    format.errors({ stack: true }),
+    format.splat(),
+    format.json()
+  ),
+  transports: [
+    new transports.Console(),
+    new transports.File({ filename: 'logs/error.log', level: 'error' }),
+    new transports.File({ filename: 'logs/combined.log' })
+  ]
+});
 
-// module.exports = logger;
+module.exports = logger;

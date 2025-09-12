@@ -1,32 +1,51 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const cors = require("cors"); 
-require("dotenv").config(); // to load .env variables
-const Patient = require('./models/Patient');
-const Doctor = require('./models/Doctor');
-const Appointment = require('./models/Appointment');
-const connectDB = require("./config/db"); // to connect to MongoDB
-const { PORT } = require('./config/env');
-const logger = require('./config/logger');
-// Connect to MongoDB
-connectDB();
+const cors = require("cors");
+require("dotenv").config();
 
+// Config
+const connectDB = require("./config/db");
+const { PORT } = require("./config/env");
+const logger = require("./config/logger");
 
-// Initialize app
+// Middlewares
+const { errorHandler } = require("./middlewares/errorMiddleware");
+
+// Initialize App
 const app = express();
-// const PORT = process.env.PORT || 5000;
+
+// Connect DB
+connectDB();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
-// app.use("/api/admin", require("./routes/adminRoutes"));
+
+// Routes
+app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/appointments", require("./routes/appointmentRoutes"));  
+app.use("/api/patients", require("./routes/patientRoutes"));
+app.use("/api/doctors", require("./routes/doctorRoutes"));
+app.use("/api/billing", require("./routes/billingRoutes"));
+app.use("/api/dashboard", require("./routes/dashboardRoutes"));
+app.use("/api/inventory", require("./routes/inventoryRoutes"));
+
+
+// Error test route
+app.get("/error-test", (req, res, next) => {
+  next(new Error("🚨 Manual test error triggered!"));
+});
 
 // Default route
 app.get("/", (req, res) => {
   res.send("Hospital Management System Backend Running 🚀");
 });
 
+// Error middleware
+app.use(errorHandler);
+
 // Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+app.listen(PORT || 5000, () => {
+  console.log(`🚀 Server running on port ${PORT || 5000}`);
 });
