@@ -1,5 +1,5 @@
 const Appointment = require('../models/Appointment');
-const Payment = require('../models/Payment');
+// const Payment = require('../models/Payment');
 
 async function getMonthlyRevenue(year) {
   const result = await Payment.aggregate([
