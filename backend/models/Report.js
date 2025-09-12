@@ -9,7 +9,7 @@ const reportSchema = new mongoose.Schema(
       type: String
     },
     report_file: {
-      type: File
+      type: String
     },
     uploaded_by: {
       type: String

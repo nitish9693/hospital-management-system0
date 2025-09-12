@@ -30,7 +30,7 @@ app.use("/api/doctors", require("./routes/doctorRoutes"));
 app.use("/api/billing", require("./routes/billingRoutes"));
 app.use("/api/dashboard", require("./routes/dashboardRoutes"));
 app.use("/api/inventory", require("./routes/inventoryRoutes"));
-
+app.use("/api/reports", require("./routes/reportRoutes"));
 
 // Error test route
 app.get("/error-test", (req, res, next) => {
