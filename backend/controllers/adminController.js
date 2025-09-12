@@ -135,7 +135,7 @@ exports.registerAdmin = async (req, res, next) => {
       email,
       phone,
       password: hashedPassword,
-      role: "admin",
+      role: "req.body.role",
     });
 
     const token = generateToken(newAdmin._id, newAdmin.role);

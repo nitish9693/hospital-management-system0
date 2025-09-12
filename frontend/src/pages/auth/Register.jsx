@@ -19,17 +19,18 @@ function Register() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+
         try {
             const res = await axios.post(
-                "https://dummy-hms-api.com/api/v1/auth/register",
-                { name, email, password, phone, role }
+                "http://localhost:5000/api/admin/register",
+                { name, email, password, phone, role },
+                { headers: { "Content-Type": "application/json" } }
             );
 
+            if (res.data?.success) {
+                toast.success(res.data.message || "Registered successfully!");
 
-            if (res.data.success) {
-                toast.success(res.data.message);
-
-
+                // redirect based on role
                 switch (role) {
                     case "admin":
                         navigate("/admin/dashboard");
@@ -59,11 +60,14 @@ function Register() {
                         navigate("/login");
                 }
             } else {
-                toast.error(res.data.message);
+                toast.error(res.data?.message || "Registration failed!");
             }
         } catch (error) {
-            console.error(error);
-            toast.error("Something went wrong. Please try again.");
+            console.error("REGISTER ERROR:", error.response?.data || error.message);
+            toast.error(
+                error.response?.data?.message ||
+                "Something went wrong. Please try again."
+            );
         } finally {
             setLoading(false);
         }
@@ -79,6 +83,7 @@ function Register() {
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
+                        {/* Full Name */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Full Name
@@ -94,6 +99,7 @@ function Register() {
                             />
                         </div>
 
+                        {/* Email */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Email
@@ -108,6 +114,7 @@ function Register() {
                             />
                         </div>
 
+                        {/* Password */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Password
@@ -122,6 +129,7 @@ function Register() {
                             />
                         </div>
 
+
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Phone
@@ -135,6 +143,7 @@ function Register() {
                             />
                         </div>
 
+                        {/* Role */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Select Role
@@ -157,6 +166,7 @@ function Register() {
                             </select>
                         </div>
 
+                        {/* Submit Button */}
                         <button
                             type="submit"
                             disabled={loading}
@@ -167,6 +177,7 @@ function Register() {
                         </button>
                     </form>
 
+                    {/* Login link */}
                     <div className="text-center mt-4 text-sm text-gray-600">
                         <p>
                             Already have an account?{" "}

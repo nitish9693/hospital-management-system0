@@ -20,32 +20,32 @@ function Login() {
 
         try {
             const res = await axios.post(
-                "https://dummy-hms-api.com/api/v1/auth/login",
+                "http://localhost:5000/api/admin/login",
                 { email, password }
             );
 
             if (res.data.success) {
                 toast.success(res.data.message);
 
-
                 localStorage.setItem("token", res.data.token);
                 localStorage.setItem("user", JSON.stringify(res.data.user));
 
                 setAuth({ token: res.data.token, user: res.data.user });
 
-                switch (res.data.user.role) {
-                    case "admin":
-                        navigate("/admin/dashboard");
-                        break;
-                    case "doctor":
-                        navigate("/doctor/dashboard");
-                        break;
-                    case "patient":
-                        navigate("/patient/dashboard");
-                        break;
-                    default:
-                        navigate("/login");
-                }
+                // role-based navigation
+                // switch (res.data.user.role) {
+                //     case "admin":
+                //         navigate("/admin/dashboard");
+                //         break;
+                //     case "doctor":
+                //         navigate("/doctor/dashboard");
+                //         break;
+                //     case "patient":
+                //         navigate("/patient/dashboard");
+                //         break;
+                //     default:
+                navigate("/"); // agar role unknown hai to homepage
+                // }
             } else {
                 toast.error(res.data.message);
             }
