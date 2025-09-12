@@ -9,7 +9,7 @@ const nurseSchema = new mongoose.Schema(
       type: String
     },
     contact_number: {
-      type: String,
+      type: Number,
     }
   },
   {

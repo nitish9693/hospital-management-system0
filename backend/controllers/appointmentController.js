@@ -1,7 +1,3 @@
-// const Appointment = require('./models/appointment');
-// const Patient = require('./models/patient');
-// const Doctor = require('./models/doctor');
-
 // controllers/appointmentController.js
 const Appointment = require("../models/Appointment");
 const Patient = require("../models/Patient");
