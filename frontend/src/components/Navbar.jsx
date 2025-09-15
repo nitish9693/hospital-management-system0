@@ -80,9 +80,7 @@ const Navbar = () => {
                             menuKey="dashboard"
                             title="Dashboard"
                             links={[
-                                { to: "/dashboard/overview", label: "Overview" },
-                                { to: "/dashboard/reports", label: "Reports" },
-                                { to: "/dashboard/settings", label: "Settings" },
+                                { to: "/admin-dashboard", label: "Admin-Dashboard" },
                             ]}
                         />
                         <Dropdown
@@ -95,21 +93,12 @@ const Navbar = () => {
                             ]}
                         />
                         <Dropdown
-                            menuKey="patient"
-                            title="Patient"
+                            menuKey="Receptionist"
+                            title="Receptionist"
                             links={[
                                 { to: "/patient-list", label: "Patient List" },
                                 { to: "/patient-form", label: "Patient From" },
                                 { to: "/patient-profile", label: "Patient Profile" },
-                            ]}
-                        />
-                        <Dropdown
-                            menuKey="appointment"
-                            title="Appointment"
-                            links={[
-                                { to: "/appointment/new", label: "New Appointment" },
-                                { to: "/appointment/upcoming", label: "Upcoming" },
-                                { to: "/appointment/history", label: "History" },
                             ]}
                         />
                         <Dropdown
@@ -154,10 +143,7 @@ const Navbar = () => {
                             <NavLink to="/doctor" className="block">Doctor</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/patient" className="block">Patient</NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/appointment" className="block">Appointment</NavLink>
+                            <NavLink to="/Receptionist" className="block">Recptionlist</NavLink>
                         </li>
                         <li>
                             <NavLink to="/lab" className="block">Lab</NavLink>
