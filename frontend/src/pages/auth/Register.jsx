@@ -15,7 +15,6 @@ function Register() {
 
     const navigate = useNavigate();
 
-    // form submit
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -30,7 +29,6 @@ function Register() {
             if (res.data?.success) {
                 toast.success(res.data.message || "Registered successfully!");
 
-                // redirect based on role
                 switch (role) {
                     case "admin":
                         navigate("/admin/dashboard");
@@ -83,7 +81,6 @@ function Register() {
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        {/* Full Name */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Full Name
@@ -99,7 +96,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Email */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Email
@@ -114,7 +110,6 @@ function Register() {
                             />
                         </div>
 
-                        {/* Password */}
                         <div>
                             <label className="block text-gray-700 text-sm font-medium mb-1">
                                 Password
@@ -166,7 +161,6 @@ function Register() {
                             </select>
                         </div>
 
-                        {/* Submit Button */}
                         <button
                             type="submit"
                             disabled={loading}
@@ -177,7 +171,6 @@ function Register() {
                         </button>
                     </form>
 
-                    {/* Login link */}
                     <div className="text-center mt-4 text-sm text-gray-600">
                         <p>
                             Already have an account?{" "}

@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import axios from "axios";
 
-// Dummy API URLs
 const patientApi = "https://jsonplaceholder.typicode.com/users";
 const appointmentsApi = "https://jsonplaceholder.typicode.com/posts";
 const labReportsApi = "https://jsonplaceholder.typicode.com/comments";
@@ -18,7 +17,6 @@ export default function PatientProfile() {
     const [prescriptions, setPrescriptions] = useState([]);
 
     useEffect(() => {
-        // Fetch patient details
         const fetchPatient = async () => {
             try {
                 const res = await axios.get(`${patientApi}/${id}`);
@@ -35,7 +33,6 @@ export default function PatientProfile() {
             }
         };
 
-        // Fetch appointments
         const fetchAppointments = async () => {
             try {
                 const res = await axios.get(appointmentsApi);
@@ -51,7 +48,6 @@ export default function PatientProfile() {
             }
         };
 
-        // Fetch lab reports
         const fetchLabReports = async () => {
             try {
                 const res = await axios.get(labReportsApi);
@@ -67,7 +63,6 @@ export default function PatientProfile() {
             }
         };
 
-        // Fetch prescriptions
         const fetchPrescriptions = async () => {
             try {
                 const res = await axios.get(prescriptionsApi);
@@ -94,7 +89,6 @@ export default function PatientProfile() {
     return (
         <Layout>
             <div className="max-w-6xl mx-auto p-6 space-y-8">
-                {/* Patient Info */}
                 <div className="bg-white p-6 rounded-lg shadow-md">
                     <h2 className="text-3xl font-bold mb-4">{patient.name}</h2>
                     <p><strong>Age:</strong> {patient.age}</p>
@@ -103,7 +97,6 @@ export default function PatientProfile() {
                     <p><strong>Address:</strong> {patient.address}</p>
                 </div>
 
-                {/* Appointments */}
                 <div className="bg-white p-6 rounded-lg shadow-md">
                     <h3 className="text-2xl font-semibold mb-4">Appointments</h3>
                     <ul className="space-y-2">
@@ -117,7 +110,6 @@ export default function PatientProfile() {
                     </ul>
                 </div>
 
-                {/* Lab Reports */}
                 <div className="bg-white p-6 rounded-lg shadow-md">
                     <h3 className="text-2xl font-semibold mb-4">Lab Reports</h3>
                     <ul className="space-y-2">
@@ -131,7 +123,6 @@ export default function PatientProfile() {
                     </ul>
                 </div>
 
-                {/* Prescriptions */}
                 <div className="bg-white p-6 rounded-lg shadow-md">
                     <h3 className="text-2xl font-semibold mb-4">Prescriptions</h3>
                     <ul className="space-y-2">

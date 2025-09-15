@@ -9,7 +9,6 @@ import {
     FaPrescriptionBottleAlt,
 } from "react-icons/fa";
 
-// Dummy API base URL
 const API_BASE = "https://dummy-hms-api.com";
 
 const LoaderCard = () => (
@@ -74,7 +73,6 @@ const DoctorDashboard = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        // Fetch stats
         axios
             .get(`${API_BASE}/doctor/stats`)
             .then((res) => setStats(res.data))
@@ -111,7 +109,6 @@ const DoctorDashboard = () => {
                 ]);
             });
 
-        // Fetch upcoming appointments
         axios
             .get(`${API_BASE}/doctor/appointments`)
             .then((res) => setAppointments(res.data))
@@ -138,7 +135,6 @@ const DoctorDashboard = () => {
                 ]);
             });
 
-        // Fetch recent patients
         axios
             .get(`${API_BASE}/doctor/patients`)
             .then((res) => setPatients(res.data))
@@ -150,7 +146,6 @@ const DoctorDashboard = () => {
                 ]);
             });
 
-        // Fetch lab reports
         axios
             .get(`${API_BASE}/doctor/lab-reports`)
             .then((res) => setLabReports(res.data))
@@ -175,14 +170,12 @@ const DoctorDashboard = () => {
     return (
         <Layout>
             <div className="p-8 min-h-screen bg-blue-50">
-                {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
                     <h1 className="text-4xl font-bold text-gray-800">Dr. John Doe</h1>
                     <div className="relative">
                         <button className="bg-blue-500 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-600 transition">
                             Profile ▼
                         </button>
-                        {/* Dropdown */}
                         <div className="absolute hidden group-hover:block right-0 mt-2 bg-white shadow-lg rounded-lg w-40">
                             <ul>
                                 <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
@@ -199,14 +192,12 @@ const DoctorDashboard = () => {
                     </div>
                 </div>
 
-                {/* Stats Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                     {stats
                         ? stats.map((stat, idx) => <StatCard key={idx} {...stat} />)
                         : [1, 2, 3, 4].map((i) => <LoaderCard key={i} />)}
                 </div>
 
-                {/* Upcoming Appointments */}
                 <div className="mb-10">
                     <div className="flex justify-between items-center mb-4">
                         <h2 className="text-2xl font-semibold text-gray-800">
@@ -244,7 +235,6 @@ const DoctorDashboard = () => {
                     </div>
                 </div>
 
-                {/* Recent Patients */}
                 <div className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4 text-gray-800">
                         Recent Patients
@@ -269,7 +259,6 @@ const DoctorDashboard = () => {
                     </div>
                 </div>
 
-                {/* Pending Lab Reports */}
                 <div>
                     <h2 className="text-2xl font-semibold mb-4 text-gray-800">
                         Pending Lab Reports

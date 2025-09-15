@@ -36,10 +36,8 @@ export default function PatientDashboard() {
             <div className="min-h-screen bg-gray-100 p-6 space-y-6">
                 <h2 className="text-4xl font-bold text-center text-gray-800 mb-6">🩺 Patient Dashboard</h2>
 
-                {/* Grid Layout */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    {/* Patient Info */}
                     <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
                         <div className="flex items-center gap-3 mb-4">
                             <FaUser className="text-blue-600 text-2xl" />
@@ -51,7 +49,6 @@ export default function PatientDashboard() {
                         <p><b>Contact:</b> {patient.contact}</p>
                     </div>
 
-                    {/* Appointments */}
                     <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
                         <div className="flex items-center gap-3 mb-4">
                             <FaCalendarAlt className="text-green-600 text-2xl" />
@@ -69,7 +66,6 @@ export default function PatientDashboard() {
                         </ul>
                     </div>
 
-                    {/* Lab Reports */}
                     <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
                         <div className="flex items-center gap-3 mb-4">
                             <FaFlask className="text-red-600 text-2xl" />
@@ -82,7 +78,6 @@ export default function PatientDashboard() {
                         </ul>
                     </div>
 
-                    {/* Prescriptions */}
                     <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
                         <div className="flex items-center gap-3 mb-4">
                             <FaPills className="text-yellow-600 text-2xl" />
@@ -95,7 +90,6 @@ export default function PatientDashboard() {
                         </ul>
                     </div>
 
-                    {/* Medicines */}
                     <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
                         <div className="flex items-center gap-3 mb-4">
                             <FaCapsules className="text-purple-600 text-2xl" />

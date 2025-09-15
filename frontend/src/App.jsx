@@ -8,6 +8,7 @@ import Patient from "./pages/Patient"
 import Appointment from "./pages/Appointment";
 import Lab from "./pages/Lab"
 import Pharmacy from "./pages/Pharmacy"
+import Receptionist from "./pages/Receptionist"
 
 import Login from "./pages/auth/Login"
 import Register from "./pages/auth/Register"
@@ -52,6 +53,7 @@ function App() {
           <Route path="/appointment" element={<Appointment />} />
           <Route path="/lab" element={<Lab />} />
           <Route path="/pharmacy" element={<Pharmacy />} />
+          <Route path="/receptionist" element={<Receptionist />} />
 
           {/* Dashboards */}
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
