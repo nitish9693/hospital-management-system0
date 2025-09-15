@@ -9,7 +9,6 @@ exports.createAppointment = async (req, res) => {
     try {
         const { patientId, doctorId, date, reason } = req.body;
 
-        // Optional: validate doctor and patient exist
         const patient = await Patient.findById(patientId);
         const doctor = await Doctor.findById(doctorId);
 

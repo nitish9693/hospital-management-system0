@@ -2,7 +2,6 @@ const Patient = require('../models/Patient');
 const Doctor = require('../models/Doctor');
 const Appointment = require('../models/Appointment');
 
-// Get Dashboard Stats
 exports.getDashboardStats = async (req, res) => {
   try {
     const patientCount = await Patient.countDocuments();
@@ -29,7 +28,6 @@ exports.getDashboardStats = async (req, res) => {
   }
 };
 
-// Get All Patients
 exports.getAllPatients = async (req, res) => {
   try {
     const patients = await Patient.find();
@@ -39,7 +37,6 @@ exports.getAllPatients = async (req, res) => {
   }
 };
 
-// Get All Doctors
 exports.getAllDoctors = async (req, res) => {
   try {
     const doctors = await Doctor.find();
@@ -49,7 +46,6 @@ exports.getAllDoctors = async (req, res) => {
   }
 };
 
-// Get All Appointments
 exports.getAllAppointments = async (req, res) => {
   try {
     const appointments = await Appointment.find()
@@ -60,7 +56,6 @@ exports.getAllAppointments = async (req, res) => {
   }
 };
 
-// Create New Appointment
 exports.createAppointment = async (req, res) => {
   try {
     const { patientId, doctorId, date, reason } = req.body;
@@ -80,7 +75,6 @@ exports.createAppointment = async (req, res) => {
   }
 };
 
-// Delete Appointment
 exports.deleteAppointment = async (req, res) => {
   try {
     const { id } = req.params;

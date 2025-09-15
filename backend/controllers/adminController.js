@@ -69,7 +69,6 @@ exports.loginAdmin = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // generate token
     const token = generateToken(user._id, user.role);
 
     res.json({
@@ -87,7 +86,6 @@ exports.loginAdmin = async (req, res) => {
   }
 };
 
-// Get Admin Profile (JWT protected)
 exports.getAdminProfile = async (req, res) => {
   try {
     const admin = await User.findById(req.user.id).select("-password");
