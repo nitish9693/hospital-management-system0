@@ -1,7 +1,5 @@
-// const Billing = require("../models/Billing");
 const Billing = require("../models/Billing");
 
-// Create new bill
 exports.createBill = async (req, res) => {
   try {
     const bill = new Billing(req.body);
@@ -12,7 +10,6 @@ exports.createBill = async (req, res) => {
   }
 };
 
-// Get all bills
 exports.getAllBills = async (req, res) => {
   try {
     const bills = await Billing.find()
@@ -24,7 +21,6 @@ exports.getAllBills = async (req, res) => {
   }
 };
 
-// Get bill by ID
 exports.getBillById = async (req, res) => {
   try {
     const bill = await Billing.findById(req.params.id)
@@ -38,7 +34,6 @@ exports.getBillById = async (req, res) => {
   }
 };
 
-// Update bill
 exports.updateBill = async (req, res) => {
   try {
     const bill = await Billing.findByIdAndUpdate(req.params.id, req.body, {
@@ -50,7 +45,6 @@ exports.updateBill = async (req, res) => {
   }
 };
 
-// Delete bill
 exports.deleteBill = async (req, res) => {
   try {
     await Billing.findByIdAndDelete(req.params.id);

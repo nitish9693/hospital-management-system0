@@ -1,10 +1,8 @@
-// controllers/appointmentController.js
 const Appointment = require("../models/Appointment");
 const Patient = require("../models/Patient");
 const Doctor = require("../models/Doctor");
 
 
-// Create a new appointment
 exports.createAppointment = async (req, res) => {
     try {
         const { patientId, doctorId, date, reason } = req.body;
@@ -30,7 +28,6 @@ exports.createAppointment = async (req, res) => {
     }
 };
 
-// Get all appointments
 exports.getAllAppointments = async (req, res) => {
     try {
         const appointments = await Appointment.find()
@@ -42,7 +39,6 @@ exports.getAllAppointments = async (req, res) => {
     }
 };
 
-// Get appointment by ID
 exports.getAppointmentById = async (req, res) => {
     try {
         const appointment = await Appointment.findById(req.params.id)
@@ -56,7 +52,6 @@ exports.getAppointmentById = async (req, res) => {
     }
 };
 
-// Update appointment
 exports.updateAppointment = async (req, res) => {
     try {
         const appointment = await Appointment.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -66,7 +61,6 @@ exports.updateAppointment = async (req, res) => {
     }
 };
 
-// Delete appointment
 exports.deleteAppointment = async (req, res) => {
     try {
         await Appointment.findByIdAndDelete(req.params.id);

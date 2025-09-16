@@ -2,7 +2,6 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-// Register a new user
 exports.registerUser = async (req, res) => {
   const { name, password, phone, email,  role } = req.body;
 
@@ -29,7 +28,6 @@ exports.registerUser = async (req, res) => {
   }
 };
 
-// Login user
 exports.loginUser = async (req, res) => {
   const { email, password } = req.body;
 
@@ -61,7 +59,6 @@ exports.loginUser = async (req, res) => {
   }
 };
 
-// Get all users (admin only)
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select('-password');
@@ -71,7 +68,6 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
-// Get user by ID
 exports.getUserById = async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select('-password');
@@ -84,7 +80,6 @@ exports.getUserById = async (req, res) => {
   }
 };
 
-// Update user
 exports.updateUser = async (req, res) => {
   try {
     const updates = req.body;
@@ -102,7 +97,6 @@ exports.updateUser = async (req, res) => {
   }
 };
 
-// Delete user
 exports.deleteUser = async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
