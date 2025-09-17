@@ -1,141 +1,98 @@
-const Admin = require("../models/Admin");
+const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: "7d", 
+// JWT generator
+const generateToken = (id, role) => {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET, {
+    expiresIn: "7d",
   });
 };
 
+// ✅ Register new Admin (only existing admin can do this)
 exports.registerAdmin = async (req, res) => {
   try {
-    const { name, email, phone, password } = req.body;
-
-    const adminExists = await Admin.findOne({ email });
-    if (adminExists) {
-      return res.status(400).json({ success: false, message: "Admin already exists" });
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Only admin can create another admin" });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
+    const { name, email, password, phone } = req.body;
 
-    const admin = await Admin.create({
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const newAdmin = new User({
       name,
       email,
       phone,
       password: hashedPassword,
+      role: "admin",
     });
 
+    await newAdmin.save();
+
     res.status(201).json({
-      success: true,
-      message: "Admin registered successfully",
-      data: {
-        _id: admin._id,
-        name: admin.name,
-        email: admin.email,
-        phone: admin.phone,
-        role: admin.role,
-        token: generateToken(admin._id),
+      message: "Admin created successfully",
+      admin: {
+        id: newAdmin._id,
+        name: newAdmin.name,
+        email: newAdmin.email,
+        role: newAdmin.role,
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ message: "Server error", error: error.message });
   }
 };
 
+// ✅ Admin Login
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const admin = await Admin.findOne({ email });
+    const admin = await User.findOne({ email, role: "admin" });
     if (!admin) {
-      return res.status(400).json({ success: false, message: "Invalid credentials" });
+      return res.status(400).json({ message: "Invalid credentials" });
     }
 
     const isMatch = await bcrypt.compare(password, admin.password);
     if (!isMatch) {
-      return res.status(400).json({ success: false, message: "Invalid credentials" });
+      return res.status(400).json({ message: "Invalid credentials" });
     }
 
+    const token = generateToken(admin._id, admin.role);
+
     res.json({
-      success: true,
       message: "Login successful",
-      data: {
-        _id: admin._id,
+      token,
+      admin: {
+        id: admin._id,
         name: admin.name,
         email: admin.email,
-        phone: admin.phone,
         role: admin.role,
-        token: generateToken(admin._id),
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ message: "Server error", error: error.message });
   }
 };
 
+// ✅ Get Admin Profile
 exports.getAdminProfile = async (req, res) => {
   try {
-    const admin = await Admin.findById(req.user.id).select("-password");
-    if (!admin) {
-      return res.status(404).json({ success: false, message: "Admin not found" });
+    const admin = await User.findById(req.user.id).select("-password");
+
+    if (!admin || admin.role !== "admin") {
+      return res.status(403).json({ message: "Access denied" });
     }
-    res.json({ success: true, data: admin });
+
+    res.json(admin);
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ message: "Server error", error: error.message });
   }
 };
 
-exports.updateAdmin = async (req, res) => {
-  try {
-    const { name, phone, password } = req.body;
-
-    const admin = await Admin.findById(req.user.id);
-    if (!admin) {
-      return res.status(404).json({ success: false, message: "Admin not found" });
-    }
-
-    if (name) admin.name = name;
-    if (phone) admin.phone = phone;
-
-    if (password) {
-      const salt = await bcrypt.genSalt(10);
-      admin.password = await bcrypt.hash(password, salt);
-    }
-
-    await admin.save();
-
-    res.json({
-      success: true,
-      message: "Admin updated successfully",
-      data: {
-        _id: admin._id,
-        name: admin.name,
-        email: admin.email,
-        phone: admin.phone,
-        role: admin.role,
-      },
-    });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};
-
-exports.deleteAdmin = async (req, res) => {
-  try {
-    const admin = await Admin.findById(req.params.id);
-    if (!admin) {
-      return res.status(404).json({ success: false, message: "Admin not found" });
-    }
-
-    await admin.deleteOne();
-
-    res.json({
-      success: true,
-      message: "Admin deleted successfully",
-    });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};

@@ -6,13 +6,10 @@ const userSchema = new mongoose.Schema(
       type: String
     },
      password: {
-      type: String,
-      required: true,
+      type: String
     },
     phone: {
-      type: Number,
-      required: true,
-      match: [/^\d{10}$/, 'enter  valid 10-digit phone number'],
+      type: Number
     },
     email: {
       type: String

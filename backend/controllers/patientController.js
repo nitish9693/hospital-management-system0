@@ -1,8 +1,61 @@
+// const Patient = require('models/patient');
 
+// // Create patient
+// exports.createPatient = async (req, res) => {
+//     try {
+//         const patient = new Patient(req.body);
+//         await patient.save();
+//         res.redirect('/patients');
+//     } catch (err) {
+//         res.status(500).send('Error creating patient');
+//     }
+// };
+
+// // Get all patients
+// exports.getAllPatients = async (req, res) => {
+//     try {
+//         const patients = await Patient.find();
+//         res.render('index', { title: 'Patient List', patients });
+//     } catch (err) {
+//         res.status(500).send('Error retrieving patients');
+//     }
+// };
+
+// // Get patient by ID
+// exports.getPatientById = async (req, res) => {
+//     try {
+//         const patient = await Patient.findById(req.params.id);
+//         if (!patient) return res.status(404).send('Patient not found');
+//         res.json(patient);
+//     } catch (err) {
+//         res.status(500).send('Error retrieving patient');
+//     }
+// };
+
+// // Update patient
+// exports.updatePatient = async (req, res) => {
+//     try {
+//         const patient = await Patient.findByIdAndUpdate(req.params.id, req.body, { new: true });
+//         res.json(patient);
+//     } catch (err) {
+//         res.status(400).json({ error: err.message });
+//     }
+// };
+
+// // Delete patient
+// exports.deletePatient = async (req, res) => {
+//     try {
+//         await Patient.findByIdAndDelete(req.params.id);
+//         res.redirect('/patients');
+//     } catch (err) {
+//         res.status(500).send('Error deleting patient');
+//     }
+// };
 
 
 const Patient = require("../models/Patient");
 
+// Create patient
 exports.createPatient = async (req, res) => {
   try {
     const patient = new Patient(req.body);
@@ -13,6 +66,7 @@ exports.createPatient = async (req, res) => {
   }
 };
 
+// Get all patients
 exports.getAllPatients = async (req, res) => {
   try {
     const patients = await Patient.find();
@@ -22,6 +76,7 @@ exports.getAllPatients = async (req, res) => {
   }
 };
 
+// Get patient by ID
 exports.getPatientById = async (req, res) => {
   try {
     const patient = await Patient.findById(req.params.id);
@@ -32,6 +87,7 @@ exports.getPatientById = async (req, res) => {
   }
 };
 
+// Update patient
 exports.updatePatient = async (req, res) => {
   try {
     const patient = await Patient.findByIdAndUpdate(req.params.id, req.body, {
@@ -43,6 +99,7 @@ exports.updatePatient = async (req, res) => {
   }
 };
 
+// Delete patient
 exports.deletePatient = async (req, res) => {
   try {
     await Patient.findByIdAndDelete(req.params.id);
