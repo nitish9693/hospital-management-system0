@@ -2,28 +2,29 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// JWT generate function
+// JWT generator
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+    expiresIn: "7d",
   });
 };
 
-//  Register Admin
+// ✅ Register new Admin (only existing admin can do this)
 exports.registerAdmin = async (req, res) => {
   try {
-    const { name, email, password, phone } = req.body;
-
-    // check if already exists
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      return res.status(400).json({ message: "Admin already exists" });
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Only admin can create another admin" });
     }
 
-    // hash password
+    const { name, email, password, phone } = req.body;
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // create admin
     const newAdmin = new User({
       name,
       email,
@@ -34,12 +35,8 @@ exports.registerAdmin = async (req, res) => {
 
     await newAdmin.save();
 
-    // generate token
-    const token = generateToken(newAdmin._id, newAdmin.role);
-
     res.status(201).json({
-      message: "Admin registered successfully",
-      token,
+      message: "Admin created successfully",
       admin: {
         id: newAdmin._id,
         name: newAdmin.name,
@@ -52,34 +49,31 @@ exports.registerAdmin = async (req, res) => {
   }
 };
 
-//  Login Admin
+// ✅ Admin Login
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // check user
-    const user = await User.findOne({ email, role: "admin" });
-    if (!user) {
+    const admin = await User.findOne({ email, role: "admin" });
+    if (!admin) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // check password
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, admin.password);
     if (!isMatch) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // generate token
-    const token = generateToken(user._id, user.role);
+    const token = generateToken(admin._id, admin.role);
 
     res.json({
       message: "Login successful",
       token,
       admin: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
+        id: admin._id,
+        name: admin.name,
+        email: admin.email,
+        role: admin.role,
       },
     });
   } catch (error) {
@@ -87,7 +81,7 @@ exports.loginAdmin = async (req, res) => {
   }
 };
 
-// Get Admin Profile (JWT protected)
+// ✅ Get Admin Profile
 exports.getAdminProfile = async (req, res) => {
   try {
     const admin = await User.findById(req.user.id).select("-password");
@@ -101,5 +95,4 @@ exports.getAdminProfile = async (req, res) => {
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
-
 
