@@ -1,4 +1,3 @@
-import Layout from "../components/Layout";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -168,125 +167,123 @@ const DoctorDashboard = () => {
         }) || [];
 
     return (
-        <Layout>
-            <div className="p-8 min-h-screen bg-blue-50">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
-                    <h1 className="text-4xl font-bold text-gray-800">Dr. John Doe</h1>
-                    <div className="relative">
-                        <button className="bg-blue-500 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-600 transition">
-                            Profile ▼
-                        </button>
-                        <div className="absolute hidden group-hover:block right-0 mt-2 bg-white shadow-lg rounded-lg w-40">
-                            <ul>
-                                <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                    View Profile
-                                </li>
-                                <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                    Settings
-                                </li>
-                                <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                    Logout
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                    {stats
-                        ? stats.map((stat, idx) => <StatCard key={idx} {...stat} />)
-                        : [1, 2, 3, 4].map((i) => <LoaderCard key={i} />)}
-                </div>
-
-                <div className="mb-10">
-                    <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-2xl font-semibold text-gray-800">
-                            Upcoming Appointments
-                        </h2>
-                        <div className="flex gap-2">
-                            <input
-                                type="text"
-                                placeholder="Search patient..."
-                                className="px-3 py-2 border rounded-lg"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                            />
-                            <select
-                                className="px-3 py-2 border rounded-lg"
-                                value={statusFilter}
-                                onChange={(e) => setStatusFilter(e.target.value)}
-                            >
-                                <option>All</option>
-                                <option>Pending</option>
-                                <option>Confirmed</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {appointments === null ? (
-                            [1, 2, 3].map((i) => <LoaderCard key={i} />)
-                        ) : filteredAppointments.length > 0 ? (
-                            filteredAppointments.map((appt, idx) => (
-                                <AppointmentCard key={idx} {...appt} />
-                            ))
-                        ) : (
-                            <EmptyState message="No appointments found" />
-                        )}
-                    </div>
-                </div>
-
-                <div className="mb-10">
-                    <h2 className="text-2xl font-semibold mb-4 text-gray-800">
-                        Recent Patients
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {patients === null ? (
-                            [1, 2, 3].map((i) => <LoaderCard key={i} />)
-                        ) : patients.length > 0 ? (
-                            patients.map((patient) => (
-                                <div
-                                    key={patient.id}
-                                    onClick={() => navigate(`/patients/${patient.id}`)}
-                                    className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
-                                >
-                                    <p className="font-semibold text-gray-800">{patient.name}</p>
-                                    <p className="text-gray-500">View patient details</p>
-                                </div>
-                            ))
-                        ) : (
-                            <EmptyState message="No patients found" />
-                        )}
-                    </div>
-                </div>
-
-                <div>
-                    <h2 className="text-2xl font-semibold mb-4 text-gray-800">
-                        Pending Lab Reports
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {labReports === null ? (
-                            [1, 2].map((i) => <LoaderCard key={i} />)
-                        ) : labReports.length > 0 ? (
-                            labReports.map((report) => (
-                                <div
-                                    key={report.id}
-                                    onClick={() => navigate(`/lab-reports/${report.id}`)}
-                                    className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
-                                >
-                                    <p className="font-semibold text-gray-800">
-                                        {report.patient}
-                                    </p>
-                                    <p className="text-gray-500">{report.test}</p>
-                                    <p className="text-gray-400 text-sm">View details</p>
-                                </div>
-                            ))
-                        ) : (
-                            <EmptyState message="No lab reports pending" />
-                        )}
+        <div className="p-8 min-h-screen bg-blue-50">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+                <h1 className="text-4xl font-bold text-gray-800">Dr. John Doe</h1>
+                <div className="relative">
+                    <button className="bg-blue-500 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-600 transition">
+                        Profile ▼
+                    </button>
+                    <div className="absolute hidden group-hover:block right-0 mt-2 bg-white shadow-lg rounded-lg w-40">
+                        <ul>
+                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                View Profile
+                            </li>
+                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Settings
+                            </li>
+                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                Logout
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </Layout>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                {stats
+                    ? stats.map((stat, idx) => <StatCard key={idx} {...stat} />)
+                    : [1, 2, 3, 4].map((i) => <LoaderCard key={i} />)}
+            </div>
+
+            <div className="mb-10">
+                <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-2xl font-semibold text-gray-800">
+                        Upcoming Appointments
+                    </h2>
+                    <div className="flex gap-2">
+                        <input
+                            type="text"
+                            placeholder="Search patient..."
+                            className="px-3 py-2 border rounded-lg"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                        <select
+                            className="px-3 py-2 border rounded-lg"
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value)}
+                        >
+                            <option>All</option>
+                            <option>Pending</option>
+                            <option>Confirmed</option>
+                        </select>
+                    </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {appointments === null ? (
+                        [1, 2, 3].map((i) => <LoaderCard key={i} />)
+                    ) : filteredAppointments.length > 0 ? (
+                        filteredAppointments.map((appt, idx) => (
+                            <AppointmentCard key={idx} {...appt} />
+                        ))
+                    ) : (
+                        <EmptyState message="No appointments found" />
+                    )}
+                </div>
+            </div>
+
+            <div className="mb-10">
+                <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+                    Recent Patients
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {patients === null ? (
+                        [1, 2, 3].map((i) => <LoaderCard key={i} />)
+                    ) : patients.length > 0 ? (
+                        patients.map((patient) => (
+                            <div
+                                key={patient.id}
+                                onClick={() => navigate(`/patients/${patient.id}`)}
+                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
+                            >
+                                <p className="font-semibold text-gray-800">{patient.name}</p>
+                                <p className="text-gray-500">View patient details</p>
+                            </div>
+                        ))
+                    ) : (
+                        <EmptyState message="No patients found" />
+                    )}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+                    Pending Lab Reports
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {labReports === null ? (
+                        [1, 2].map((i) => <LoaderCard key={i} />)
+                    ) : labReports.length > 0 ? (
+                        labReports.map((report) => (
+                            <div
+                                key={report.id}
+                                onClick={() => navigate(`/lab-reports/${report.id}`)}
+                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
+                            >
+                                <p className="font-semibold text-gray-800">
+                                    {report.patient}
+                                </p>
+                                <p className="text-gray-500">{report.test}</p>
+                                <p className="text-gray-400 text-sm">View details</p>
+                            </div>
+                        ))
+                    ) : (
+                        <EmptyState message="No lab reports pending" />
+                    )}
+                </div>
+            </div>
+        </div>
     );
 };
 

@@ -1,342 +1,100 @@
-import { useState, useEffect } from "react";
-import Layout from "../components/Layout";
-import axios from "axios";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function ReceptionistDashboard() {
-    const [activeTab, setActiveTab] = useState("doctors");
+    const [activeTab, setActiveTab] = useState("patients");
 
-    // Data states
-    const [doctors, setDoctors] = useState([]);
-    const [patients, setPatients] = useState([]);
-    const [appointments, setAppointments] = useState([]);
-    const [labReports, setLabReports] = useState([]);
-    const [medicineReports, setMedicineReports] = useState([]);
-
-    // Search states
-    const [doctorSearch, setDoctorSearch] = useState("");
-    const [patientSearch, setPatientSearch] = useState("");
-    const [appointmentSearch, setAppointmentSearch] = useState("");
-    const [labSearch, setLabSearch] = useState("");
-    const [medicineSearch, setMedicineSearch] = useState("");
-
-    // Form states
-    const [patientForm, setPatientForm] = useState({ name: "", age: "", phone: "" });
-    const [appointmentForm, setAppointmentForm] = useState({ patient: "", doctor: "", date: "" });
-    const [doctorForm, setDoctorForm] = useState({ name: "", specialty: "" });
-    const [editingDoctor, setEditingDoctor] = useState(null); // null = add, object = edit
-
-    // Fetch data
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const [doctorRes, patientRes, appointmentRes, labRes, medicineRes] = await Promise.all([
-                    axios.get("http://localhost:5000/api/doctors"),
-                    axios.get("http://localhost:5000/api/patients"),
-                    axios.get("http://localhost:5000/api/appointments"),
-                    axios.get("http://localhost:5000/api/labs"),
-                    axios.get("http://localhost:5000/api/medicines"),
-                ]);
-
-                setDoctors(doctorRes.data);
-                setPatients(patientRes.data);
-                setAppointments(appointmentRes.data);
-                setLabReports(labRes.data);
-                setMedicineReports(medicineRes.data);
-            } catch (err) {
-                console.error("Error fetching data", err);
-            }
-        };
-        fetchData();
-    }, []);
-
-    // Delete functions
-    const deleteItem = async (type, id) => {
-        try {
-            await axios.delete(`http://localhost:5000/api/${type}/${id}`);
-            switch (type) {
-                case "doctors": setDoctors(doctors.filter(d => d.id !== id)); break;
-                case "patients": setPatients(patients.filter(p => p.id !== id)); break;
-                case "appointments": setAppointments(appointments.filter(a => a.id !== id)); break;
-                case "labs": setLabReports(labReports.filter(l => l.id !== id)); break;
-                case "medicines": setMedicineReports(medicineReports.filter(m => m.id !== id)); break;
-            }
-        } catch (err) {
-            console.error(`Error deleting ${type}`, err);
-        }
-    };
-
-    // Add/Edit Doctor
-    const handleDoctorSubmit = async (e) => {
-        e.preventDefault();
-        if (!doctorForm.name || !doctorForm.specialty) return;
-
-        try {
-            if (editingDoctor) {
-                const res = await axios.put(`http://localhost:5000/api/doctors/${editingDoctor.id}`, doctorForm);
-                setDoctors(doctors.map(d => (d.id === editingDoctor.id ? res.data : d)));
-                setEditingDoctor(null);
-            } else {
-                const res = await axios.post("http://localhost:5000/api/doctors", doctorForm);
-                setDoctors([...doctors, res.data]);
-            }
-            setDoctorForm({ name: "", specialty: "" });
-            setActiveTab("doctors");
-        } catch (err) {
-            console.error("Error adding/editing doctor", err);
-        }
-    };
-
-    // Add Patient
-    const handlePatientSubmit = async (e) => {
-        e.preventDefault();
-        if (!patientForm.name || !patientForm.age) return;
-        try {
-            const res = await axios.post("http://localhost:5000/api/patients", patientForm);
-            setPatients([...patients, res.data]);
-            setPatientForm({ name: "", age: "", phone: "" });
-            setActiveTab("patients");
-        } catch (err) {
-            console.error("Error adding patient", err);
-        }
-    };
-
-    // Add Appointment
-    const handleAppointmentSubmit = async (e) => {
-        e.preventDefault();
-        if (!appointmentForm.patient || !appointmentForm.doctor || !appointmentForm.date) return;
-        try {
-            const res = await axios.post("http://localhost:5000/api/appointments", appointmentForm);
-            setAppointments([...appointments, res.data]);
-            setAppointmentForm({ patient: "", doctor: "", date: "" });
-            setActiveTab("appointments");
-        } catch (err) {
-            console.error("Error adding appointment", err);
-        }
-    };
-
-    // Menu
-    const menu = [
-        { key: "doctors", label: "Doctor List" },
-        { key: "patients", label: "Patient List" },
-        { key: "appointments", label: "Appointment List" },
-        { key: "doctorForm", label: editingDoctor ? "Edit Doctor" : "Add Doctor" },
-        { key: "patientForm", label: "Patient Form" },
-        { key: "appointmentForm", label: "Appointment Form" },
-        { key: "labReports", label: "Lab Reports" },
-        { key: "medicineReports", label: "Medicine Reports" },
+    const tabs = [
+        { key: "patients", label: "Patients" },
+        { key: "appointments", label: "Appointments" },
+        { key: "doctors", label: "Doctors" },
+        { key: "billing", label: "Billing" },
+        // { key: "profile", label: "Profile" },
     ];
 
-    // Render content
-    const renderContent = () => {
-        switch (activeTab) {
-            case "doctors":
-                return (
-                    <div>
-                        <div className="mb-4 flex gap-2">
-                            <button
-                                onClick={() => { setEditingDoctor(null); setDoctorForm({ name: "", specialty: "" }); setActiveTab("doctorForm"); }}
-                                className="bg-green-500 text-white px-3 py-1 rounded"
-                            >
-                                Add Doctor
-                            </button>
-                        </div>
-                        <TableComponent
-                            data={doctors}
-                            search={doctorSearch}
-                            setSearch={setDoctorSearch}
-                            columns={["ID", "Name", "Specialty"]}
-                            filterFields={["id", "name"]}
-                            deleteAction={(id) => deleteItem("doctors", id)}
-                            editAction={(doctor) => { setEditingDoctor(doctor); setDoctorForm({ name: doctor.name, specialty: doctor.specialty }); setActiveTab("doctorForm"); }}
-                        />
-                    </div>
-                );
+    const tabClasses = (tab) =>
+        `px-5 py-2 rounded-full font-semibold transition duration-200 shadow-sm 
+        ${activeTab === tab
+            ? "bg-red-500 text-white scale-105"
+            : "bg-white text-gray-700 border border-gray-300 hover:bg-red-100 hover:text-red-600"
+        }`;
 
-            case "patients":
-                return (
-                    <TableComponent
-                        data={patients}
-                        search={patientSearch}
-                        setSearch={setPatientSearch}
-                        columns={["ID", "Name", "Age", "Phone"]}
-                        filterFields={["id", "name"]}
-                        deleteAction={(id) => deleteItem("patients", id)}
-                    />
-                );
-
-            case "appointments":
-                return (
-                    <TableComponent
-                        data={appointments}
-                        search={appointmentSearch}
-                        setSearch={setAppointmentSearch}
-                        columns={["ID", "Patient", "Doctor", "Date"]}
-                        filterFields={["id", "patient", "doctor"]}
-                        deleteAction={(id) => deleteItem("appointments", id)}
-                    />
-                );
-
-            case "labReports":
-                return (
-                    <TableComponent
-                        data={labReports}
-                        search={labSearch}
-                        setSearch={setLabSearch}
-                        columns={["ID", "Patient", "Test Name", "Result"]}
-                        filterFields={["id", "patient"]}
-                        deleteAction={(id) => deleteItem("labs", id)}
-                    />
-                );
-
-            case "medicineReports":
-                return (
-                    <TableComponent
-                        data={medicineReports}
-                        search={medicineSearch}
-                        setSearch={setMedicineSearch}
-                        columns={["ID", "Patient", "Medicine Name", "Dosage"]}
-                        filterFields={["id", "patient"]}
-                        deleteAction={(id) => deleteItem("medicines", id)}
-                    />
-                );
-
-            case "doctorForm":
-                return (
-                    <FormComponent
-                        form={doctorForm}
-                        setForm={setDoctorForm}
-                        handleSubmit={handleDoctorSubmit}
-                        fields={["name", "specialty"]}
-                        title={editingDoctor ? "Edit Doctor" : "Add Doctor"}
-                    />
-                );
-
-            case "patientForm":
-                return (
-                    <FormComponent
-                        form={patientForm}
-                        setForm={setPatientForm}
-                        handleSubmit={handlePatientSubmit}
-                        fields={["name", "age", "phone"]}
-                        title="Add Patient"
-                    />
-                );
-
-            case "appointmentForm":
-                return (
-                    <FormComponent
-                        form={appointmentForm}
-                        setForm={setAppointmentForm}
-                        handleSubmit={handleAppointmentSubmit}
-                        fields={["patient", "doctor", "date"]}
-                        title="Add Appointment"
-                    />
-                );
-
-            default:
-                return null;
-        }
-    };
+    const linkClasses = `block w-full px-4 py-2 text-left text-blue-600 hover:text-blue-800 hover:underline transition`;
 
     return (
-        <Layout>
-            <div className="min-h-screen bg-gray-100 p-6">
-                {/* Menu */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-6">
-                    {menu.map((item) => (
-                        <button
-                            key={item.key}
-                            onClick={() => setActiveTab(item.key)}
-                            className={`px-4 py-2 rounded shadow text-sm font-semibold ${activeTab === item.key ? "bg-blue-500 text-white" : "bg-white hover:bg-gray-200"
-                                }`}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                </div>
+        <div className="min-h-screen bg-gray-50 py-10 px-4 md:px-10">
+            <h1 className="text-4xl font-extrabold text-center text-gray-800 mb-10">Receptionist Dashboard</h1>
 
-                {/* Content */}
-                <div className="bg-white rounded shadow p-4">{renderContent()}</div>
+
+            <div className="flex justify-center mb-10 flex-wrap gap-4">
+                {tabs.map((tab) => (
+                    <button
+                        key={tab.key}
+                        onClick={() => setActiveTab(tab.key)}
+                        className={tabClasses(tab.key)}
+                    >
+                        {tab.label}
+                    </button>
+                ))}
             </div>
-        </Layout>
+
+            <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg transition">
+                {activeTab === "patients" && (
+                    <div>
+                        <h2 className="text-2xl font-bold mb-6 text-gray-700">Patient Management</h2>
+                        <ul className="space-y-2">
+                            <li><Link to="/patient-form" className={linkClasses}>➕ Add New Patient</Link></li>
+                            <li><Link to="/patient-list" className={linkClasses}>🔍 View/Search Patients</Link></li>
+                            {/* <li><Link to="/update-patient" className={linkClasses}>✏️ Update Patient Details</Link></li>
+                            <li><Link to="/patient-history" className={linkClasses}>📋 Patient History / Reports</Link></li> */}
+                        </ul>
+                    </div>
+                )}
+
+                {activeTab === "appointments" && (
+                    <div>
+                        <h2 className="text-2xl font-bold mb-6 text-gray-700">Appointment Management</h2>
+                        <ul className="space-y-2">
+                            <li><Link to="/appointment-form" className={linkClasses}>🗓️ Schedule Appointment</Link></li>
+                            <li><Link to="/appointment-list" className={linkClasses}>📁 View/Edit/Cancel Appointments</Link></li>
+                            <li><Link to="/appointment-calendar" className={linkClasses}>📆 Appointment Calendar</Link></li>
+                        </ul>
+                    </div>
+                )}
+
+                {activeTab === "doctors" && (
+                    <div>
+                        <h2 className="text-2xl font-bold mb-6 text-gray-700">Doctor Management</h2>
+                        <ul className="space-y-2">
+                            <li><Link to="/doctors" className={linkClasses}>👨‍⚕️ Doctor List</Link></li>
+                            <li><Link to="/doctor-schedule" className={linkClasses}>🕒 Doctor Availability / Schedule</Link></li>
+                            <li><Link to="/assign-appointments" className={linkClasses}>📋 Assign Appointments</Link></li>
+                        </ul>
+                    </div>
+                )}
+
+                {activeTab === "billing" && (
+                    <div>
+                        <h2 className="text-2xl font-bold mb-6 text-gray-700">Billing & Payments</h2>
+                        <ul className="space-y-2">
+                            <li><Link to="/generate-bill" className={linkClasses}>💰 Generate Bills</Link></li>
+                            <li><Link to="/payment-records" className={linkClasses}>📑 Payment Records</Link></li>
+                            <li><Link to="/invoice-print" className={linkClasses}>🖨️ Invoice / Receipt Print</Link></li>
+                        </ul>
+                    </div>
+                )}
+
+                {/* {activeTab === "profile" && (
+                    <div>
+                        <h2 className="text-2xl font-bold mb-6 text-gray-700">Profile & Settings</h2>
+                        <ul className="space-y-2">
+                            <li><Link to="/update-profile" className={linkClasses}>⚙️ Update Profile</Link></li>
+                            <li><Link to="/change-password" className={linkClasses}>🔐 Change Password</Link></li>
+                            <li><Link to="/logout" className={linkClasses}>🚪 Logout</Link></li>
+                        </ul>
+                    </div>
+                )} */}
+            </div>
+        </div>
     );
 }
-
-// Reusable Table component
-const TableComponent = ({ data, search, setSearch, columns, filterFields, deleteAction, editAction }) => (
-    <div>
-        <h2 className="text-xl font-bold mb-4">{columns[0]} List</h2>
-        <input
-            type="text"
-            placeholder="Search..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="border p-2 rounded mb-4 w-full"
-        />
-        <table className="w-full border">
-            <thead>
-                <tr className="bg-gray-100">
-                    {columns.map((col, i) => (
-                        <th key={i} className="p-2 border">{col}</th>
-                    ))}
-                    <th className="p-2 border">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {data
-                    .filter((item) =>
-                        search
-                            ? filterFields.some((field) =>
-                                item[field].toString().toLowerCase().includes(search.toLowerCase())
-                            )
-                            : true
-                    )
-                    .map((item) => (
-                        <tr key={item.id}>
-                            {columns.map((col, i) => (
-                                <td key={i} className="p-2 border">{item[filterFields[i]] || item[Object.keys(item)[i]]}</td>
-                            ))}
-                            <td className="p-2 border flex gap-2">
-                                {editAction && (
-                                    <button
-                                        onClick={() => editAction(item)}
-                                        className="bg-yellow-500 text-white px-2 py-1 rounded"
-                                    >
-                                        Edit
-                                    </button>
-                                )}
-                                <button
-                                    onClick={() => deleteAction(item.id)}
-                                    className="bg-red-500 text-white px-2 py-1 rounded"
-                                >
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    ))}
-            </tbody>
-        </table>
-    </div>
-);
-
-// Reusable Form component
-const FormComponent = ({ form, setForm, handleSubmit, fields, title }) => (
-    <div>
-        <h2 className="text-xl font-bold mb-4">{title}</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-            {fields.map((field) => (
-                <input
-                    key={field}
-                    type={field === "age" || field === "date" ? "number" : "text"}
-                    placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                    value={form[field]}
-                    onChange={(e) => setForm({ ...form, [field]: e.target.value })}
-                    className="border p-2 rounded w-full"
-                />
-            ))}
-            <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">
-                Submit
-            </button>
-        </form>
-    </div>
-);

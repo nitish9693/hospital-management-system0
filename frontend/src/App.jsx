@@ -28,12 +28,19 @@ import DoctorProfile from "./pages/Doctor/DoctorProfile";
 import DoctorSpecializations from "./pages/Doctor/DoctorProfile"
 
 import PatientList from "./pages/Patient/PatientList";
-import PatientForm from "./pages/Patient/PatientForm"
-import PatientProfile from "./pages/Patient/PatientProfile"
+// import PatientProfile from "./pages/Patient/PatientProfile"
+
+import Appointments from "./pages/Appointmant/AppointmentList";
 
 import Inventory from "./pages/Pharmacy/Inventry"
 import Billing from "./pages/Pharmacy/Billing"
 import Orders from "./pages/Pharmacy/Order";
+
+import DoctorForm from "./components/forms/DoctorFrom"
+import NurseForm from "./components/forms/NurseForm"
+import AppointmentForm from "./components/forms/AppointmentForm"
+import ReceptionistForm from "./components/forms/RecptionistForm"
+import PatientForm from "./components/forms/PatientForm"
 
 function App() {
 
@@ -42,51 +49,58 @@ function App() {
       <Router>
 
         <Routes>
-          {/* Home route */}
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
+
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/doctor" element={<Doctor />} />
+            <Route path="/patient" element={<Patient />} />
+            <Route path="/appointment" element={<Appointment />} />
+            <Route path="/lab" element={<Lab />} />
+            <Route path="/pharmacy" element={<Pharmacy />} />
+            <Route path="/receptionist" element={<Receptionist />} />
+
+            {/* Dashboards */}
+            <Route path="/admin-dashboard" element={<AdminDashboard />} />
+            <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+            <Route path="/lab-dashboard" element={<LabDashboard />} />
+            <Route path="/medical-dashboard" element={<MedicalStoreDashboard />} />
+            <Route path="/nurse-dashboard" element={<NurseDashboard />} />
+            <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
+            <Route path="/recptionist-dashboard" element={<ReceptionistDashboard />} />
+
+            {/* Doctor */}
+            <Route path="/doctor-list" element={<DoctorList />} />
+            <Route path="/doctor-profile" element={<DoctorProfile />} />
+            <Route path="/doctor-specializations" element={<DoctorSpecializations />} />
+            <Route path="/doctor-profile/:id" element={<DoctorProfile />} />
+
+            {/* Patient */}
+            <Route path="/patient-list" element={<PatientList />} />
+            {/* <Route path="/patient-form" element={<PatientForm />} />
+          <Route path="/patient-profile" element={<PatientProfile />} /> */}
+
+            <Route path="/appointment-list" element={<Appointments />} />
+
+            {/* Auth */}
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgetPassword />} />
+            <Route path="/login" element={<Login />} />
+
+
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/billing" element={<Billing />} />
+            <Route path="/orders" element={<Orders />} />
+
+
+            <Route path="/doctor-form" element={<DoctorForm />} />
+            <Route path="/nurse-form" element={<NurseForm />} />
+            <Route path="/patient-form" element={<PatientForm />} />
+            <Route path="/recptionist-form" element={<ReceptionistForm />} />
+            <Route path="/appointment-form" element={<AppointmentForm />} />
+
+            <Route path="*" element={<PageNotFound />} />
           </Route>
-
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/doctor" element={<Doctor />} />
-          <Route path="/patient" element={<Patient />} />
-          <Route path="/appointment" element={<Appointment />} />
-          <Route path="/lab" element={<Lab />} />
-          <Route path="/pharmacy" element={<Pharmacy />} />
-          <Route path="/receptionist" element={<Receptionist />} />
-
-          {/* Dashboards */}
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
-          <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-          <Route path="/lab-dashboard" element={<LabDashboard />} />
-          <Route path="/medical-dashboard" element={<MedicalStoreDashboard />} />
-          <Route path="/nurse-dashboard" element={<NurseDashboard />} />
-          <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
-          <Route path="/recptionist-dashboard" element={<ReceptionistDashboard />} />
-
-          {/* Doctor */}
-          <Route path="/doctor-list" element={<DoctorList />} />
-          <Route path="/doctor-profile" element={<DoctorProfile />} />
-          <Route path="/doctor-specializations" element={<DoctorSpecializations />} />
-          <Route path="/doctor-profile/:id" element={<DoctorProfile />} />
-
-          {/* Patient */}
-          <Route path="/patient-list" element={<PatientList />} />
-          <Route path="/patient-form" element={<PatientForm />} />
-          <Route path="/patient-profile" element={<PatientProfile />} />
-
-          {/* Auth */}
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgetPassword />} />
-          <Route path="/login" element={<Login />} />
-
-
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/billing" element={<Billing />} />
-          <Route path="/orders" element={<Orders />} />
-
-          {/* 404 */}
-          <Route path="*" element={<PageNotFound />} />
         </Routes>
 
 
