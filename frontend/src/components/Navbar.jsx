@@ -59,7 +59,10 @@ const Navbar = () => {
         {
             key: "dashboard",
             title: "Dashboard",
-            links: [{ to: "/admin-dashboard", label: "Admin Dashboard" }]
+            links: [{ to: "/admin-dashboard", label: "Admin Dashboard" },
+                 { to: "/lab-dashboard", label: "Lab Dashboard" },
+                 { to: "/medical-dashboard", label: "Medical Dashboard" },
+                 { to: "/nurse-dashboard", label: "Nurse Dashboard" }]
         },
         {
             key: "doctor",
