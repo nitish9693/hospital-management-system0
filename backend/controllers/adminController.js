@@ -2,14 +2,12 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// JWT generator
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
 };
 
-// ✅ Register new Admin (only existing admin can do this)
 exports.registerAdmin = async (req, res) => {
   try {
     if (req.user.role !== "admin") {
@@ -49,7 +47,6 @@ exports.registerAdmin = async (req, res) => {
   }
 };
 
-// ✅ Admin Login
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -81,7 +78,6 @@ exports.loginAdmin = async (req, res) => {
   }
 };
 
-// ✅ Get Admin Profile
 exports.getAdminProfile = async (req, res) => {
   try {
     const admin = await User.findById(req.user.id).select("-password");
