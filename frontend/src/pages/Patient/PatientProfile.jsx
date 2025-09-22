@@ -1,141 +1,98 @@
-// src/pages/patient/PatientProfile.js
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import Layout from "../../components/Layout";
-import axios from "axios";
-
-const patientApi = "https://jsonplaceholder.typicode.com/users";
-const appointmentsApi = "https://jsonplaceholder.typicode.com/posts";
-const labReportsApi = "https://jsonplaceholder.typicode.com/comments";
-const prescriptionsApi = "https://jsonplaceholder.typicode.com/todos";
+import { useLocation, useParams } from "react-router-dom";
+import { useState } from "react";
 
 export default function PatientProfile() {
     const { id } = useParams();
-    const [patient, setPatient] = useState(null);
-    const [appointments, setAppointments] = useState([]);
-    const [labReports, setLabReports] = useState([]);
-    const [prescriptions, setPrescriptions] = useState([]);
+    const location = useLocation();
+    const patient = location.state?.patient;
 
-    useEffect(() => {
-        const fetchPatient = async () => {
-            try {
-                const res = await axios.get(`${patientApi}/${id}`);
-                setPatient({
-                    id: res.data.id,
-                    name: res.data.name,
-                    age: 30,
-                    gender: "Male",
-                    contact: "9876543210",
-                    address: res.data.address?.street || "Unknown",
-                });
-            } catch (err) {
-                console.error(err);
-            }
-        };
+    const fallbackPatient = {
+        name: "",
+        age: "",
+        gender: "",
+        contact: "",
+        bloodGroup: "",
+        allergies: "",
+        medicalHistory: "No medical history available",
+        appointments: [],
+        prescriptions: [],
+    };
 
-        const fetchAppointments = async () => {
-            try {
-                const res = await axios.get(appointmentsApi);
-                const data = res.data.slice(0, 5).map((item) => ({
-                    id: item.id,
-                    doctor: `Dr. ${item.title.split(" ")[0]}`,
-                    date: `2025-09-${item.id}`,
-                    notes: item.body,
-                }));
-                setAppointments(data);
-            } catch (err) {
-                console.error(err);
-            }
-        };
-
-        const fetchLabReports = async () => {
-            try {
-                const res = await axios.get(labReportsApi);
-                const data = res.data.slice(0, 3).map((item) => ({
-                    id: item.id,
-                    test: `Test ${item.id}`,
-                    result: item.body.substring(0, 20),
-                    status: "Pending",
-                }));
-                setLabReports(data);
-            } catch (err) {
-                console.error(err);
-            }
-        };
-
-        const fetchPrescriptions = async () => {
-            try {
-                const res = await axios.get(prescriptionsApi);
-                const data = res.data.slice(0, 3).map((item) => ({
-                    id: item.id,
-                    medicine: `Medicine ${item.id}`,
-                    dosage: "1 tablet daily",
-                    duration: "5 days",
-                }));
-                setPrescriptions(data);
-            } catch (err) {
-                console.error(err);
-            }
-        };
-
-        fetchPatient();
-        fetchAppointments();
-        fetchLabReports();
-        fetchPrescriptions();
-    }, [id]);
-
-    if (!patient) return <Layout><p className="p-6">Loading patient...</p></Layout>;
+    const [profile] = useState(patient || fallbackPatient);
 
     return (
-        <Layout>
-            <div className="max-w-6xl mx-auto p-6 space-y-8">
-                <div className="bg-white p-6 rounded-lg shadow-md">
-                    <h2 className="text-3xl font-bold mb-4">{patient.name}</h2>
-                    <p><strong>Age:</strong> {patient.age}</p>
-                    <p><strong>Gender:</strong> {patient.gender}</p>
-                    <p><strong>Contact:</strong> {patient.contact}</p>
-                    <p><strong>Address:</strong> {patient.address}</p>
-                </div>
+        <div className="max-w-6xl mx-auto p-6">
+            <h1 className="text-3xl font-bold mb-6 text-gray-800">
+                Patient Profile: {profile.name}
+            </h1>
 
-                <div className="bg-white p-6 rounded-lg shadow-md">
-                    <h3 className="text-2xl font-semibold mb-4">Appointments</h3>
-                    <ul className="space-y-2">
-                        {appointments.map((appt) => (
-                            <li key={appt.id} className="border-b py-2">
-                                <p><strong>Doctor:</strong> {appt.doctor}</p>
-                                <p><strong>Date:</strong> {appt.date}</p>
-                                <p><strong>Notes:</strong> {appt.notes}</p>
-                            </li>
-                        ))}
-                    </ul>
+            <section className="bg-white p-6 rounded-lg shadow mb-6">
+                <h2 className="text-2xl font-semibold mb-4">Contact Information</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p><strong>Age:</strong> {profile.age}</p>
+                    <p><strong>Gender:</strong> {profile.gender}</p>
+                    <p><strong>Contact:</strong> {profile.contact}</p>
+                    <p><strong>Blood Group:</strong> {profile.bloodGroup}</p>
+                    <p><strong>Allergies:</strong> {profile.allergies}</p>
                 </div>
+            </section>
 
-                <div className="bg-white p-6 rounded-lg shadow-md">
-                    <h3 className="text-2xl font-semibold mb-4">Lab Reports</h3>
-                    <ul className="space-y-2">
-                        {labReports.map((lab) => (
-                            <li key={lab.id} className="border-b py-2">
-                                <p><strong>Test:</strong> {lab.test}</p>
-                                <p><strong>Result:</strong> {lab.result}</p>
-                                <p><strong>Status:</strong> {lab.status}</p>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+            <section className="bg-white p-6 rounded-lg shadow mb-6">
+                <h2 className="text-2xl font-semibold mb-4">Medical History</h2>
+                <p>{profile.medicalHistory}</p>
+            </section>
 
-                <div className="bg-white p-6 rounded-lg shadow-md">
-                    <h3 className="text-2xl font-semibold mb-4">Prescriptions</h3>
-                    <ul className="space-y-2">
-                        {prescriptions.map((presc) => (
-                            <li key={presc.id} className="border-b py-2">
-                                <p><strong>Medicine:</strong> {presc.medicine}</p>
-                                <p><strong>Dosage:</strong> {presc.dosage}</p>
-                                <p><strong>Duration:</strong> {presc.duration}</p>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </Layout>
+            <section className="bg-white p-6 rounded-lg shadow mb-6">
+                <h2 className="text-2xl font-semibold mb-4">Appointments</h2>
+                {profile.appointments.length > 0 ? (
+                    <table className="min-w-full border border-gray-300">
+                        <thead className="bg-gray-100">
+                            <tr>
+                                <th className="border p-2 text-left">Date</th>
+                                <th className="border p-2 text-left">Doctor</th>
+                                <th className="border p-2 text-left">Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {profile.appointments.map((appt, idx) => (
+                                <tr key={idx} className="hover:bg-gray-50">
+                                    <td className="border p-2">{appt.date}</td>
+                                    <td className="border p-2">{appt.doctorName}</td>
+                                    <td className="border p-2">{appt.reason}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                ) : (
+                    <p className="text-gray-500">No appointments available</p>
+                )}
+            </section>
+
+            <section className="bg-white p-6 rounded-lg shadow mb-6">
+                <h2 className="text-2xl font-semibold mb-4">Prescriptions</h2>
+                {profile.prescriptions.length > 0 ? (
+                    <table className="min-w-full border border-gray-300">
+                        <thead className="bg-gray-100">
+                            <tr>
+                                <th className="border p-2 text-left">Date</th>
+                                <th className="border p-2 text-left">Medicine</th>
+                                <th className="border p-2 text-left">Dosage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {profile.prescriptions.map((pres, idx) => (
+                                <tr key={idx} className="hover:bg-gray-50">
+                                    <td className="border p-2">{pres.date}</td>
+                                    <td className="border p-2">{pres.medicine}</td>
+                                    <td className="border p-2">{pres.dosage}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                ) : (
+                    <p className="text-gray-500">No prescriptions available</p>
+                )}
+            </section>
+        </div>
     );
 }

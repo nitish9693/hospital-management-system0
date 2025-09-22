@@ -5,31 +5,40 @@ import { FaStar } from "react-icons/fa";
 export default function DoctorProfile() {
     const { id } = useParams();
     const location = useLocation();
-    const doctor = location.state;
+    const doctor = location.state?.doctor;
+
+    // Agar doctor data nahi mila toh safe fallback
+    if (!doctor) {
+        return <p className="text-center p-5">Doctor details not found for ID {id}</p>;
+    }
+
     const role = doctor?.role || "patient";
 
     const [profile, setProfile] = useState({
         ...doctor,
-        achievements: "Published 5+ research papers.",
-        qualifications: "MBBS, MD",
-        rating: 4,
-        reviews: ["Very good doctor", "Helpful and kind"],
+        achievements: doctor?.achievements || "Published 5+ research papers.",
+        qualifications: doctor?.qualifications || "MBBS, MD",
+        rating: doctor?.rating || 4,
+        reviews: doctor?.reviews || ["Very good doctor", "Helpful and kind"],
     });
 
     const [isEditing, setIsEditing] = useState(false);
     const [newReview, setNewReview] = useState("");
     const [newRating, setNewRating] = useState(0);
 
+    // Update profile input
     const handleChange = (e) => {
         const { name, value } = e.target;
         setProfile({ ...profile, [name]: value });
     };
 
+    // Save edited profile
     const handleSave = () => {
         setIsEditing(false);
-        console.log("Updated Profile:", profile);
+        console.log("✅ Updated Profile:", profile);
     };
 
+    // Add review
     const handleAddReview = () => {
         if (newReview.trim() !== "") {
             setProfile({
@@ -42,17 +51,13 @@ export default function DoctorProfile() {
         }
     };
 
-    if (!doctor) {
-        return <p className="text-center p-5">Doctor details not found for ID {id}</p>;
-    }
-
     return (
         <div className="max-w-5xl mx-auto p-6">
             <div className="bg-white shadow-lg rounded-2xl overflow-hidden flex flex-col md:flex-row">
-                {/* Left */}
+                {/* Left: Profile Info */}
                 <div className="bg-gray-100 p-6 flex flex-col items-center md:w-1/3">
                     <img
-                        src={profile.profileImage}
+                        src={profile.profileImage || "https://via.placeholder.com/150"}
                         alt={profile.name}
                         className="w-40 h-40 object-cover rounded-full border-4 border-blue-500 shadow-md"
                     />
@@ -60,15 +65,15 @@ export default function DoctorProfile() {
                     <p className="text-gray-600">{profile.specialization}</p>
                 </div>
 
-                {/* Right */}
+                {/* Right: Details */}
                 <div className="p-6 md:w-2/3">
                     <p><strong>Experience:</strong> {profile.experience} years</p>
-                    <p><strong>Contact:</strong> {profile.contact}</p>
+                    <p><strong>Contact:</strong> {profile.contact || "Not Available"}</p>
 
-                    {/* Achievements & Qualifications (Only for Admin/Doctor) */}
+                    {/* Achievements & Qualifications (Visible to Admin/Doctor only) */}
                     {["admin", "doctor"].includes(role) && (
                         <>
-                            <div className="mb-4">
+                            <div className="mb-4 mt-4">
                                 <label className="block font-semibold">Achievements:</label>
                                 {isEditing ? (
                                     <textarea
@@ -98,7 +103,7 @@ export default function DoctorProfile() {
                         </>
                     )}
 
-                    {/* Reviews (Everyone can see) */}
+                    {/* Reviews */}
                     <div className="mb-4">
                         <label className="block font-semibold">Reviews:</label>
                         <ul className="list-disc ml-6 text-gray-700 mt-1">
@@ -108,7 +113,7 @@ export default function DoctorProfile() {
                         </ul>
                     </div>
 
-                    {/* Patient: Add Review & Rating */}
+                    {/* Patient can add review & rating */}
                     {role === "patient" && (
                         <div className="mt-3">
                             <input
@@ -136,7 +141,7 @@ export default function DoctorProfile() {
                         </div>
                     )}
 
-                    {/* Admin/Doctor: Edit Buttons */}
+                    {/* Admin/Doctor edit controls */}
                     {["admin", "doctor"].includes(role) && (
                         <div className="flex gap-4 mt-6">
                             {isEditing ? (

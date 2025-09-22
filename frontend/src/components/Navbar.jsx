@@ -1,4 +1,3 @@
-
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FaCaretDown, FaBars, FaTimes } from "react-icons/fa";
@@ -34,27 +33,30 @@ const Navbar = () => {
     navigate("/");
   };
 
-  const Dropdown = ({ menuKey, title, links }) => (
+  const Dropdown = ({ menuKey, title, links, parentTo }) => (
     <li className="relative cursor-pointer">
-      <div
-        className="flex items-center gap-1"
-        onClick={() => toggleMenu(menuKey)}
-      >
+      <div className="flex items-center gap-1">
         <NavLink
-          to={`/${menuKey}`}
+          to={parentTo || "#"}
           className={({ isActive }) =>
-            `${isActive ? "border-b-2 border-red-500" : "text-black"}`
+            `hover:text-red-500 ${isActive ? "border-b-2 border-red-500" : ""}`
           }
         >
           {title}
         </NavLink>
-        <FaCaretDown className="text-gray-600" />
+        <FaCaretDown
+          className="text-gray-600 ml-1 cursor-pointer"
+          onClick={() => toggleMenu(menuKey)}
+        />
       </div>
-      {openMenu === menuKey && (
+      {openMenu === menuKey && links && (
         <ul className="absolute bg-white shadow-lg rounded-md mt-2 w-44 p-2 z-50">
           {links.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} className="block px-3 py-1 hover:bg-gray-100">
+              <Link
+                to={link.to}
+                className="block px-3 py-1 hover:bg-gray-100"
+              >
                 {link.label}
               </Link>
             </li>
@@ -67,48 +69,24 @@ const Navbar = () => {
   const menuList = [
     {
       key: "dashboard",
-      title: "Dashboard",
+      title: "Admin",
+      parentTo: "/dashboard",
       links: [
-        { to: "/admin-dashboard", label: "Admin Dashboard" },
         { to: "/lab-dashboard", label: "Lab Dashboard" },
         { to: "/medical-dashboard", label: "Medical Dashboard" },
         { to: "/nurse-dashboard", label: "Nurse Dashboard" },
         { to: "/pharmacy-dashboard", label: "Pharmacy Dashboard" },
-        { to: "/receptionist-dashboard", label: "Receptionist Dashboard" }, 
+        { to: "/receptionist-dashboard", label: "Receptionist Dashboard" },
       ],
     },
-    {
-      key: "doctor",
-      title: "Doctor",
-      links: [
-        { to: "/doctor-list", label: "Doctor List" },
-        { to: "/doctor-profile", label: "Profile" },
-        { to: "/doctor-specializations", label: "Specializations" },
-      ],
-    },
-    {
-      key: "receptionist",
-      title: "Receptionist",
-      links: [
-        { to: "/patient-list", label: "Patient List" },
-        { to: "/patient-form", label: "Patient Form" },
-        { to: "/patient-profile", label: "Patient Profile" },
-      ],
-    },
-    {
-      key: "lab",
-      title: "Lab",
-      links: [
-        { to: "/lab/tests", label: "Lab Tests" },
-        { to: "/lab/results", label: "Results" },
-        { to: "/lab/requests", label: "Requests" },
-      ],
-    },
+    { key: "doctor", title: "Doctor", to: "/doctor" },
+    { key: "receptionist", title: "Receptionist", to: "/receptionist" },
+    { key: "lab", title: "Lab", to: "/lab" },
     {
       key: "pharmacy",
       title: "Pharmacy",
+      parentTo: "/pharmacy-dashboard",
       links: [
-        { to: "/pharmacy-dashboard", label: "Dashboard" },
         { to: "/inventory", label: "Inventory" },
         { to: "/orders", label: "Orders" },
         { to: "/billing", label: "Billing" },
@@ -132,14 +110,29 @@ const Navbar = () => {
 
         <nav ref={navRef} className="hidden md:block">
           <ul className="flex gap-7 items-center font-semibold text-sm">
-            {menuList.map((menu) => (
-              <Dropdown
-                key={menu.key}
-                menuKey={menu.key}
-                title={menu.title}
-                links={menu.links}
-              />
-            ))}
+            {menuList.map((menu) =>
+              menu.links ? (
+                <Dropdown
+                  key={menu.key}
+                  menuKey={menu.key}
+                  title={menu.title}
+                  links={menu.links}
+                  parentTo={menu.parentTo}
+                />
+              ) : (
+                <li key={menu.key}>
+                  <NavLink
+                    to={menu.to}
+                    className={({ isActive }) =>
+                      `hover:text-red-500 ${isActive ? "border-b-2 border-red-500" : ""
+                      }`
+                    }
+                  >
+                    {menu.title}
+                  </NavLink>
+                </li>
+              )
+            )}
           </ul>
         </nav>
 
@@ -177,16 +170,29 @@ const Navbar = () => {
           <ul className="flex flex-col gap-4 font-semibold text-sm">
             {menuList.map((menu) => (
               <li key={menu.key}>
-                <span className="font-semibold">{menu.title}</span>
-                <ul className="ml-2">
-                  {menu.links.map((link) => (
-                    <li key={link.to}>
-                      <Link to={link.to} className="block">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {menu.links ? (
+                  <>
+                    <NavLink
+                      to={menu.parentTo || "#"}
+                      className="font-semibold block"
+                    >
+                      {menu.title}
+                    </NavLink>
+                    <ul className="ml-2 mt-1">
+                      {menu.links.map((link) => (
+                        <li key={link.to}>
+                          <Link to={link.to} className="block">
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <Link to={menu.to} className="block font-semibold">
+                    {menu.title}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

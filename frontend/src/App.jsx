@@ -15,9 +15,8 @@ import Register from "./pages/auth/Register"
 import ForgetPassword from "./pages/auth/ForgetPassword"
 import PageNotFound from "./pages/PageNotFound";
 
-import AdminDashboard from "./pages/dashboard/AdminDashboard";
 import DoctorDashboard from "./pages/dashboard/DoctorDashboard";
-import LabDashboard from "./pages/dashboard/LabDashboard";   // ✅ FIXED
+import LabDashboard from "./pages/dashboard/LabDashboard";
 import MedicalStoreDashboard from "./pages/dashboard/MedicalStoreDashboard";
 import NurseDashboard from "./pages/dashboard/NurseDashboard";
 import PharmacyDashboard from "./pages/dashboard/PharmacyDashboard";
@@ -28,21 +27,22 @@ import DoctorProfile from "./pages/Doctor/DoctorProfile";
 import DoctorSpecializations from "./pages/Doctor/DoctorProfile"
 
 import PatientList from "./pages/Patient/PatientList";
-// import PatientProfile from "./pages/Patient/PatientProfile"
+import PatientProfile from "./pages/Patient/PatientProfile.jsx";
 
 import PrescriptionForm from "./components/forms/PrescriptionForm.jsx"
 
 import Appointments from "./pages/Appointmant/AppointmentList";
 
 import Inventory from "./pages/Pharmacy/Inventry"
-import Billing from "./pages/Pharmacy/Billing"
+import BillingList from "./pages/Billing/BillingList.jsx"
 import Orders from "./pages/Pharmacy/Order";
 
 import DoctorForm from "./components/forms/DoctorFrom"
 import NurseForm from "./components/forms/NurseForm"
 import AppointmentForm from "./components/forms/AppointmentForm"
-// import ReceptionistForm from "./components/forms/RecptionistForm"
 import PatientForm from "./components/forms/PatientForm"
+
+import Staff from "./pages/Staff.jsx"
 
 function App() {
   return (
@@ -59,8 +59,6 @@ function App() {
           <Route path="/pharmacy" element={<Pharmacy />} />
           <Route path="/receptionist" element={<Receptionist />} />
 
-          {/* Dashboards */}
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
           <Route path="/lab-dashboard" element={<LabDashboard />} />
           <Route path="/medical-dashboard" element={<MedicalStoreDashboard />} />
@@ -68,35 +66,33 @@ function App() {
           <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
           <Route path="/receptionist-dashboard" element={<ReceptionistDashboard />} />  {/* ✅ FIXED */}
 
-          {/* Doctor */}
           <Route path="/doctor-list" element={<DoctorList />} />
-          <Route path="/doctor-profile" element={<DoctorProfile />} />
+          <Route path="/doctor/:id" element={<DoctorProfile />} />
           <Route path="/doctor-specializations" element={<DoctorSpecializations />} />
-          <Route path="/doctor-profile/:id" element={<DoctorProfile />} />
 
-          {/* Patient */}
+
+
           <Route path="/patient-list" element={<PatientList />} />
-          {/* <Route path="/patient-form" element={<PatientForm />} />
-          <Route path="/patient-profile" element={<PatientProfile />} /> */}
-
+          <Route path="/patient-form" element={<PatientForm />} />
+          <Route path="/patient/:id" element={<PatientProfile />} />
           <Route path="/appointment-list" element={<Appointments />} />
 
-          {/* Auth */}
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgetPassword />} />
           <Route path="/login" element={<Login />} />
 
           <Route path="/inventory" element={<Inventory />} />
-          <Route path="/billing" element={<Billing />} />
+          <Route path="/billing-list" element={<BillingList />} />
           <Route path="/orders" element={<Orders />} />
 
           <Route path="/doctor-form" element={<DoctorForm />} />
           <Route path="/nurse-form" element={<NurseForm />} />
           <Route path="/patient-form" element={<PatientForm />} />
           <Route path="/prescription-form" element={<PrescriptionForm />} />
-          {/* <Route path="/recptionist-form" element={<ReceptionistForm />} /> */}
 
           <Route path="/appointment-form" element={<AppointmentForm />} />
+
+          <Route path="/staff-management" element={<Staff />} />
 
           <Route path="*" element={<PageNotFound />} />
         </Route>

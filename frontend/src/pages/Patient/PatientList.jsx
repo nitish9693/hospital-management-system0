@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const dummyApi = "https://jsonplaceholder.typicode.com/users";
 
@@ -16,6 +17,8 @@ export default function PatientManagement() {
         address: "",
     });
 
+    const navigate = useNavigate();
+
     useEffect(() => {
         const fetchPatients = async () => {
             try {
@@ -27,6 +30,10 @@ export default function PatientManagement() {
                     gender: i % 2 === 0 ? "Male" : "Female",
                     contact: "9876543210",
                     address: p.address?.street || "Unknown",
+                    profileImage: "",
+                    bio: "No bio available",
+                    appointments: [],
+                    prescriptions: [],
                 }));
                 setPatients(data);
                 setFilteredPatients(data);
@@ -47,40 +54,31 @@ export default function PatientManagement() {
     };
 
     const handleKeyDown = (e) => {
-        if (e.key === "Enter") {
-            handleSearch();
-        }
+        if (e.key === "Enter") handleSearch();
     };
 
     const handleDelete = (id) => {
         const updated = patients.filter((p) => p.id !== id);
         setPatients(updated);
         setFilteredPatients(updated);
-        if (editingPatient?.id === id) {
-            setEditingPatient(null);
-        }
+        if (editingPatient?.id === id) setEditingPatient(null);
     };
 
-    const handleViewReport = (id) => {
-        alert(`Navigate to report page for patient ID: ${id}`);
+    const handleViewReport = (patient) => {
+        navigate(`/patient/${patient.id}`, { state: { patient } });
     };
 
-    const openEditModal = async (id) => {
-        try {
-            const patient = patients.find((p) => p.id === id);
-            if (patient) {
-                setEditingPatient(patient);
-                setEditForm({
-                    name: patient.name,
-                    age: patient.age,
-                    gender: patient.gender,
-                    contact: patient.contact,
-                    address: patient.address,
-                });
-            }
-        } catch (err) {
-            console.error("Failed to fetch patient details:", err);
-            alert("Failed to fetch patient details.");
+    const openEditModal = (id) => {
+        const patient = patients.find((p) => p.id === id);
+        if (patient) {
+            setEditingPatient(patient);
+            setEditForm({
+                name: patient.name,
+                age: patient.age,
+                gender: patient.gender,
+                contact: patient.contact,
+                address: patient.address,
+            });
         }
     };
 
@@ -90,12 +88,7 @@ export default function PatientManagement() {
     };
 
     const saveEdit = () => {
-        if (
-            !editForm.name ||
-            !editForm.age ||
-            !editForm.gender ||
-            !editForm.contact
-        ) {
+        if (!editForm.name || !editForm.age || !editForm.gender || !editForm.contact) {
             alert("Please fill all required fields");
             return;
         }
@@ -107,9 +100,7 @@ export default function PatientManagement() {
         setEditingPatient(null);
     };
 
-    const closeModal = () => {
-        setEditingPatient(null);
-    };
+    const closeModal = () => setEditingPatient(null);
 
     return (
         <div className="max-w-6xl mx-auto p-6">
@@ -134,7 +125,6 @@ export default function PatientManagement() {
                         Search
                     </button>
                 </div>
-
                 <span className="text-gray-500 text-sm">
                     Showing {filteredPatients.length} of {patients.length} patients
                 </span>
@@ -176,7 +166,7 @@ export default function PatientManagement() {
                                         Delete
                                     </button>
                                     <button
-                                        onClick={() => handleViewReport(p.id)}
+                                        onClick={() => handleViewReport(p)}
                                         className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700"
                                     >
                                         View Report

@@ -1,52 +1,52 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 export default function DoctorList() {
     const [doctors, setDoctors] = useState([]);
+    const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
-    const [showForm, setShowForm] = useState(false);
-    const [editingDoctor, setEditingDoctor] = useState(null);
-    const [doctorForm, setDoctorForm] = useState({
-        name: "",
-        specialization: "",
-        experience: "",
-        contact: "",
-        profileImage: "",
-    });
 
-    const [userRole] = useState("admin");
-
-    const navigate = useNavigate();
-    const apiEndpoint = "http://localhost:5000/api/doctors";
-
-    const Doctors = [
+    // Dummy doctors fallback
+    const dummyDoctors = [
         {
             id: 1,
-            name: "Dr. Ramesh Sharma",
+            name: "Dr. John Smith",
             specialization: "Cardiologist",
-            experience: 12,
+            experience: 10,
             contact: "9876543210",
             profileImage: "https://randomuser.me/api/portraits/men/32.jpg",
+            bio: "Expert in heart diseases with 10+ years experience.",
         },
         {
             id: 2,
-            name: "Dr. Neha Verma",
+            name: "Dr. Sarah Lee",
             specialization: "Dermatologist",
-            experience: 8,
-            contact: "9876549876",
+            experience: 5,
+            contact: "9876501234",
             profileImage: "https://randomuser.me/api/portraits/women/44.jpg",
+            bio: "Specialist in skin care and cosmetic treatments.",
+        },
+        {
+            id: 3,
+            name: "Dr. Rakesh Kumar",
+            specialization: "Neurologist",
+            experience: 8,
+            contact: "",
+            profileImage: "",
+            bio: "Neuro specialist, focusing on brain and spinal disorders.",
         },
     ];
 
+    // Fetch doctors from API
     useEffect(() => {
         const fetchDoctors = async () => {
             try {
-                const res = await axios.get(apiEndpoint);
-                setDoctors(res.data.length ? res.data : Doctors);
+                const res = await axios.get("http://localhost:5000/api/doctors");
+                setDoctors(res.data.length ? res.data : dummyDoctors);
             } catch (err) {
-                console.error("Error fetching doctors, using list:", err);
-                setDoctors(Doctors);
+                console.warn("API failed, using dummy data.");
+                setDoctors(dummyDoctors);
             } finally {
                 setLoading(false);
             }
@@ -54,213 +54,76 @@ export default function DoctorList() {
         fetchDoctors();
     }, []);
 
-    const handleDelete = async (id) => {
-        if (window.confirm("Are you sure you want to delete this doctor?")) {
-            try {
-                await axios.delete(`${apiEndpoint}/${id}`);
-                setDoctors((prev) => prev.filter((doc) => doc.id !== id));
-            } catch (err) {
-                console.error("Error deleting doctor, removing from list anyway:", err);
-                setDoctors((prev) => prev.filter((doc) => doc.id !== id));
-            }
-        }
-    };
+    // Safe filtering
+    const filteredDoctors = doctors.filter((doc) => {
+        const query = search.toLowerCase();
+        const name = doc.name?.toLowerCase() || "";
+        const specialization = doc.specialization?.toLowerCase() || "";
+        return name.includes(query) || specialization.includes(query);
+    });
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setDoctorForm({ ...doctorForm, [name]: value });
-    };
-
-    const handleAddOrEditDoctor = async (e) => {
-        e.preventDefault();
-        try {
-            if (editingDoctor) {
-                const res = await axios.put(`${apiEndpoint}/${editingDoctor.id}`, doctorForm);
-                setDoctors((prev) =>
-                    prev.map((doc) => (doc.id === editingDoctor.id ? res.data : doc))
-                );
-            } else {
-                const res = await axios.post(apiEndpoint, doctorForm);
-                setDoctors([...doctors, res.data]);
-            }
-            setDoctorForm({
-                name: "",
-                specialization: "",
-                experience: "",
-                contact: "",
-                profileImage: "",
-            });
-            setEditingDoctor(null);
-            setShowForm(false);
-        } catch (err) {
-            console.error("Error saving doctor:", err);
-            if (!editingDoctor) {
-                // Add to dummy list if API fails
-                const tempDoctor = { ...doctorForm, id: Date.now() };
-                setDoctors([...doctors, tempDoctor]);
-            }
-            setDoctorForm({
-                name: "",
-                specialization: "",
-                experience: "",
-                contact: "",
-                profileImage: "",
-            });
-            setEditingDoctor(null);
-            setShowForm(false);
-        }
-    };
-
-    const handleEdit = (doctor) => {
-        setEditingDoctor(doctor);
-        setDoctorForm({ ...doctor });
-        setShowForm(true);
-    };
-
-    if (loading) return <p className="text-center p-5">Loading doctors...</p>;
+    if (loading) return <p className="text-center p-6">Loading doctors...</p>;
 
     return (
-        <div className="p-6">
-            <div className="flex justify-between items-center mb-4">
-                <h1 className="text-2xl font-bold">Doctor List</h1>
-                {["admin", "doctor"].includes(userRole) && (
-                    <button
-                        onClick={() => setShowForm(true)}
-                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-                    >
-                        + Add Doctor
-                    </button>
+        <div className="p-6 max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6 text-blue-700">👨‍⚕️ Doctor Directory</h2>
+
+            {/* Search */}
+            <div className="mb-6 flex gap-2">
+                <input
+                    type="text"
+                    placeholder="Search doctor..."
+                    className="border p-2 rounded w-full shadow-sm focus:ring focus:ring-blue-300"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
+                <button className="bg-blue-600 text-white px-4 rounded shadow hover:bg-blue-700">
+                    Search
+                </button>
+            </div>
+
+            {/* Doctor Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredDoctors.length > 0 ? (
+                    filteredDoctors.map((doc) => (
+                        <div
+                            key={doc.id}
+                            className="bg-white border rounded-xl shadow-lg hover:shadow-xl transition p-5 flex flex-col items-center"
+                        >
+                            <img
+                                src={doc.profileImage || "https://via.placeholder.com/100"}
+                                alt={doc.name || "Doctor"}
+                                className="w-24 h-24 rounded-full border-4 border-blue-200 object-cover mb-4"
+                            />
+                            <h3 className="text-xl font-semibold text-gray-800">
+                                {doc.name || "N/A"}
+                            </h3>
+                            <p className="text-blue-600 font-medium">
+                                {doc.specialization || "N/A"}
+                            </p>
+                            <p className="text-sm text-gray-600 mt-2">
+                                Experience: {doc.experience || "N/A"} years
+                            </p>
+                            <p className="text-gray-600 mt-1">
+                                📞 {doc.contact || "Not Available"}
+                            </p>
+
+                            {/* View Profile Link */}
+                            <Link
+                                to={`/doctor/${doc.id}`}
+                                state={{ doctor: doc }}
+                                className="mt-4 bg-green-500 text-white px-4 py-2 rounded shadow hover:bg-green-600"
+                            >
+                                View Profile
+                            </Link>
+                        </div>
+                    ))
+                ) : (
+                    <p className="col-span-full text-center text-gray-600">
+                        No doctors found.
+                    </p>
                 )}
             </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {doctors.map((doctor) => (
-                    <div
-                        key={doctor.id}
-                        className="bg-white rounded-xl shadow p-4 hover:shadow-lg transition cursor-pointer"
-                        onClick={() =>
-                            navigate(`/doctor-profile/${doctor.id}`, { state: { ...doctor, role: userRole } })
-                        }
-                    >
-                        <img
-                            src={doctor.profileImage}
-                            alt={doctor.name}
-                            className="w-20 h-20 rounded-full mx-auto mb-3"
-                        />
-                        <div className="text-center">
-                            <h2 className="text-lg font-semibold">{doctor.name}</h2>
-                            <p className="text-gray-600">{doctor.specialization}</p>
-                            <p className="text-gray-600">{doctor.experience} years exp</p>
-                        </div>
-
-                        {["admin"].includes(userRole) && (
-                            <div className="flex justify-center gap-2 mt-3">
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleEdit(doctor);
-                                    }}
-                                    className="bg-yellow-500 text-white px-3 py-1 rounded"
-                                >
-                                    Edit
-                                </button>
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleDelete(doctor.id);
-                                    }}
-                                    className="bg-red-600 text-white px-3 py-1 rounded"
-                                >
-                                    Delete
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                ))}
-            </div>
-
-            {/* Add/Edit Doctor Modal */}
-            {showForm && (
-                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40">
-                    <div className="bg-white p-6 rounded-xl w-full max-w-md shadow-lg">
-                        <h2 className="text-xl font-semibold mb-4">
-                            {editingDoctor ? "Edit Doctor" : "Add Doctor"}
-                        </h2>
-                        <form onSubmit={handleAddOrEditDoctor} className="space-y-3">
-                            <input
-                                type="text"
-                                name="name"
-                                value={doctorForm.name}
-                                onChange={handleChange}
-                                placeholder="Doctor Name"
-                                required
-                                className="w-full px-3 py-2 border rounded-lg"
-                            />
-                            <input
-                                type="text"
-                                name="specialization"
-                                value={doctorForm.specialization}
-                                onChange={handleChange}
-                                placeholder="Specialization"
-                                required
-                                className="w-full px-3 py-2 border rounded-lg"
-                            />
-                            <input
-                                type="number"
-                                name="experience"
-                                value={doctorForm.experience}
-                                onChange={handleChange}
-                                placeholder="Experience (Years)"
-                                required
-                                className="w-full px-3 py-2 border rounded-lg"
-                            />
-                            <input
-                                type="text"
-                                name="contact"
-                                value={doctorForm.contact}
-                                onChange={handleChange}
-                                placeholder="Contact Number"
-                                required
-                                className="w-full px-3 py-2 border rounded-lg"
-                            />
-                            <input
-                                type="text"
-                                name="profileImage"
-                                value={doctorForm.profileImage}
-                                onChange={handleChange}
-                                placeholder="Profile Image URL"
-                                className="w-full px-3 py-2 border rounded-lg"
-                            />
-
-                            <div className="flex justify-end gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setShowForm(false);
-                                        setEditingDoctor(null);
-                                        setDoctorForm({
-                                            name: "",
-                                            specialization: "",
-                                            experience: "",
-                                            contact: "",
-                                            profileImage: "",
-                                        });
-                                    }}
-                                    className="px-4 py-2 border rounded-lg hover:bg-gray-100"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-                                >
-                                    Save
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
