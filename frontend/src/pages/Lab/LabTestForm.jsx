@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import './LabTestForm.css';
 
 const LabTestForm = ({ testToEdit, onSubmitSuccess }) => {
   const [formData, setFormData] = useState({

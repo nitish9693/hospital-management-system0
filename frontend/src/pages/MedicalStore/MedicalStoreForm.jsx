@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import './MedicalStoreForm.css';
 
 const MedicalStoreForm = ({ itemToEdit, onSubmitSuccess }) => {
   const [formData, setFormData] = useState({

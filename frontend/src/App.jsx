@@ -35,6 +35,7 @@ import Appointments from "./pages/Appointmant/AppointmentList";
 
 import Inventory from "./pages/Pharmacy/Inventry"
 import BillingList from "./pages/Billing/BillingList.jsx"
+import BillForm from "./pages/Billing/BillForm.jsx"
 import Orders from "./pages/Pharmacy/Order";
 
 import Billing from "./pages/Pharmacy/Billing.jsx"
@@ -43,6 +44,12 @@ import DoctorForm from "./components/forms/DoctorFrom"
 import NurseForm from "./components/forms/NurseForm"
 import AppointmentForm from "./components/forms/AppointmentForm"
 import PatientForm from "./components/forms/PatientForm"
+import LabTest from "./pages/Lab/LabTest.jsx"
+import LabTestForm from "./pages/Lab/LabTestForm.jsx"
+import MedicalStoreForm from "./pages/MedicalStore/MedicalStoreForm.jsx"
+import MedicalStoreList from "./pages/MedicalStore/MedicalStoreList.jsx"
+import ReportList from "./pages/Reports/ReportList.jsx"
+import ReportView from "./pages/Reports/ReportView.jsx"
 
 import Staff from "./pages/Staff.jsx"
 
@@ -86,6 +93,7 @@ function App() {
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/billing" element={<Billing />} />
           <Route path="/billing-list" element={<BillingList />} />
+          <Route path="/bill-form" element={<BillForm />} />
           <Route path="/orders" element={<Orders />} />
 
           <Route path="/doctor-form" element={<DoctorForm />} />
@@ -94,6 +102,12 @@ function App() {
           <Route path="/prescription-form" element={<PrescriptionForm />} />
 
           <Route path="/appointment-form" element={<AppointmentForm />} />
+          <Route path="/lab-tests" element={<LabTest />} />
+          <Route path="/lab-test-form" element={<LabTestForm />} />
+          <Route path="/medical-store-form" element={<MedicalStoreForm />} />
+          <Route path="/medical-store-list" element={<MedicalStoreList />} />
+          <Route path="/reports" element={<ReportList />} />
+          <Route path="/reports/:id" element={<ReportView />} />
 
           <Route path="/staff-management" element={<Staff />} />
 

@@ -241,7 +241,7 @@ const LabDashboard = () => {
         <Button
           variant="contained"
           startIcon={<Assignment />}
-          onClick={() => navigate('/lab/new-test')}
+          onClick={() => navigate('/lab/lab-test-form')}
         >
           New Test
         </Button>
@@ -296,7 +296,7 @@ const LabDashboard = () => {
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => navigate(`/lab/tests/${test.id}`)}
+                      onClick={() => navigate(`/lab/lab-tests`)}
                     >
                       View
                     </Button>
