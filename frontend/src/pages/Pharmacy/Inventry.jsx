@@ -1,7 +1,5 @@
-// src/pages/pharmacy/Inventory.js
 import { useState, useEffect } from "react";
 import axios from "axios";
-import Layout from "../../components/Layout";
 
 const dummyApi = "https://jsonplaceholder.typicode.com/posts";
 
@@ -55,8 +53,9 @@ export default function Inventory() {
     };
 
     return (
-        <Layout>
+        <div className="p-8 min-h-screen bg-blue-50">
             <h2 className="text-2xl font-bold text-center mb-6">Pharmacy Inventory</h2>
+
             <form
                 onSubmit={handleSubmit}
                 className="bg-white shadow-md rounded-lg p-4 mb-6"
@@ -125,6 +124,6 @@ export default function Inventory() {
                     ))}
                 </tbody>
             </table>
-        </Layout>
+        </div>
     );
 }

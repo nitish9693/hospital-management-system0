@@ -72,7 +72,7 @@ const DataCard = ({ title, data }) => {
     );
 };
 
-const HMSAdminDashboard = () => {
+const Dashboard = () => {
     const [data, setData] = useState({});
 
     useEffect(() => {
@@ -81,7 +81,6 @@ const HMSAdminDashboard = () => {
                 const res = await axios.get(`http://your-backend.com${mod.api}`);
                 setData((prev) => ({ ...prev, [mod.label.toLowerCase()]: res.data }));
             } catch (error) {
-                // Use dummy data if API fails
                 setData((prev) => ({
                     ...prev,
                     [mod.label.toLowerCase()]: dummyData[mod.label.toLowerCase().replace(" ", "-")] || [],
@@ -92,12 +91,7 @@ const HMSAdminDashboard = () => {
 
     return (
         <div className="p-8 min-h-screen bg-blue-50">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
-                <h1 className="text-4xl font-bold text-gray-800">Welcome to HMS Admin</h1>
-                <button className="bg-blue-500 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-600 transition">
-                    Add New
-                </button>
-            </div>
+            <h1 className="text-4xl font-bold text-gray-800 mb-10">Welcome to HMS Admin</h1>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
                 {modules.map((mod) => (
@@ -118,4 +112,4 @@ const HMSAdminDashboard = () => {
     );
 };
 
-export default HMSAdminDashboard;
+export default Dashboard;

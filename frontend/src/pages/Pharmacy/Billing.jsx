@@ -1,6 +1,4 @@
-// src/pages/pharmacy/Billing.js
 import { useState } from "react";
-import Layout from "../../components/Layout";
 
 export default function Billing() {
     const [patient, setPatient] = useState("");
@@ -23,8 +21,9 @@ export default function Billing() {
     };
 
     return (
-        <Layout>
+        <div className="p-8 min-h-screen bg-blue-50">
             <h2 className="text-2xl font-bold text-center mb-6">Pharmacy Billing</h2>
+
             <form
                 onSubmit={handleSubmit}
                 className="bg-white shadow-md rounded-lg p-4 mb-6"
@@ -88,6 +87,6 @@ export default function Billing() {
                     ))}
                 </tbody>
             </table>
-        </Layout>
+        </div>
     );
 }

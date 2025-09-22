@@ -37,6 +37,8 @@ import Inventory from "./pages/Pharmacy/Inventry"
 import BillingList from "./pages/Billing/BillingList.jsx"
 import Orders from "./pages/Pharmacy/Order";
 
+import Billing from "./pages/Pharmacy/Billing.jsx"
+
 import DoctorForm from "./components/forms/DoctorFrom"
 import NurseForm from "./components/forms/NurseForm"
 import AppointmentForm from "./components/forms/AppointmentForm"
@@ -82,6 +84,7 @@ function App() {
           <Route path="/login" element={<Login />} />
 
           <Route path="/inventory" element={<Inventory />} />
+          <Route path="/billing" element={<Billing />} />
           <Route path="/billing-list" element={<BillingList />} />
           <Route path="/orders" element={<Orders />} />
 

@@ -1,7 +1,5 @@
-// src/pages/pharmacy/Orders.js
 import { useState, useEffect } from "react";
 import axios from "axios";
-import Layout from "../../components/Layout";
 
 const dummyApi = "https://jsonplaceholder.typicode.com/posts";
 
@@ -42,8 +40,9 @@ export default function Orders() {
     };
 
     return (
-        <Layout>
+        <div className="p-8 min-h-screen bg-blue-50">
             <h2 className="text-2xl font-bold text-center mb-6">Pharmacy Orders</h2>
+
             <form
                 onSubmit={handleSubmit}
                 className="bg-white shadow-md rounded-lg p-4 mb-6"
@@ -117,6 +116,6 @@ export default function Orders() {
                     ))}
                 </tbody>
             </table>
-        </Layout>
+        </div>
     );
 }
