@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 
 // Register a new user
 exports.registerUser = async (req, res) => {
-  const { name, password, phone, email,  role } = req.body;
+  const { name, password, phone, email, role } = req.body;
 
   try {
     const existingUser = await User.findOne({ email });

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Layout from "./../../components/Layout";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
@@ -37,7 +36,7 @@ function ForgotPassword() {
     };
 
     return (
-        <Layout title={"Forgot Password - HMS"}>
+        <>
             <ToastContainer position="top-right" autoClose={3000} />
             <div className="flex items-center justify-center min-h-screen bg-gray-100 px-4">
                 <div className="w-full max-w-md bg-white p-6 rounded-2xl shadow-lg">
@@ -84,7 +83,7 @@ function ForgotPassword() {
                     </form>
                 </div>
             </div>
-        </Layout>
+        </>
     );
 }
 

@@ -18,8 +18,7 @@ function Login() {
         setLoading(true);
 
         try {
-            // Decide API based on whether the user is admin or not
-            const isAdmin = email.endsWith("@admin.com"); // Example logic
+            const isAdmin = email.toLowerCase().includes("admin");
             const apiUrl = isAdmin
                 ? "http://localhost:5000/api/admin/login"
                 : "http://localhost:5000/api/auth/login";
@@ -31,42 +30,18 @@ function Login() {
 
                 localStorage.setItem("token", res.data.token);
                 localStorage.setItem("user", JSON.stringify(res.data.user));
+                localStorage.setItem("role", isAdmin ? "admin" : "user");
 
                 setAuth({
                     token: res.data.token,
                     user: res.data.user,
+                    role: isAdmin ? "admin" : "user",
                 });
 
-                // Role-based redirection
-                const role = res.data.user.role;
-                switch (role) {
-                    case "admin":
-                        navigate("/admin/dashboard");
-                        break;
-                    case "doctor":
-                        navigate("/doctor/dashboard");
-                        break;
-                    case "nurse":
-                        navigate("/nurse/dashboard");
-                        break;
-                    case "lab":
-                        navigate("/lab/dashboard");
-                        break;
-                    case "pharmacy":
-                        navigate("/pharmacy/dashboard");
-                        break;
-                    case "receptionist":
-                        navigate("/receptionist/dashboard");
-                        break;
-                    case "medicalStore":
-                        navigate("/medical-store/dashboard");
-                        break;
-                    case "patient":
-                        navigate("/patient/dashboard");
-                        break;
-                    default:
-                        navigate("/");
-                        break;
+                if (isAdmin) {
+                    navigate("/admin-dashboard");
+                } else {
+                    navigate("/");
                 }
             } else {
                 toast.error(res.data.message || "Login failed");
@@ -74,7 +49,8 @@ function Login() {
         } catch (error) {
             console.error("LOGIN ERROR:", error);
             toast.error(
-                error.response?.data?.message || "Login failed. Please check your credentials."
+                error.response?.data?.message ||
+                "Login failed. Please check your credentials."
             );
         } finally {
             setLoading(false);
@@ -122,7 +98,9 @@ function Login() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
+                        className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${loading
+                            ? "bg-gray-400"
+                            : "bg-blue-600 hover:bg-blue-700"
                             }`}
                     >
                         {loading ? "Logging in..." : "Login"}

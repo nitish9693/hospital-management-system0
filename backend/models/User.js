@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String
     },
-     password: {
+    password: {
       type: String
     },
     phone: {
@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, 
+    timestamps: true,
   }
 );
 

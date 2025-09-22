@@ -6,7 +6,7 @@ export default function DoctorProfile() {
     const { id } = useParams();
     const location = useLocation();
     const doctor = location.state;
-    const role = doctor?.role || "patient"; // default patient
+    const role = doctor?.role || "patient";
 
     const [profile, setProfile] = useState({
         ...doctor,

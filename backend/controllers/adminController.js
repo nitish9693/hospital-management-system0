@@ -49,7 +49,7 @@ exports.registerAdmin = async (req, res) => {
   }
 };
 
-// ✅ Admin Login
+
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;

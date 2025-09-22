@@ -1,290 +1,475 @@
-import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
 import {
+    FaUserMd,
+    FaFileMedical,
     FaCalendarCheck,
-    FaUserInjured,
-    FaFlask,
-    FaPrescriptionBottleAlt,
+    FaVial,
+    FaTachometerAlt,
 } from "react-icons/fa";
 
-const API_BASE = "https://dummy-hms-api.com";
+export default function DoctorDashboard() {
+    const [activeModule, setActiveModule] = useState("records");
+    const [searchTerm, setSearchTerm] = useState("");
 
-const LoaderCard = () => (
-    <div className="bg-gray-200 animate-pulse h-24 rounded-2xl"></div>
-);
+    // ------------------ DATA ------------------
+    const [patients, setPatients] = useState([
+        { id: 1, name: "Amit Sharma", age: 32, condition: "Diabetes", lastVisit: "2025-08-12" },
+        { id: 2, name: "Priya Verma", age: 28, condition: "Asthma", lastVisit: "2025-09-05" },
+        { id: 3, name: "Ravi Kumar", age: 45, condition: "Hypertension", lastVisit: "2025-07-30" },
+    ]);
+    const [editingPatient, setEditingPatient] = useState(null);
 
-const EmptyState = ({ message }) => (
-    <p className="text-gray-500 italic">{message}</p>
-);
+    const [prescriptions, setPrescriptions] = useState([
+        { id: 1, patient: "Amit Sharma", medicine: "Metformin 500mg", date: "2025-09-15" },
+        { id: 2, patient: "Priya Verma", medicine: "Salbutamol Inhaler", date: "2025-09-12" },
+    ]);
+    const [editingPrescription, setEditingPrescription] = useState(null);
 
-const StatCard = ({ icon: Icon, label, value, color, path }) => {
-    const navigate = useNavigate();
-    return (
-        <div
-            onClick={() => navigate(path)}
-            className="flex items-center p-4 bg-white rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition cursor-pointer"
-        >
-            <div
-                className={`p-3 rounded-full text-white bg-gradient-to-br ${color} mr-4`}
-            >
-                <Icon size={24} />
-            </div>
-            <div>
-                <p className="text-gray-500 text-sm">{label}</p>
-                <p className="text-xl font-semibold">{value}</p>
-            </div>
-        </div>
-    );
-};
+    const [appointments, setAppointments] = useState([
+        { id: 1, patient: "Ravi Kumar", date: "2025-09-20", status: "Scheduled" },
+        { id: 2, patient: "Priya Verma", date: "2025-09-22", status: "Pending" },
+    ]);
+    const [editingAppointment, setEditingAppointment] = useState(null);
 
-const AppointmentCard = ({ patient, time, status, path }) => {
-    const navigate = useNavigate();
-    return (
-        <div
-            onClick={() => navigate(path)}
-            className="bg-white p-4 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer flex justify-between items-center"
-        >
-            <div>
-                <p className="font-semibold text-gray-800">{patient}</p>
-                <p className="text-gray-500">{time}</p>
-            </div>
-            <span
-                className={`px-3 py-1 rounded-full text-sm font-medium ${status === "Pending"
-                    ? "bg-yellow-100 text-yellow-700"
-                    : "bg-green-100 text-green-700"
-                    }`}
-            >
-                {status}
-            </span>
-        </div>
-    );
-};
+    const [labTests, setLabTests] = useState([
+        { id: 1, patient: "Amit Sharma", test: "Blood Sugar", status: "Completed" },
+        { id: 2, patient: "Ravi Kumar", test: "ECG", status: "Pending" },
+    ]);
+    const [editingLab, setEditingLab] = useState(null);
 
-const DoctorDashboard = () => {
-    const [stats, setStats] = useState(null);
-    const [appointments, setAppointments] = useState(null);
-    const [patients, setPatients] = useState(null);
-    const [labReports, setLabReports] = useState(null);
-    const [search, setSearch] = useState("");
-    const [statusFilter, setStatusFilter] = useState("All");
+    const modules = [
+        { id: "records", title: "Patient Records Access", icon: <FaFileMedical /> },
+        { id: "prescription", title: "E-Prescription", icon: <FaUserMd /> },
+        { id: "appointments", title: "Appointment Management", icon: <FaCalendarCheck /> },
+        { id: "lab", title: "Lab Test Requests", icon: <FaVial /> },
+        { id: "dashboard", title: "Dashboard", icon: <FaTachometerAlt /> },
+    ];
 
-    const navigate = useNavigate();
-
-    useEffect(() => {
-        axios
-            .get(`${API_BASE}/doctor/stats`)
-            .then((res) => setStats(res.data))
-            .catch(() => {
-                setStats([
-                    {
-                        label: "Today's Appointments",
-                        value: 8,
-                        icon: FaCalendarCheck,
-                        color: "from-blue-400 to-blue-600",
-                        path: "/appointment",
-                    },
-                    {
-                        label: "Patients Today",
-                        value: 12,
-                        icon: FaUserInjured,
-                        color: "from-teal-400 to-teal-600",
-                        path: "/patient",
-                    },
-                    {
-                        label: "Pending Lab Reports",
-                        value: 3,
-                        icon: FaFlask,
-                        color: "from-purple-400 to-indigo-500",
-                        path: "/lab",
-                    },
-                    {
-                        label: "Prescriptions Pending",
-                        value: 5,
-                        icon: FaPrescriptionBottleAlt,
-                        color: "from-green-400 to-green-600",
-                        path: "/prescriptions",
-                    },
-                ]);
-            });
-
-        axios
-            .get(`${API_BASE}/doctor/appointments`)
-            .then((res) => setAppointments(res.data))
-            .catch(() => {
-                setAppointments([
-                    {
-                        patient: "Alice",
-                        time: "10:00 AM",
-                        status: "Pending",
-                        path: "/patients/1",
-                    },
-                    {
-                        patient: "Bob",
-                        time: "11:30 AM",
-                        status: "Confirmed",
-                        path: "/patients/2",
-                    },
-                    {
-                        patient: "Charlie",
-                        time: "01:00 PM",
-                        status: "Pending",
-                        path: "/patients/3",
-                    },
-                ]);
-            });
-
-        axios
-            .get(`${API_BASE}/doctor/patients`)
-            .then((res) => setPatients(res.data))
-            .catch(() => {
-                setPatients([
-                    { name: "Alice", id: 1 },
-                    { name: "Bob", id: 2 },
-                    { name: "Charlie", id: 3 },
-                ]);
-            });
-
-        axios
-            .get(`${API_BASE}/doctor/lab-reports`)
-            .then((res) => setLabReports(res.data))
-            .catch(() => {
-                setLabReports([
-                    { patient: "Alice", test: "Blood Test", id: 101 },
-                    { patient: "Bob", test: "X-Ray", id: 102 },
-                ]);
-            });
-    }, []);
-
-    const filteredAppointments =
-        appointments?.filter((appt) => {
-            const matchesSearch = appt.patient
-                .toLowerCase()
-                .includes(search.toLowerCase());
-            const matchesStatus =
-                statusFilter === "All" || appt.status === statusFilter;
-            return matchesSearch && matchesStatus;
-        }) || [];
+    // ------------------ FILTER ------------------
+    const filterData = (data) =>
+        data.filter(
+            (item) =>
+                item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                item.patient?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                item.id.toString() === searchTerm
+        );
 
     return (
-        <div className="p-8 min-h-screen bg-blue-50">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
-                <h1 className="text-4xl font-bold text-gray-800">Dr. John Doe</h1>
-                <div className="relative">
-                    <button className="bg-blue-500 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-600 transition">
-                        Profile ▼
-                    </button>
-                    <div className="absolute hidden group-hover:block right-0 mt-2 bg-white shadow-lg rounded-lg w-40">
-                        <ul>
-                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                View Profile
-                            </li>
-                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                Settings
-                            </li>
-                            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                Logout
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <div className="min-h-screen bg-gray-100 flex">
+            {/* Sidebar */}
+            <aside className="w-64 bg-white shadow-lg p-4">
+                <h1 className="text-xl font-bold mb-6 text-center">Doctor Module</h1>
+                <nav className="space-y-2">
+                    {modules.map((mod) => (
+                        <button
+                            key={mod.id}
+                            className={`w-full flex items-center px-3 py-2 rounded-md font-medium ${activeModule === mod.id
+                                ? "bg-blue-500 text-white"
+                                : "hover:bg-gray-200 text-gray-700"
+                                }`}
+                            onClick={() => setActiveModule(mod.id)}
+                        >
+                            <span className="mr-2">{mod.icon}</span> {mod.title}
+                        </button>
+                    ))}
+                </nav>
+            </aside>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                {stats
-                    ? stats.map((stat, idx) => <StatCard key={idx} {...stat} />)
-                    : [1, 2, 3, 4].map((i) => <LoaderCard key={i} />)}
-            </div>
+            {/* Main */}
+            <main className="flex-1 p-6">
+                <h2 className="text-2xl font-semibold mb-4">
+                    {modules.find((m) => m.id === activeModule)?.title}
+                </h2>
 
-            <div className="mb-10">
-                <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-2xl font-semibold text-gray-800">
-                        Upcoming Appointments
-                    </h2>
-                    <div className="flex gap-2">
+                {activeModule !== "dashboard" && (
+                    <div className="mb-4 flex space-x-2">
                         <input
                             type="text"
-                            placeholder="Search patient..."
-                            className="px-3 py-2 border rounded-lg"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search by ID or Name..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="border px-4 py-2 rounded-md flex-1"
                         />
-                        <select
-                            className="px-3 py-2 border rounded-lg"
-                            value={statusFilter}
-                            onChange={(e) => setStatusFilter(e.target.value)}
+                        <button
+                            onClick={() => setSearchTerm(searchTerm)}
+                            className="bg-blue-500 text-white px-4 py-2 rounded-md"
                         >
-                            <option>All</option>
-                            <option>Pending</option>
-                            <option>Confirmed</option>
-                        </select>
+                            Search
+                        </button>
                     </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {appointments === null ? (
-                        [1, 2, 3].map((i) => <LoaderCard key={i} />)
-                    ) : filteredAppointments.length > 0 ? (
-                        filteredAppointments.map((appt, idx) => (
-                            <AppointmentCard key={idx} {...appt} />
-                        ))
-                    ) : (
-                        <EmptyState message="No appointments found" />
-                    )}
-                </div>
-            </div>
+                )}
 
-            <div className="mb-10">
-                <h2 className="text-2xl font-semibold mb-4 text-gray-800">
-                    Recent Patients
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {patients === null ? (
-                        [1, 2, 3].map((i) => <LoaderCard key={i} />)
-                    ) : patients.length > 0 ? (
-                        patients.map((patient) => (
-                            <div
-                                key={patient.id}
-                                onClick={() => navigate(`/patients/${patient.id}`)}
-                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
-                            >
-                                <p className="font-semibold text-gray-800">{patient.name}</p>
-                                <p className="text-gray-500">View patient details</p>
-                            </div>
-                        ))
-                    ) : (
-                        <EmptyState message="No patients found" />
-                    )}
-                </div>
-            </div>
+                {/* ---------------- Patient Records ---------------- */}
+                {activeModule === "records" && (
+                    <div className="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                        <table className="w-full border-collapse border border-gray-300">
+                            <thead className="bg-gray-100">
+                                <tr>
+                                    <th className="border px-4 py-2">ID</th>
+                                    <th className="border px-4 py-2">Name</th>
+                                    <th className="border px-4 py-2">Age</th>
+                                    <th className="border px-4 py-2">Condition</th>
+                                    <th className="border px-4 py-2">Last Visit</th>
+                                    <th className="border px-4 py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filterData(patients).map((p) => (
+                                    <tr key={p.id} className="hover:bg-gray-50">
+                                        <td className="border px-4 py-2">{p.id}</td>
+                                        <td className="border px-4 py-2">
+                                            {editingPatient?.id === p.id ? (
+                                                <input
+                                                    value={editingPatient.name}
+                                                    onChange={(e) =>
+                                                        setEditingPatient({ ...editingPatient, name: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                p.name
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingPatient?.id === p.id ? (
+                                                <input
+                                                    value={editingPatient.age}
+                                                    onChange={(e) =>
+                                                        setEditingPatient({ ...editingPatient, age: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded w-16"
+                                                />
+                                            ) : (
+                                                p.age
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingPatient?.id === p.id ? (
+                                                <input
+                                                    value={editingPatient.condition}
+                                                    onChange={(e) =>
+                                                        setEditingPatient({ ...editingPatient, condition: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                p.condition
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">{p.lastVisit}</td>
+                                        <td className="border px-4 py-2 space-x-2">
+                                            {editingPatient?.id === p.id ? (
+                                                <button
+                                                    className="px-3 py-1 bg-blue-500 text-white rounded-md"
+                                                    onClick={() => {
+                                                        setPatients(
+                                                            patients.map((pat) =>
+                                                                pat.id === p.id ? editingPatient : pat
+                                                            )
+                                                        );
+                                                        setEditingPatient(null);
+                                                    }}
+                                                >
+                                                    Save
+                                                </button>
+                                            ) : (
+                                                <>
+                                                    <button className="px-3 py-1 bg-green-500 text-white rounded-md">
+                                                        View
+                                                    </button>
+                                                    <button
+                                                        className="px-3 py-1 bg-yellow-500 text-white rounded-md"
+                                                        onClick={() => setEditingPatient(p)}
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
 
-            <div>
-                <h2 className="text-2xl font-semibold mb-4 text-gray-800">
-                    Pending Lab Reports
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {labReports === null ? (
-                        [1, 2].map((i) => <LoaderCard key={i} />)
-                    ) : labReports.length > 0 ? (
-                        labReports.map((report) => (
-                            <div
-                                key={report.id}
-                                onClick={() => navigate(`/lab-reports/${report.id}`)}
-                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition cursor-pointer"
-                            >
-                                <p className="font-semibold text-gray-800">
-                                    {report.patient}
-                                </p>
-                                <p className="text-gray-500">{report.test}</p>
-                                <p className="text-gray-400 text-sm">View details</p>
-                            </div>
-                        ))
-                    ) : (
-                        <EmptyState message="No lab reports pending" />
-                    )}
-                </div>
-            </div>
+                {/* ---------------- Prescriptions ---------------- */}
+                {activeModule === "prescription" && (
+                    <div className="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                        <table className="w-full border-collapse border border-gray-300">
+                            <thead className="bg-gray-100">
+                                <tr>
+                                    <th className="border px-4 py-2">ID</th>
+                                    <th className="border px-4 py-2">Patient</th>
+                                    <th className="border px-4 py-2">Medicine</th>
+                                    <th className="border px-4 py-2">Date</th>
+                                    <th className="border px-4 py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filterData(prescriptions).map((p) => (
+                                    <tr key={p.id} className="hover:bg-gray-50">
+                                        <td className="border px-4 py-2">{p.id}</td>
+                                        <td className="border px-4 py-2">
+                                            {editingPrescription?.id === p.id ? (
+                                                <input
+                                                    value={editingPrescription.patient}
+                                                    onChange={(e) =>
+                                                        setEditingPrescription({ ...editingPrescription, patient: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                p.patient
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingPrescription?.id === p.id ? (
+                                                <input
+                                                    value={editingPrescription.medicine}
+                                                    onChange={(e) =>
+                                                        setEditingPrescription({ ...editingPrescription, medicine: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                p.medicine
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">{p.date}</td>
+                                        <td className="border px-4 py-2 space-x-2">
+                                            {editingPrescription?.id === p.id ? (
+                                                <button
+                                                    className="px-3 py-1 bg-blue-500 text-white rounded-md"
+                                                    onClick={() => {
+                                                        setPrescriptions(
+                                                            prescriptions.map((pres) =>
+                                                                pres.id === p.id ? editingPrescription : pres
+                                                            )
+                                                        );
+                                                        setEditingPrescription(null);
+                                                    }}
+                                                >
+                                                    Save
+                                                </button>
+                                            ) : (
+                                                <>
+                                                    <button className="px-3 py-1 bg-green-500 text-white rounded-md">
+                                                        View
+                                                    </button>
+                                                    <button
+                                                        className="px-3 py-1 bg-yellow-500 text-white rounded-md"
+                                                        onClick={() => setEditingPrescription(p)}
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {/* ---------------- Appointments ---------------- */}
+                {activeModule === "appointments" && (
+                    <div className="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                        <table className="w-full border-collapse border border-gray-300">
+                            <thead className="bg-gray-100">
+                                <tr>
+                                    <th className="border px-4 py-2">ID</th>
+                                    <th className="border px-4 py-2">Patient</th>
+                                    <th className="border px-4 py-2">Date</th>
+                                    <th className="border px-4 py-2">Status</th>
+                                    <th className="border px-4 py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filterData(appointments).map((a) => (
+                                    <tr key={a.id} className="hover:bg-gray-50">
+                                        <td className="border px-4 py-2">{a.id}</td>
+                                        <td className="border px-4 py-2">
+                                            {editingAppointment?.id === a.id ? (
+                                                <input
+                                                    value={editingAppointment.patient}
+                                                    onChange={(e) =>
+                                                        setEditingAppointment({ ...editingAppointment, patient: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                a.patient
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingAppointment?.id === a.id ? (
+                                                <input
+                                                    value={editingAppointment.date}
+                                                    onChange={(e) =>
+                                                        setEditingAppointment({ ...editingAppointment, date: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                a.date
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingAppointment?.id === a.id ? (
+                                                <input
+                                                    value={editingAppointment.status}
+                                                    onChange={(e) =>
+                                                        setEditingAppointment({ ...editingAppointment, status: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                a.status
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2 space-x-2">
+                                            {editingAppointment?.id === a.id ? (
+                                                <button
+                                                    className="px-3 py-1 bg-blue-500 text-white rounded-md"
+                                                    onClick={() => {
+                                                        setAppointments(
+                                                            appointments.map((app) =>
+                                                                app.id === a.id ? editingAppointment : app
+                                                            )
+                                                        );
+                                                        setEditingAppointment(null);
+                                                    }}
+                                                >
+                                                    Save
+                                                </button>
+                                            ) : (
+                                                <>
+                                                    <button className="px-3 py-1 bg-green-500 text-white rounded-md">
+                                                        View
+                                                    </button>
+                                                    <button
+                                                        className="px-3 py-1 bg-yellow-500 text-white rounded-md"
+                                                        onClick={() => setEditingAppointment(a)}
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {/* ---------------- Lab Tests ---------------- */}
+                {activeModule === "lab" && (
+                    <div className="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                        <table className="w-full border-collapse border border-gray-300">
+                            <thead className="bg-gray-100">
+                                <tr>
+                                    <th className="border px-4 py-2">ID</th>
+                                    <th className="border px-4 py-2">Patient</th>
+                                    <th className="border px-4 py-2">Test</th>
+                                    <th className="border px-4 py-2">Status</th>
+                                    <th className="border px-4 py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filterData(labTests).map((t) => (
+                                    <tr key={t.id} className="hover:bg-gray-50">
+                                        <td className="border px-4 py-2">{t.id}</td>
+                                        <td className="border px-4 py-2">
+                                            {editingLab?.id === t.id ? (
+                                                <input
+                                                    value={editingLab.patient}
+                                                    onChange={(e) =>
+                                                        setEditingLab({ ...editingLab, patient: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                t.patient
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingLab?.id === t.id ? (
+                                                <input
+                                                    value={editingLab.test}
+                                                    onChange={(e) =>
+                                                        setEditingLab({ ...editingLab, test: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                t.test
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2">
+                                            {editingLab?.id === t.id ? (
+                                                <input
+                                                    value={editingLab.status}
+                                                    onChange={(e) =>
+                                                        setEditingLab({ ...editingLab, status: e.target.value })
+                                                    }
+                                                    className="border px-2 py-1 rounded"
+                                                />
+                                            ) : (
+                                                t.status
+                                            )}
+                                        </td>
+                                        <td className="border px-4 py-2 space-x-2">
+                                            {editingLab?.id === t.id ? (
+                                                <button
+                                                    className="px-3 py-1 bg-blue-500 text-white rounded-md"
+                                                    onClick={() => {
+                                                        setLabTests(
+                                                            labTests.map((lab) =>
+                                                                lab.id === t.id ? editingLab : lab
+                                                            )
+                                                        );
+                                                        setEditingLab(null);
+                                                    }}
+                                                >
+                                                    Save
+                                                </button>
+                                            ) : (
+                                                <>
+                                                    <button className="px-3 py-1 bg-green-500 text-white rounded-md">
+                                                        View
+                                                    </button>
+                                                    <button
+                                                        className="px-3 py-1 bg-yellow-500 text-white rounded-md"
+                                                        onClick={() => setEditingLab(t)}
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {/* ---------------- Dashboard ---------------- */}
+                {activeModule === "dashboard" && (
+                    <div className="bg-white rounded-xl shadow-md p-6">
+                        <h3 className="text-lg font-semibold mb-4">Quick Stats</h3>
+                        <ul className="space-y-2">
+                            <li>🧑‍⚕️ Total Patients Today: 18</li>
+                            <li>📅 Pending Appointments: 5</li>
+                            <li>🧪 Pending Lab Reports: 3</li>
+                            <li>⚠️ Critical Patients: 2</li>
+                        </ul>
+                    </div>
+                )}
+            </main>
         </div>
     );
-};
-
-export default DoctorDashboard;
+}

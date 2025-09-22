@@ -7,7 +7,7 @@ export default function PatientManagement() {
     const [patients, setPatients] = useState([]);
     const [filteredPatients, setFilteredPatients] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
-    const [editingPatient, setEditingPatient] = useState(null); // patient being edited
+    const [editingPatient, setEditingPatient] = useState(null);
     const [editForm, setEditForm] = useState({
         name: "",
         age: "",
@@ -56,7 +56,6 @@ export default function PatientManagement() {
         const updated = patients.filter((p) => p.id !== id);
         setPatients(updated);
         setFilteredPatients(updated);
-        // If editing patient deleted, close modal if open
         if (editingPatient?.id === id) {
             setEditingPatient(null);
         }
@@ -68,10 +67,8 @@ export default function PatientManagement() {
 
     const openEditModal = async (id) => {
         try {
-            // simulate fetch by id from backend, here using local patients
             const patient = patients.find((p) => p.id === id);
             if (patient) {
-                // In real app, you might fetch more detailed data from backend
                 setEditingPatient(patient);
                 setEditForm({
                     name: patient.name,
@@ -120,7 +117,6 @@ export default function PatientManagement() {
                 Patient Management
             </h2>
 
-            {/* Search Section */}
             <div className="mb-6 flex flex-col md:flex-row items-center gap-3 justify-between">
                 <div className="flex w-full md:w-1/2 gap-2">
                     <input
@@ -144,7 +140,6 @@ export default function PatientManagement() {
                 </span>
             </div>
 
-            {/* Table */}
             <div className="overflow-x-auto shadow-md rounded-lg">
                 <table className="min-w-full bg-white">
                     <thead className="bg-red-600 text-white">
@@ -200,7 +195,6 @@ export default function PatientManagement() {
                 </table>
             </div>
 
-            {/* Edit Modal */}
             {editingPatient && (
                 <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50">
                     <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-lg">
