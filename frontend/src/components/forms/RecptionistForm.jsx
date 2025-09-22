@@ -27,7 +27,6 @@ function ReceptionistForm() {
             alert("Receptionist registered successfully!");
             console.log("Saved Data:", response.data);
 
-            // Reset form
             setFormData({
                 name: "",
                 age: "",

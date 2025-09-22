@@ -41,7 +41,6 @@ function DoctorForm() {
             alert("Doctor registered successfully!");
             console.log("Saved Data:", response.data);
 
-            // Reset form
             setFormData({
                 name: "",
                 age: "",

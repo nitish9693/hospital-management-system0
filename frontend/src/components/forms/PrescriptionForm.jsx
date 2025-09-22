@@ -1,8 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
 
-export default function PrescriptionForm({ patients = [] }) {
-    const [selectedPatient, setSelectedPatient] = useState("");
+export default function PrescriptionForm() {
+    const [patientId, setPatientId] = useState("");
+    const [patientName, setPatientName] = useState("");
     const [doctorName, setDoctorName] = useState("");
     const [medicines, setMedicines] = useState([
         { name: "", dose: "", frequency: "", duration: "" }
@@ -20,24 +21,22 @@ export default function PrescriptionForm({ patients = [] }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!patientId || !patientName) {
+            alert("Please enter patient ID and name");
+            return;
+        }
         try {
-            const patient = patients.find((p) => p.id === selectedPatient);
-
-            if (!patient) {
-                alert("Please select a valid patient");
-                return;
-            }
-
             await axios.post("http://localhost:5000/api/prescriptions", {
-                patientId: patient.id,
-                patientName: patient.name,
+                patientId,
+                patientName,
                 doctorName,
                 medicines,
                 notes
             });
 
             alert("Prescription saved!");
-            setSelectedPatient("");
+            setPatientId("");
+            setPatientName("");
             setDoctorName("");
             setMedicines([{ name: "", dose: "", frequency: "", duration: "" }]);
             setNotes("");
@@ -51,29 +50,28 @@ export default function PrescriptionForm({ patients = [] }) {
         <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-md">
             <h2 className="text-2xl font-semibold mb-4">Write Prescription</h2>
             <form onSubmit={handleSubmit}>
-                {/* Patient Dropdown */}
                 <div className="mb-4">
-                    <label className="block mb-1">Select Patient</label>
-                    <select
-                        value={selectedPatient}
-                        onChange={(e) => setSelectedPatient(e.target.value)}
+                    <label className="block mb-1">Patient ID</label>
+                    <input
+                        type="text"
+                        value={patientId}
+                        onChange={(e) => setPatientId(e.target.value)}
                         className="w-full p-2 border rounded"
                         required
-                    >
-                        <option value="">--Select Patient--</option>
-                        {patients.length > 0 ? (
-                            patients.map((p) => (
-                                <option key={p.id} value={p.id}>
-                                    {p.name}
-                                </option>
-                            ))
-                        ) : (
-                            <option disabled>No patients available</option>
-                        )}
-                    </select>
+                    />
                 </div>
 
-                {/* Doctor Name */}
+                <div className="mb-4">
+                    <label className="block mb-1">Patient Name</label>
+                    <input
+                        type="text"
+                        value={patientName}
+                        onChange={(e) => setPatientName(e.target.value)}
+                        className="w-full p-2 border rounded"
+                        required
+                    />
+                </div>
+
                 <div className="mb-4">
                     <label className="block mb-1">Doctor Name</label>
                     <input
@@ -85,7 +83,6 @@ export default function PrescriptionForm({ patients = [] }) {
                     />
                 </div>
 
-                {/* Medicines Section */}
                 <div className="mb-4">
                     <label className="block mb-1">Medicines</label>
                     {medicines.map((med, index) => (
@@ -133,7 +130,6 @@ export default function PrescriptionForm({ patients = [] }) {
                     </button>
                 </div>
 
-                {/* Notes */}
                 <div className="mb-4">
                     <label className="block mb-1">Notes</label>
                     <textarea
