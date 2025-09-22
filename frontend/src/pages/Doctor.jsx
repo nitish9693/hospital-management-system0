@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom"; // ✅ navigate add
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import {
     FaUserMd,
@@ -11,7 +11,7 @@ import {
 
 export default function DoctorDashboard() {
     const location = useLocation();
-    const navigate = useNavigate(); // ✅ useNavigate hook
+    const navigate = useNavigate();
 
     const queryParams = new URLSearchParams(location.search);
     const highlightId = queryParams.get("highlight");
@@ -51,25 +51,21 @@ export default function DoctorDashboard() {
             } catch (err) {
                 console.warn("API not available, using dummy data...");
 
-                // Dummy Patients
                 const dummyPatients = [
                     { id: 1, name: "John Doe", age: 32, condition: "Critical", lastvisit: "2025-09-20" },
                     { id: 2, name: "Jane Smith", age: 45, condition: "Stable", lastvisit: "2025-09-18" },
                 ];
 
-                // Dummy Prescriptions
                 const dummyPrescriptions = [
                     { id: 101, patient: "John Doe", medicine: "Paracetamol", date: "2025-09-20" },
                     { id: 102, patient: "Jane Smith", medicine: "Amoxicillin", date: "2025-09-19" },
                 ];
 
-                // Dummy Appointments
                 const dummyAppointments = [
                     { id: 201, patient: "John Doe", date: "2025-09-23", status: "Pending" },
                     { id: 202, patient: "Jane Smith", date: "2025-09-24", status: "Completed" },
                 ];
 
-                // Dummy Lab Tests
                 const dummyLabTests = [
                     { id: 301, patient: "John Doe", test: "Blood Test", status: "Pending" },
                     { id: 302, patient: "Jane Smith", test: "X-Ray", status: "Completed" },
@@ -93,16 +89,14 @@ export default function DoctorDashboard() {
         fetchData();
     }, [highlightId]);
 
-    // Modules
     const modules = [
         { id: "records", title: "Patient Records Access", icon: <FaFileMedical /> },
         { id: "prescription", title: "E-Prescription", icon: <FaUserMd /> },
-        { id: "appointments", title: "Appointment Management", icon: <FaCalendarCheck /> },
+        { id: "appointments", title: "Appointment", icon: <FaCalendarCheck /> },
         { id: "lab", title: "Lab Test Requests", icon: <FaVial /> },
         { id: "dashboard", title: "Dashboard", icon: <FaTachometerAlt /> },
     ];
 
-    // Filter
     const filterData = (data) =>
         data.filter(
             (item) =>
