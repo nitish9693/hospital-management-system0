@@ -70,6 +70,9 @@ const Navbar = () => {
       title: "Dashboard",
       links: [
         { to: "/admin-dashboard", label: "Admin Dashboard" },
+        { to: "/lab-dashboard", label: "Lab Dashboard" },
+        { to: "/medical-dashboard", label: "Medical Dashboard" },
+        { to: "/nurse-dashboard", label: "Nurse Dashboard" },
         { to: "/pharmacy-dashboard", label: "Pharmacy Dashboard" },
         { to: "/receptionist-dashboard", label: "Receptionist Dashboard" }, 
       ],

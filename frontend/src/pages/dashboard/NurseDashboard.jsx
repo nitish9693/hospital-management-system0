@@ -1,159 +1,139 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Box,
-  Grid,
-  Card,
-  CardContent,
-  Typography,
-  Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  CircularProgress,
-  Alert,
-  TextField,
-  IconButton,
-  Chip,
-  Avatar,
-  Divider
+  Box, Grid, Card, CardContent, Typography, Table,
+  TableBody, TableCell, TableContainer, TableHead,
+  TableRow, Paper, CircularProgress, Alert, TextField,
+  IconButton, Chip, Avatar, Button, Tabs, Tab
 } from '@mui/material';
 import {
-  PersonAdd,
-  AccessTime,
-  LocalHospital,
-  EventAvailable,
-  Refresh,
-  Search,
-  NotificationsActive,
-  People,
-  MonitorHeart,
-  Bed
+  People, AccessTime, EventNote, MedicalServices,
+  Search, CheckCircle, Warning, PersonAdd
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
+
+// Mock Data
+const MOCK_STATS = {
+  totalPatients: 45,
+  criticalPatients: 5,
+  pendingTasks: 12,
+  completedTasks: 35,
+  upcomingShifts: 3,
+  medicationDue: 8
+};
+
+const MOCK_TASKS = [
+  {
+    id: 1,
+    patientName: "John Doe",
+    roomNumber: "201",
+    taskType: "Medication",
+    priority: "High",
+    status: "Pending",
+    scheduledTime: new Date(),
+    notes: "Give antibiotics - 500mg",
+    assignedBy: "Dr. Smith"
+  },
+  {
+    id: 2,
+    patientName: "Mary Smith",
+    roomNumber: "105",
+    taskType: "Vital Check",
+    priority: "Normal",
+    status: "Completed",
+    scheduledTime: new Date(Date.now() - 3600000),
+    notes: "Regular BP and temperature check",
+    assignedBy: "Dr. Johnson"
+  },
+  {
+    id: 3,
+    patientName: "Robert Wilson",
+    roomNumber: "ICU-3",
+    taskType: "Special Care",
+    priority: "Urgent",
+    status: "In Progress",
+    scheduledTime: new Date(),
+    notes: "Monitor oxygen levels every 30 mins",
+    assignedBy: "Dr. Brown"
+  }
+];
+
+const MOCK_PATIENTS = [
+  {
+    id: 1,
+    name: "John Doe",
+    age: 45,
+    room: "201",
+    status: "Stable",
+    diagnosis: "Pneumonia",
+    admissionDate: new Date(Date.now() - 172800000)
+  },
+  {
+    id: 2,
+    name: "Sarah Williams",
+    age: 62,
+    room: "ICU-3",
+    status: "Critical",
+    diagnosis: "Post-Surgery Recovery",
+    admissionDate: new Date(Date.now() - 86400000)
+  }
+];
 
 const NurseDashboard = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-
-  const [stats, setStats] = useState({
-    totalPatients: 0,
-    activePatients: 0,
-    pendingTasks: 0,
-    availableBeds: 0,
-    emergencyCases: 0,
-    upcomingShifts: 0
-  });
-
-  const [patientTasks, setPatientTasks] = useState([]);
-  const [upcomingShifts, setUpcomingShifts] = useState([]);
+  const [stats, setStats] = useState(MOCK_STATS);
+  const [tasks, setTasks] = useState(MOCK_TASKS);
+  const [patients, setPatients] = useState(MOCK_PATIENTS);
+  const [activeTab, setActiveTab] = useState(0);
 
   useEffect(() => {
+    const loadDashboardData = async () => {
+      try {
+        setLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setStats(MOCK_STATS);
+        setTasks(MOCK_TASKS);
+        setPatients(MOCK_PATIENTS);
+      } catch (err) {
+        setError('Failed to load dashboard data');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadDashboardData();
   }, []);
 
-  const loadDashboardData = async () => {
-    setLoading(true);
-    setError(null);
+  const handleCompleteTask = async (taskId) => {
     try {
-      await Promise.all([
-        fetchNurseStats(),
-        fetchPatientTasks(),
-        fetchUpcomingShifts()
-      ]);
+      const updatedTasks = tasks.map(task =>
+        task.id === taskId ? { ...task, status: 'Completed' } : task
+      );
+      setTasks(updatedTasks);
     } catch (err) {
-      setError('Failed to load nurse dashboard data. Please try again.');
-    } finally {
-      setLoading(false);
+      setError('Failed to update task');
     }
   };
 
-  const fetchNurseStats = async () => {
-    try {
-      const response = await fetch('/api/nurse/dashboard-stats');
-      if (!response.ok) throw new Error('Failed to fetch nurse stats');
-      const data = await response.json();
-      setStats(data);
-    } catch (error) {
-      console.error('Error fetching nurse stats:', error);
-      throw error;
+  const getPriorityColor = (priority) => {
+    switch (priority.toLowerCase()) {
+      case 'urgent': return 'error';
+      case 'high': return 'warning';
+      default: return 'info';
     }
   };
 
-  const fetchPatientTasks = async () => {
-    try {
-      const response = await fetch('/api/nurse/patient-tasks');
-      if (!response.ok) throw new Error('Failed to fetch patient tasks');
-      const data = await response.json();
-      setPatientTasks(data);
-    } catch (error) {
-      console.error('Error fetching patient tasks:', error);
-      throw error;
+  const getStatusColor = (status) => {
+    switch (status.toLowerCase()) {
+      case 'completed': return 'success';
+      case 'in progress': return 'info';
+      case 'critical': return 'error';
+      case 'stable': return 'success';
+      default: return 'warning';
     }
   };
-
-  const fetchUpcomingShifts = async () => {
-    try {
-      const response = await fetch('/api/nurse/upcoming-shifts');
-      if (!response.ok) throw new Error('Failed to fetch shifts');
-      const data = await response.json();
-      setUpcomingShifts(data);
-    } catch (error) {
-      console.error('Error fetching shifts:', error);
-      throw error;
-    }
-  };
-
-  const handleTaskComplete = async (taskId) => {
-    try {
-      const response = await fetch(`/api/nurse/tasks/${taskId}/complete`, {
-        method: 'POST'
-      });
-      if (!response.ok) throw new Error('Failed to complete task');
-      loadDashboardData();
-    } catch (error) {
-      setError('Failed to mark task as complete. Please try again.');
-    }
-  };
-
-  const StatCard = ({ title, value, icon, color, subtitle }) => (
-    <Card sx={{
-      height: '100%',
-      backgroundColor: color,
-      transition: 'transform 0.2s',
-      '&:hover': {
-        transform: 'scale(1.02)',
-        boxShadow: 3
-      }
-    }}>
-      <CardContent>
-        <Box display="flex" alignItems="center" justifyContent="space-between">
-          {icon}
-          <Typography variant="h4" component="div">
-            {value}
-          </Typography>
-        </Box>
-        <Typography variant="h6" sx={{ mt: 1 }}>
-          {title}
-        </Typography>
-        {subtitle && (
-          <Typography variant="body2" color="text.secondary">
-            {subtitle}
-          </Typography>
-        )}
-      </CardContent>
-    </Card>
-  );
-
-  const filteredTasks = patientTasks.filter(task =>
-    task.patientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    task.taskType.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   if (loading) {
     return (
@@ -169,183 +149,158 @@ const NurseDashboard = () => {
         <Alert severity="error" sx={{ mb: 2 }}>
           {error}
         </Alert>
-      )}
-
-      <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 4 }}>
-        <Typography variant="h4">
-          Nurse Dashboard
-        </Typography>
-        <IconButton onClick={loadDashboardData} title="Refresh data">
-          <Refresh />
-        </IconButton>
-      </Box>
+      )};
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="Active Patients"
-            value={stats.activePatients}
-            icon={<People sx={{ fontSize: 40, color: '#2196f3' }} />}
-            color="#e3f2fd"
-            subtitle="Under care"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="Pending Tasks"
-            value={stats.pendingTasks}
-            icon={<AccessTime sx={{ fontSize: 40, color: '#f44336' }} />}
-            color="#ffebee"
-            subtitle="Require attention"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="Available Beds"
-            value={stats.availableBeds}
-            icon={<Bed sx={{ fontSize: 40, color: '#4caf50' }} />}
-            color="#e8f5e9"
-            subtitle="Ready for patients"
-          />
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <StatCard
-            title="Emergency Cases"
-            value={stats.emergencyCases}
-            icon={<MonitorHeart sx={{ fontSize: 40, color: '#ff9800' }} />}
-            color="#fff3e0"
-            subtitle="Critical care"
-          />
-        </Grid>
-      </Grid>
-
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
-          <Box sx={{ mb: 4 }}>
-            <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-              <Typography variant="h6">
-                Patient Tasks
-              </Typography>
-              <TextField
-                size="small"
-                placeholder="Search tasks..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                InputProps={{
-                  startAdornment: <Search sx={{ color: 'text.secondary', mr: 1 }} />
-                }}
-              />
-            </Box>
-
-            <TableContainer component={Paper}>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Patient</TableCell>
-                    <TableCell>Task Type</TableCell>
-                    <TableCell>Priority</TableCell>
-                    <TableCell>Time</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {filteredTasks.map((task) => (
-                    <TableRow key={task.id}>
-                      <TableCell>
-                        <Box display="flex" alignItems="center" gap={1}>
-                          <Avatar>{task.patientName[0]}</Avatar>
-                          {task.patientName}
-                        </Box>
-                      </TableCell>
-                      <TableCell>{task.taskType}</TableCell>
-                      <TableCell>
-                        <Chip
-                          label={task.priority}
-                          color={
-                            task.priority === 'High' ? 'error' :
-                            task.priority === 'Medium' ? 'warning' : 'info'
-                          }
-                          size="small"
-                        />
-                      </TableCell>
-                      <TableCell>{new Date(task.scheduledTime).toLocaleTimeString()}</TableCell>
-                      <TableCell>
-                        <Chip
-                          label={task.status}
-                          color={task.status === 'Completed' ? 'success' : 'warning'}
-                          size="small"
-                        />
-                      </TableCell>
-                      <TableCell>
-                        <Box display="flex" gap={1}>
-                          <Button
-                            variant="contained"
-                            size="small"
-                            disabled={task.status === 'Completed'}
-                            onClick={() => handleTaskComplete(task.id)}
-                          >
-                            Complete
-                          </Button>
-                          <Button
-                            variant="outlined"
-                            size="small"
-                            onClick={() => navigate(`/nurse/tasks/${task.id}`)}
-                          >
-                            Details
-                          </Button>
-                        </Box>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Box>
-        </Grid>
-
-        <Grid item xs={12} md={4}>
-          <Card>
+          <Card sx={{ bgcolor: '#e8f5e9' }}>
             <CardContent>
-              <Typography variant="h6" sx={{ mb: 2 }}>
-                Upcoming Shifts
-              </Typography>
-              <Box display="flex" flexDirection="column" gap={2}>
-                {upcomingShifts.map((shift) => (
-                  <Card key={shift.id} variant="outlined">
-                    <CardContent>
-                      <Typography variant="subtitle1" color="primary">
-                        {new Date(shift.date).toLocaleDateString()}
-                      </Typography>
-                      <Typography>
-                        {`${new Date(shift.startTime).toLocaleTimeString()} - 
-                          ${new Date(shift.endTime).toLocaleTimeString()}`}
-                      </Typography>
-                      <Typography color="text.secondary">
-                        {`Ward: ${shift.ward}`}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                ))}
-              </Box>
+              <Typography variant="h4">{stats.totalPatients}</Typography>
+              <Typography color="textSecondary">Total Patients</Typography>
+              <People sx={{ fontSize: 40, color: '#2e7d32', mt: 2 }} />
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: '#ffebee' }}>
+            <CardContent>
+              <Typography variant="h4">{stats.criticalPatients}</Typography>
+              <Typography color="textSecondary">Critical Patients</Typography>
+              <Warning sx={{ fontSize: 40, color: '#c62828', mt: 2 }} />
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: '#e3f2fd' }}>
+            <CardContent>
+              <Typography variant="h4">{stats.pendingTasks}</Typography>
+              <Typography color="textSecondary">Pending Tasks</Typography>
+              <AccessTime sx={{ fontSize: 40, color: '#1976d2', mt: 2 }} />
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: '#f3e5f5' }}>
+            <CardContent>
+              <Typography variant="h4">{stats.medicationDue}</Typography>
+              <Typography color="textSecondary">Medication Due</Typography>
+              <MedicalServices sx={{ fontSize: 40, color: '#9c27b0', mt: 2 }} />
             </CardContent>
           </Card>
         </Grid>
       </Grid>
 
-      {stats.emergencyCases > 0 && (
-        <Alert
-          severity="error"
-          icon={<NotificationsActive />}
-          sx={{ mt: 3 }}
-          action={
-            <Button color="inherit" size="small" onClick={() => navigate('/nurse/emergency-cases')}>
-              View Emergency Cases
-            </Button>
-          }
-        >
-          {`There are ${stats.emergencyCases} emergency cases requiring immediate attention!`}
-        </Alert>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+        <Tabs value={activeTab} onChange={(e, newValue) => setActiveTab(newValue)}>
+          <Tab label="Tasks" />
+          <Tab label="Patients" />
+        </Tabs>
+      </Box>
+
+      {activeTab === 0 && (
+        <TableContainer component={Paper}>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>Patient</TableCell>
+                <TableCell>Room</TableCell>
+                <TableCell>Task Type</TableCell>
+                <TableCell>Priority</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Scheduled Time</TableCell>
+                <TableCell>Notes</TableCell>
+                <TableCell>Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {tasks.map((task) => (
+                <TableRow key={task.id}>
+                  <TableCell>{task.patientName}</TableCell>
+                  <TableCell>{task.roomNumber}</TableCell>
+                  <TableCell>{task.taskType}</TableCell>
+                  <TableCell>
+                    <Chip
+                      label={task.priority}
+                      color={getPriorityColor(task.priority)}
+                      size="small"
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      label={task.status}
+                      color={getStatusColor(task.status)}
+                      size="small"
+                    />
+                  </TableCell>
+                  <TableCell>
+                    {task.scheduledTime.toLocaleTimeString()}
+                  </TableCell>
+                  <TableCell>{task.notes}</TableCell>
+                  <TableCell>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      disabled={task.status === 'Completed'}
+                      onClick={() => handleCompleteTask(task.id)}
+                    >
+                      Complete
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
+
+      {activeTab === 1 && (
+        <TableContainer component={Paper}>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>Patient Name</TableCell>
+                <TableCell>Age</TableCell>
+                <TableCell>Room</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Diagnosis</TableCell>
+                <TableCell>Admission Date</TableCell>
+                <TableCell>Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {patients.map((patient) => (
+                <TableRow key={patient.id}>
+                  <TableCell>{patient.name}</TableCell>
+                  <TableCell>{patient.age}</TableCell>
+                  <TableCell>{patient.room}</TableCell>
+                  <TableCell>
+                    <Chip
+                      label={patient.status}
+                      color={getStatusColor(patient.status)}
+                      size="small"
+                    />
+                  </TableCell>
+                  <TableCell>{patient.diagnosis}</TableCell>
+                  <TableCell>
+                    {patient.admissionDate.toLocaleDateString()}
+                  </TableCell>
+                  <TableCell>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      onClick={() => navigate(`/patients/${patient.id}`)}
+                    >
+                      View Details
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
     </Box>
   );
