@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function PatientForm() {
+    const navigate = useNavigate(); // initialize navigate
+
     const [formData, setFormData] = useState({
         name: "",
         age: "",
@@ -22,12 +25,13 @@ function PatientForm() {
         e.preventDefault();
         try {
             const response = await axios.post(
-                "http://localhost:5000/api/patients", // API link
+                "http://localhost:5000/api/patients",
                 formData
             );
             alert("Patient registered successfully!");
             console.log("Saved Data:", response.data);
 
+            // Clear form
             setFormData({
                 name: "",
                 age: "",
@@ -39,6 +43,9 @@ function PatientForm() {
                 emergencyContact: "",
                 registrationDate: "",
             });
+
+            // Navigate to patient records page
+            navigate("/doctor"); // replace "/patients" with your actual route
         } catch (error) {
             console.error("Error saving patient:", error);
             alert("Failed to register patient!");
