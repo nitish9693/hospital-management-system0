@@ -47,10 +47,7 @@ exports.registerAdmin = async (req, res) => {
   }
 };
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 571f198c50418ef279d2664d5652273aaf549c86
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
