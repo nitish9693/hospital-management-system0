@@ -53,10 +53,7 @@ export default function AdminDashboard() {
             </main>
         </div>
     );
-<<<<<<< HEAD
 }
-=======
 };
 
 export default AdminDashboard;
->>>>>>> 571f198c50418ef279d2664d5652273aaf549c86
