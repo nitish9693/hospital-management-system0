@@ -59,7 +59,7 @@ function Register() {
                         navigate("/patient/dashboard");
                         break;
                     default:
-                        navigate("/login");
+                        navigate("/Login");
                 }
             } else {
                 toast.error(res.data?.message || "Registration failed!");
