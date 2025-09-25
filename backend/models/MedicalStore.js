@@ -1,22 +1,17 @@
+
 const mongoose = require("mongoose");
 
-const medicalStoreSchema = new mongoose.Schema(
+const medicalStoreItemSchema = new mongoose.Schema(
   {
-    name: {
-      type: String
-    },
-    location: {
-      type: String
-    },
-    contact_number: {
-      type: Number 
-    },
+    name: { type: String, required: true },        
+    price: { type: Number, required: true },      
+    stock: { type: Number, required: true },      
+    expiryDate: { type: Date },
+    manufacturer: { type: String }
   },
-  {
-    timestamps: true, 
-  }
+  { timestamps: true }
 );
 
-const MedicalStore = mongoose.model("MedicalStore", medicalStoreSchema);
+const MedicalStoreItem = mongoose.model("MedicalStoreItem", medicalStoreItemSchema);
 
-module.exports = MedicalStore;
+module.exports = MedicalStoreItem;

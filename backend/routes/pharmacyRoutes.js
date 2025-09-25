@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const { placeOrder, getOrders, fulfillOrder } = require('../controllers/pharmacyController');
+const pharmacyController = require('../controllers/pharmacyController');
 
-router.post('/', pharmacyController.placeOrder);
-router.get('/', pharmacyController.getOrders);
-router.put('/:id/fulfill', pharmacyController.fulfillOrder);
+// CRUD Routes
+router.post('/', pharmacyController.placeOrder);            // Place order
+router.get('/', pharmacyController.getOrders);              // Get all orders
+router.put('/:id/fulfill', pharmacyController.fulfillOrder); // Fulfill order
 
 module.exports = router;
+

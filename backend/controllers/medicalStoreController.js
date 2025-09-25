@@ -1,31 +1,6 @@
-// const MedicalStoreItem = require('../models/MedicalStoreItem');
+const MedicalStoreItem = require('../models/MedicalStore');  
 
-// exports.addMedicine = async (req, res) => {
-//   const item = new MedicalStoreItem(req.body);
-//   await item.save();
-//   res.status(201).json(item);
-// };
-
-// exports.getAllMedicines = async (req, res) => {
-//   const items = await MedicalStoreItem.find();
-//   res.json(items);
-// };
-
-// exports.updateMedicine = async (req, res) => {
-//   const updated = await MedicalStoreItem.findByIdAndUpdate(req.params.id, req.body, { new: true });
-//   res.json(updated);
-// };
-
-// exports.deleteMedicine = async (req, res) => {
-//   await MedicalStoreItem.findByIdAndDelete(req.params.id);
-//   res.json({ message: 'Medicine deleted' });
-// };
-
-
-const MedicalStoreItem = require('../models/MedicalStoreItem');
-
-// Add new item
-exports.addItem = async (req, res) => {
+exports.addMedicine = async (req, res) => {
   try {
     const item = new MedicalStoreItem(req.body);
     await item.save();
@@ -35,8 +10,7 @@ exports.addItem = async (req, res) => {
   }
 };
 
-// Get all items
-exports.getItems = async (req, res) => {
+exports.getAllMedicines = async (req, res) => {
   try {
     const items = await MedicalStoreItem.find();
     res.status(200).json({ success: true, data: items });
@@ -45,34 +19,21 @@ exports.getItems = async (req, res) => {
   }
 };
 
-// Get single item by ID
-exports.getItemById = async (req, res) => {
-  try {
-    const item = await MedicalStoreItem.findById(req.params.id);
-    if (!item) return res.status(404).json({ success: false, message: 'Item not found' });
-    res.status(200).json({ success: true, data: item });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};
-
-// Update item by ID
-exports.updateItem = async (req, res) => {
+exports.updateMedicine = async (req, res) => {
   try {
     const item = await MedicalStoreItem.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!item) return res.status(404).json({ success: false, message: 'Item not found' });
+    if (!item) return res.status(404).json({ success: false, message: "Medicine not found" });
     res.status(200).json({ success: true, data: item });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 };
 
-// Delete item by ID
-exports.deleteItem = async (req, res) => {
+exports.deleteMedicine = async (req, res) => {
   try {
     const item = await MedicalStoreItem.findByIdAndDelete(req.params.id);
-    if (!item) return res.status(404).json({ success: false, message: 'Item not found' });
-    res.status(200).json({ success: true, message: 'Item deleted' });
+    if (!item) return res.status(404).json({ success: false, message: "Medicine not found" });
+    res.status(200).json({ success: true, message: "Medicine deleted" });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

@@ -26,6 +26,7 @@ app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/users", require("./routes/authRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/nurses", require("./routes/nurseRoutes"));
 
 app.use("/api/appointments", require("./routes/appointmentRoutes"));  
 app.use("/api/patients", require("./routes/patientRoutes"));
@@ -34,6 +35,10 @@ app.use("/api/billing", require("./routes/billingRoutes"));
 app.use("/api/dashboard", require("./routes/dashboardRoutes"));
 app.use("/api/inventory", require("./routes/inventoryRoutes"));
 app.use("/api/reports", require("./routes/reportRoutes"));
+app.use("/api/medicalstore", require("./routes/medicalStoreRoutes"));
+app.use("/api/medicalstore", require("./routes/medicalStoreRoutes"));
+app.use("/api/pharmacy", require("./routes/pharmacyRoutes"));
+
 
 // Error test route
 app.get("/error-test", (req, res, next) => {
