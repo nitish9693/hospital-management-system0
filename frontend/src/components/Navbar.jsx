@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FaCaretDown, FaBars, FaTimes } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(null);
@@ -8,13 +9,14 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   const navRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleMenu = (menu) => setOpenMenu(openMenu === menu ? null : menu);
 
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
     if (savedUser) setUser(JSON.parse(savedUser));
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
