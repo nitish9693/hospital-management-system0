@@ -1,125 +1,91 @@
-// components/LabTestForm.jsx
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-
-const LabTestForm = ({ testToEdit, onSubmitSuccess }) => {
+const LabTestForm = ({ onFormSubmit, editingTest }) => {
   const [formData, setFormData] = useState({
-    patientName: '',
-    testType: '',
-    date: '',
-    status: 'Pending',
-    assignedTo: ''
+    testName: "",
+    cost: "",
+    category: "",
   });
 
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-
-  // Pre-fill form if editing
   useEffect(() => {
-    if (testToEdit) {
-      setFormData({
-        patientName: testToEdit.patientName || '',
-        testType: testToEdit.testType || '',
-        date: testToEdit.date?.substring(0, 10) || '',
-        status: testToEdit.status || 'Pending',
-        assignedTo: testToEdit.assignedTo || ''
-      });
+    if (editingTest) {
+      setFormData(editingTest);
+    } else {
+      setFormData({ testName: "", cost: "", category: "" });
     }
-  }, [testToEdit]);
+  }, [editingTest]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
-
-    if (!formData.patientName || !formData.testType || !formData.date) {
-      setError('Please fill in all required fields.');
-      return;
-    }
 
     try {
-      if (testToEdit) {
-        // Update existing test
-        await axios.put(`/api/lab-tests/${testToEdit.id}`, formData);
-        setSuccess('Lab test updated successfully.');
+      if (editingTest) {
+        await axios.put(
+          `http://localhost:5000/api/labtests/${editingTest._id}`,
+          formData
+        );
       } else {
-        // Add new test
-        await axios.post('/api/lab-tests', formData);
-        setSuccess('Lab test added successfully.');
-        setFormData({
-          patientName: '',
-          testType: '',
-          date: '',
-          status: 'Pending',
-          assignedTo: ''
-        });
+        await axios.post("http://localhost:5000/api/labtests", formData);
       }
-
-      if (onSubmitSuccess) onSubmitSuccess();
-    } catch (err) {
-      setError('Something went wrong while submitting the form.');
+      onFormSubmit();
+      setFormData({ testName: "", cost: "", category: "" });
+    } catch (error) {
+      console.error("Error saving lab test:", error);
     }
   };
 
   return (
-    <div className="lab-test-form">
-      <h2>{testToEdit ? 'Edit Lab Test' : 'Add Lab Test'}</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="bg-gray-100 p-4 rounded-lg shadow-md"
+    >
+      <h2 className="text-lg font-semibold mb-3">
+        {editingTest ? "Edit Lab Test" : "Add Lab Test"}
+      </h2>
 
-      {error && <p className="error">{error}</p>}
-      {success && <p className="success">{success}</p>}
+      <input
+        type="text"
+        name="testName"
+        placeholder="Test Name"
+        value={formData.testName}
+        onChange={handleChange}
+        required
+        className="w-full p-2 mb-3 border rounded"
+      />
 
-      <form onSubmit={handleSubmit}>
-        <label>Patient Name *</label>
-        <input
-          type="text"
-          name="patientName"
-          value={formData.patientName}
-          onChange={handleChange}
-          required
-        />
+      <input
+        type="number"
+        name="cost"
+        placeholder="Cost"
+        value={formData.cost}
+        onChange={handleChange}
+        required
+        className="w-full p-2 mb-3 border rounded"
+      />
 
-        <label>Test Type *</label>
-        <input
-          type="text"
-          name="testType"
-          value={formData.testType}
-          onChange={handleChange}
-          required
-        />
+      <input
+        type="text"
+        name="category"
+        placeholder="Category (e.g., Blood, Urine, Imaging)"
+        value={formData.category}
+        onChange={handleChange}
+        required
+        className="w-full p-2 mb-3 border rounded"
+      />
 
-        <label>Date *</label>
-        <input
-          type="date"
-          name="date"
-          value={formData.date}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Status</label>
-        <select name="status" value={formData.status} onChange={handleChange}>
-          <option value="Pending">Pending</option>
-          <option value="Completed">Completed</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
-
-        <label>Assigned To</label>
-        <input
-          type="text"
-          name="assignedTo"
-          value={formData.assignedTo}
-          onChange={handleChange}
-        />
-
-        <button type="submit">{testToEdit ? 'Update Test' : 'Add Test'}</button>
-      </form>
-    </div>
+      <button
+        type="submit"
+        className="bg-green-500 text-white px-4 py-2 rounded"
+      >
+        {editingTest ? "Update" : "Add"}
+      </button>
+    </form>
   );
 };
 

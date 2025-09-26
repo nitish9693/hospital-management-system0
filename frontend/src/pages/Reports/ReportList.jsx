@@ -1,80 +1,64 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ReportList = () => {
   const [reports, setReports] = useState([]);
-  const [filteredReports, setFilteredReports] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    fetchReports();
+    // Fetch reports from backend API
+    fetch("http://localhost:5000/api/reports")
+      .then((res) => res.json())
+      .then((data) => setReports(data))
+      .catch((err) => console.error("Error fetching reports:", err));
   }, []);
 
-  const fetchReports = async () => {
-    try {
-      const response = await axios.get('/api/reports');
-      setReports(response.data);
-      setFilteredReports(response.data);
-      setLoading(false);
-    } catch (err) {
-      console.error(err);
-      setError('Failed to load reports.');
-      setLoading(false);
-    }
+  const handleView = (id) => {
+    navigate(`/reports/${id}`);
   };
-
-  const handleSearch = (e) => {
-    const value = e.target.value.toLowerCase();
-    setSearch(value);
-
-    const filtered = reports.filter(report =>
-      report.patientName.toLowerCase().includes(value)
-    );
-    setFilteredReports(filtered);
-  };
-
-  if (loading) return <p>Loading reports...</p>;
-  if (error) return <p className="error">{error}</p>;
 
   return (
-    <div className="report-list-container">
-      <h2>Medical Reports</h2>
-
-      <div className="search-bar">
-        <input
-          type="text"
-          placeholder="Search by patient name..."
-          value={search}
-          onChange={handleSearch}
-        />
-      </div>
-
-      <table className="report-table">
-        <thead>
+    <div className="p-6">
+      <h2 className="text-2xl font-bold mb-4">Reports List</h2>
+      <table className="w-full border-collapse border border-gray-300">
+        <thead className="bg-gray-200">
           <tr>
-            <th>Report ID</th>
-            <th>Patient Name</th>
-            <th>Report Type</th>
-            <th>Date</th>
-            <th>Doctor</th>
+            <th className="border p-2">#</th>
+            <th className="border p-2">Patient Name</th>
+            <th className="border p-2">Report Type</th>
+            <th className="border p-2">Date</th>
+            <th className="border p-2">Actions</th>
           </tr>
         </thead>
         <tbody>
-          {filteredReports.map((report) => (
-            <tr key={report.id}>
-              <td>{report.id}</td>
-              <td>{report.patientName}</td>
-              <td>{report.type}</td>
-              <td>{new Date(report.date).toLocaleDateString()}</td>
-              <td>{report.doctorName}</td>
+          {reports.length > 0 ? (
+            reports.map((report, index) => (
+              <tr key={report._id}>
+                <td className="border p-2">{index + 1}</td>
+                <td className="border p-2">{report.patientName}</td>
+                <td className="border p-2">{report.reportType}</td>
+                <td className="border p-2">
+                  {new Date(report.date).toLocaleDateString()}
+                </td>
+                <td className="border p-2 text-center">
+                  <button
+                    onClick={() => handleView(report._id)}
+                    className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td className="border p-2 text-center" colSpan="5">
+                No reports available.
+              </td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
-
-      {filteredReports.length === 0 && <p>No reports found.</p>}
     </div>
   );
 };

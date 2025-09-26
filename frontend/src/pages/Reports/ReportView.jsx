@@ -1,41 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
 const ReportView = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [report, setReport] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
 
   useEffect(() => {
-    axios.get(`/api/reports/${id}`)
-      .then(response => {
-        setReport(response.data);
-        setLoading(false);
-      })
-      .catch(err => {
-        setError('Failed to fetch report details.');
-        setLoading(false);
-      });
+    fetch(`http://localhost:5000/api/reports/${id}`)
+      .then((res) => res.json())
+      .then((data) => setReport(data))
+      .catch((err) => console.error("Error fetching report:", err));
   }, [id]);
 
-  if (loading) return <p>Loading report details...</p>;
-  if (error) return <p className="error">{error}</p>;
-  if (!report) return <p>No report found.</p>;
+  if (!report) {
+    return <div className="p-6">Loading report details...</div>;
+  }
 
   return (
-    <div className="report-view">
-      <h2>Report Details</h2>
-      <div className="report-info">
-        <p><strong>Report ID:</strong> {report.id}</p>
+    <div className="p-6">
+      <h2 className="text-2xl font-bold mb-4">Report Details</h2>
+      <div className="border rounded p-4 shadow-md bg-white">
         <p><strong>Patient Name:</strong> {report.patientName}</p>
-        <p><strong>Type:</strong> {report.type}</p>
-        <p><strong>Date:</strong> {new Date(report.date).toLocaleString()}</p>
-        <p><strong>Doctor:</strong> {report.doctorName}</p>
-        <p><strong>Notes:</strong> {report.notes || 'N/A'}</p>
+        <p><strong>Report Type:</strong> {report.reportType}</p>
+        <p><strong>Date:</strong> {new Date(report.date).toLocaleDateString()}</p>
+        <p><strong>Description:</strong> {report.description}</p>
+        {report.fileUrl && (
+          <p>
+            <a
+              href={report.fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 underline"
+            >
+              Download Report
+            </a>
+          </p>
+        )}
       </div>
-      <Link to="/reports">← Back to Reports</Link>
+      <button
+        onClick={() => navigate("/reports")}
+        className="mt-4 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
+      >
+        Back to List
+      </button>
     </div>
   );
 };

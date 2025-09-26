@@ -1,139 +1,68 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
 
-const MedicalStoreForm = ({ itemToEdit, onSubmitSuccess }) => {
+const MedicalStoreForm = ({ addMedicine }) => {
   const [formData, setFormData] = useState({
-    name: '',
-    category: '',
-    quantity: '',
-    price: '',
-    expiryDate: '',
-    manufacturer: ''
+    name: "",
+    stock: "",
+    expiry: "",
+    status: "Available",
   });
 
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-
-  // If editing, preload item data
-  useEffect(() => {
-    if (itemToEdit) {
-      setFormData({
-        name: itemToEdit.name || '',
-        category: itemToEdit.category || '',
-        quantity: itemToEdit.quantity || '',
-        price: itemToEdit.price || '',
-        expiryDate: itemToEdit.expiryDate?.substring(0, 10) || '',
-        manufacturer: itemToEdit.manufacturer || ''
-      });
-    }
-  }, [itemToEdit]);
-
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
-
-    // Basic validation
-    if (!formData.name || !formData.quantity || !formData.price || !formData.expiryDate) {
-      setError('Please fill in all required fields.');
-      return;
-    }
-
-    try {
-      if (itemToEdit) {
-        // PUT for update
-        await axios.put(`/api/medical-store/${itemToEdit.id}`, formData);
-        setSuccess('Item updated successfully.');
-      } else {
-        // POST for new item
-        await axios.post('/api/medical-store', formData);
-        setSuccess('Item added successfully.');
-        setFormData({
-          name: '',
-          category: '',
-          quantity: '',
-          price: '',
-          expiryDate: '',
-          manufacturer: ''
-        });
-      }
-
-      if (onSubmitSuccess) onSubmitSuccess(); // refresh list or close modal
-    } catch (err) {
-      setError('Something went wrong. Please try again.');
-    }
+    addMedicine(formData); // Pass data to parent
+    setFormData({ name: "", stock: "", expiry: "", status: "Available" });
   };
 
   return (
-    <div className="medical-store-form">
-      <h2>{itemToEdit ? 'Edit Medical Item' : 'Add Medical Item'}</h2>
-
-      {error && <p className="error">{error}</p>}
-      {success && <p className="success">{success}</p>}
-
-      <form onSubmit={handleSubmit}>
-        <label>Item Name *</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Category</label>
-        <input
-          type="text"
-          name="category"
-          value={formData.category}
-          onChange={handleChange}
-        />
-
-        <label>Quantity *</label>
-        <input
-          type="number"
-          name="quantity"
-          value={formData.quantity}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Price (₹) *</label>
-        <input
-          type="number"
-          name="price"
-          value={formData.price}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Expiry Date *</label>
-        <input
-          type="date"
-          name="expiryDate"
-          value={formData.expiryDate}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Manufacturer</label>
-        <input
-          type="text"
-          name="manufacturer"
-          value={formData.manufacturer}
-          onChange={handleChange}
-        />
-
-        <button type="submit">
-          {itemToEdit ? 'Update Item' : 'Add Item'}
-        </button>
-      </form>
-    </div>
+    <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="name"
+        placeholder="Medicine Name"
+        value={formData.name}
+        onChange={handleChange}
+        className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        required
+      />
+      <input
+        type="number"
+        name="stock"
+        placeholder="Stock Quantity"
+        value={formData.stock}
+        onChange={handleChange}
+        className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        required
+      />
+      <input
+        type="date"
+        name="expiry"
+        value={formData.expiry}
+        onChange={handleChange}
+        className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        required
+      />
+      <select
+        name="status"
+        value={formData.status}
+        onChange={handleChange}
+        className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+      >
+        <option>Available</option>
+        <option>Low Stock</option>
+        <option>Out of Stock</option>
+      </select>
+      <button
+        type="submit"
+        className="md:col-span-2 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition"
+      >
+        Save Medicine
+      </button>
+    </form>
   );
 };
 

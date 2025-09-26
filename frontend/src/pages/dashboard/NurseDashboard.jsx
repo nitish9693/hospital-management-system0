@@ -1,308 +1,160 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Box, Grid, Card, CardContent, Typography, Table,
-  TableBody, TableCell, TableContainer, TableHead,
-  TableRow, Paper, CircularProgress, Alert, TextField,
-  IconButton, Chip, Avatar, Button, Tabs, Tab
-} from "@mui/material";
-import {
-  People, AccessTime, EventNote, MedicalServices,
-  Search, CheckCircle, Warning, PersonAdd
-} from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
-
-// Mock Data
-const MOCK_STATS = {
-  totalPatients: 45,
-  criticalPatients: 5,
-  pendingTasks: 12,
-  completedTasks: 35,
-  upcomingShifts: 3,
-  medicationDue: 8
-};
-
-const MOCK_TASKS = [
-  {
-    id: 1,
-    patientName: "John Doe",
-    roomNumber: "201",
-    taskType: "Medication",
-    priority: "High",
-    status: "Pending",
-    scheduledTime: new Date(),
-    notes: "Give antibiotics - 500mg",
-    assignedBy: "Dr. Smith"
-  },
-  {
-    id: 2,
-    patientName: "Mary Smith",
-    roomNumber: "105",
-    taskType: "Vital Check",
-    priority: "Normal",
-    status: "Completed",
-    scheduledTime: new Date(Date.now() - 3600000),
-    notes: "Regular BP and temperature check",
-    assignedBy: "Dr. Johnson"
-  },
-  {
-    id: 3,
-    patientName: "Robert Wilson",
-    roomNumber: "ICU-3",
-    taskType: "Special Care",
-    priority: "Urgent",
-    status: "In Progress",
-    scheduledTime: new Date(),
-    notes: "Monitor oxygen levels every 30 mins",
-    assignedBy: "Dr. Brown"
-  }
-];
-
-const MOCK_PATIENTS = [
-  {
-    id: 1,
-    name: "John Doe",
-    age: 45,
-    room: "201",
-    status: "Stable",
-    diagnosis: "Pneumonia",
-    admissionDate: new Date(Date.now() - 172800000)
-  },
-  {
-    id: 2,
-    name: "Sarah Williams",
-    age: 62,
-    room: "ICU-3",
-    status: "Critical",
-    diagnosis: "Post-Surgery Recovery",
-    admissionDate: new Date(Date.now() - 86400000)
-  }
-];
+import React from "react";
+import { User, ClipboardList, Clock, PlusCircle } from "lucide-react";
 
 const NurseDashboard = () => {
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [stats, setStats] = useState(MOCK_STATS);
-  const [tasks, setTasks] = useState(MOCK_TASKS);
-  const [patients, setPatients] = useState(MOCK_PATIENTS);
-  const [activeTab, setActiveTab] = useState(0);
+  // Sample data (replace later with API)
+  const tasks = [
+    { id: 1, task: "Administer Medication", patient: "John Doe", time: "09:00 AM", status: "Pending" },
+    { id: 2, task: "Check Vitals", patient: "Jane Smith", time: "10:30 AM", status: "Completed" },
+    { id: 3, task: "Assist Doctor", patient: "Robert Lee", time: "11:00 AM", status: "Pending" },
+  ];
 
-  useEffect(() => {
-    const loadDashboardData = async () => {
-      try {
-        setLoading(true);
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        setStats(MOCK_STATS);
-        setTasks(MOCK_TASKS);
-        setPatients(MOCK_PATIENTS);
-      } catch (err) {
-        setError('Failed to load dashboard data');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadDashboardData();
-  }, []);
-
-  const handleCompleteTask = async (taskId) => {
-    try {
-      const updatedTasks = tasks.map(task =>
-        task.id === taskId ? { ...task, status: 'Completed' } : task
-      );
-      setTasks(updatedTasks);
-    } catch (err) {
-      setError('Failed to update task');
-    }
-  };
-
-  const getPriorityColor = (priority) => {
-    switch (priority.toLowerCase()) {
-      case 'urgent': return 'error';
-      case 'high': return 'warning';
-      default: return 'info';
-    }
-  };
-
-  const getStatusColor = (status) => {
-    switch (status.toLowerCase()) {
-      case 'completed': return 'success';
-      case 'in progress': return 'info';
-      case 'critical': return 'error';
-      case 'stable': return 'success';
-      default: return 'warning';
-    }
-  };
-
-  if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
-        <CircularProgress />
-      </Box>
-    );
-  }
+  const patients = [
+    { id: 1, name: "John Doe", room: "101A", condition: "Stable" },
+    { id: 2, name: "Jane Smith", room: "102B", condition: "Critical" },
+    { id: 3, name: "Robert Lee", room: "103C", condition: "Recovering" },
+  ];
 
   return (
-    <Box sx={{ p: 3 }}>
-      {error && (
-        <Alert severity="error" sx={{ mb: 2 }}>
-          {error}
-        </Alert>
-      )};
+    <div className="p-6 bg-gray-100 min-h-screen">
+      <h1 className="text-3xl font-bold mb-6">Nurse Dashboard</h1>
 
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ bgcolor: '#e8f5e9' }}>
-            <CardContent>
-              <Typography variant="h4">{stats.totalPatients}</Typography>
-              <Typography color="textSecondary">Total Patients</Typography>
-              <People sx={{ fontSize: 40, color: '#2e7d32', mt: 2 }} />
-            </CardContent>
-          </Card>
-        </Grid>
+      {/* --- Summary Cards --- */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="bg-white rounded-2xl shadow p-6 flex items-center space-x-4">
+          <User className="text-blue-500 w-10 h-10" />
+          <div>
+            <p className="text-gray-500">Assigned Patients</p>
+            <h2 className="text-2xl font-bold">{patients.length}</h2>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl shadow p-6 flex items-center space-x-4">
+          <ClipboardList className="text-green-500 w-10 h-10" />
+          <div>
+            <p className="text-gray-500">Today’s Tasks</p>
+            <h2 className="text-2xl font-bold">{tasks.length}</h2>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl shadow p-6 flex items-center space-x-4">
+          <Clock className="text-yellow-500 w-10 h-10" />
+          <div>
+            <p className="text-gray-500">Current Shift</p>
+            <h2 className="text-2xl font-bold">Morning</h2>
+          </div>
+        </div>
+      </div>
 
-        <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ bgcolor: '#ffebee' }}>
-            <CardContent>
-              <Typography variant="h4">{stats.criticalPatients}</Typography>
-              <Typography color="textSecondary">Critical Patients</Typography>
-              <Warning sx={{ fontSize: 40, color: '#c62828', mt: 2 }} />
-            </CardContent>
-          </Card>
-        </Grid>
+      {/* --- Today’s Tasks --- */}
+      <div className="bg-white rounded-2xl shadow p-6 mb-8">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">Today’s Tasks</h2>
+          <button className="flex items-center bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+            <PlusCircle className="w-5 h-5 mr-2" />
+            Add Task
+          </button>
+        </div>
 
-        <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ bgcolor: '#e3f2fd' }}>
-            <CardContent>
-              <Typography variant="h4">{stats.pendingTasks}</Typography>
-              <Typography color="textSecondary">Pending Tasks</Typography>
-              <AccessTime sx={{ fontSize: 40, color: '#1976d2', mt: 2 }} />
-            </CardContent>
-          </Card>
-        </Grid>
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-gray-100 text-gray-600">
+              <th className="p-3 border-b">Task</th>
+              <th className="p-3 border-b">Patient</th>
+              <th className="p-3 border-b">Time</th>
+              <th className="p-3 border-b">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tasks.map((task) => (
+              <tr key={task.id} className="hover:bg-gray-50 transition">
+                <td className="p-3 border-b">{task.task}</td>
+                <td className="p-3 border-b">{task.patient}</td>
+                <td className="p-3 border-b">{task.time}</td>
+                <td className="p-3 border-b">
+                  <span
+                    className={`px-3 py-1 rounded-full text-sm font-medium 
+                      ${
+                        task.status === "Completed"
+                          ? "bg-green-100 text-green-600"
+                          : "bg-yellow-100 text-yellow-600"
+                      }`}
+                  >
+                    {task.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-        <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ bgcolor: '#f3e5f5' }}>
-            <CardContent>
-              <Typography variant="h4">{stats.medicationDue}</Typography>
-              <Typography color="textSecondary">Medication Due</Typography>
-              <MedicalServices sx={{ fontSize: 40, color: '#9c27b0', mt: 2 }} />
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      {/* --- Patient Assignments --- */}
+      <div className="bg-white rounded-2xl shadow p-6 mb-8">
+        <h2 className="text-xl font-semibold mb-4">Assigned Patients</h2>
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-gray-100 text-gray-600">
+              <th className="p-3 border-b">Name</th>
+              <th className="p-3 border-b">Room</th>
+              <th className="p-3 border-b">Condition</th>
+            </tr>
+          </thead>
+          <tbody>
+            {patients.map((patient) => (
+              <tr key={patient.id} className="hover:bg-gray-50 transition">
+                <td className="p-3 border-b">{patient.name}</td>
+                <td className="p-3 border-b">{patient.room}</td>
+                <td className="p-3 border-b">
+                  <span
+                    className={`px-3 py-1 rounded-full text-sm font-medium 
+                      ${
+                        patient.condition === "Stable"
+                          ? "bg-green-100 text-green-600"
+                          : patient.condition === "Critical"
+                          ? "bg-red-100 text-red-600"
+                          : "bg-yellow-100 text-yellow-600"
+                      }`}
+                  >
+                    {patient.condition}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
-        <Tabs value={activeTab} onChange={(e, newValue) => setActiveTab(newValue)}>
-          <Tab label="Tasks" />
-          <Tab label="Patients" />
-        </Tabs>
-      </Box>
-
-      {activeTab === 0 && (
-        <TableContainer component={Paper}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Patient</TableCell>
-                <TableCell>Room</TableCell>
-                <TableCell>Task Type</TableCell>
-                <TableCell>Priority</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell>Scheduled Time</TableCell>
-                <TableCell>Notes</TableCell>
-                <TableCell>Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {tasks.map((task) => (
-                <TableRow key={task.id}>
-                  <TableCell>{task.patientName}</TableCell>
-                  <TableCell>{task.roomNumber}</TableCell>
-                  <TableCell>{task.taskType}</TableCell>
-                  <TableCell>
-                    <Chip
-                      label={task.priority}
-                      color={getPriorityColor(task.priority)}
-                      size="small"
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Chip
-                      label={task.status}
-                      color={getStatusColor(task.status)}
-                      size="small"
-                    />
-                  </TableCell>
-                  <TableCell>
-                    {task.scheduledTime.toLocaleTimeString()}
-                  </TableCell>
-                  <TableCell>{task.notes}</TableCell>
-                  <TableCell>
-                    <Button
-                      variant="contained"
-                      size="small"
-                      disabled={task.status === 'Completed'}
-                      onClick={() => handleCompleteTask(task.id)}
-                    >
-                      Complete
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
-
-      {activeTab === 1 && (
-        <TableContainer component={Paper}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Patient Name</TableCell>
-                <TableCell>Age</TableCell>
-                <TableCell>Room</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell>Diagnosis</TableCell>
-                <TableCell>Admission Date</TableCell>
-                <TableCell>Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {patients.map((patient) => (
-                <TableRow key={patient.id}>
-                  <TableCell>{patient.name}</TableCell>
-                  <TableCell>{patient.age}</TableCell>
-                  <TableCell>{patient.room}</TableCell>
-                  <TableCell>
-                    <Chip
-                      label={patient.status}
-                      color={getStatusColor(patient.status)}
-                      size="small"
-                    />
-                  </TableCell>
-                  <TableCell>{patient.diagnosis}</TableCell>
-                  <TableCell>
-                    {patient.admissionDate.toLocaleDateString()}
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      variant="contained"
-                      size="small"
-                      onClick={() => navigate(`/patients/${patient.id}`)}
-                    >
-                      View Details
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
-    </Box>
+      {/* --- Quick Add Task Form --- */}
+      <div className="bg-white rounded-2xl shadow p-6">
+        <h2 className="text-xl font-semibold mb-4">Quick Add Task</h2>
+        <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            placeholder="Task Description"
+            className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+          />
+          <input
+            type="text"
+            placeholder="Patient Name"
+            className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+          />
+          <input
+            type="time"
+            className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+          />
+          <select className="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
+            <option>Status</option>
+            <option>Pending</option>
+            <option>Completed</option>
+          </select>
+          <button
+            type="submit"
+            className="md:col-span-2 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition"
+          >
+            Save Task
+          </button>
+        </form>
+      </div>
+    </div>
   );
 };
 
