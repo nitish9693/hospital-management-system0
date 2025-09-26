@@ -1,92 +1,183 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useState } from "react";
 
-const LabTestForm = ({ onFormSubmit, editingTest }) => {
-  const [formData, setFormData] = useState({
-    testName: "",
-    cost: "",
-    category: "",
-  });
-
-  useEffect(() => {
-    if (editingTest) {
-      setFormData(editingTest);
-    } else {
-      setFormData({ testName: "", cost: "", category: "" });
-    }
-  }, [editingTest]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+// function to add new test
+  const handleAddTest = (newTest) => {
+    setLabTests([...labTests, newTest]);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+export default function LabTestForm({ onAddTest }) {
+  const [formData, setFormData] = useState({
+    id: "",
+    patientName: "",
+    testName: "",
+    category: "",
+    doctor: "",
+    dateRequested: "",
+    dateCompleted: "",
+    status: "Pending",
+    result: "",
+  });
 
-    try {
-      if (editingTest) {
-        await axios.put(
-          `http://localhost:5000/api/labtests/${editingTest._id}`,
-          formData
-        );
-      } else {
-        await axios.post("http://localhost:5000/api/labtests", formData);
-      }
-      onFormSubmit();
-      setFormData({ testName: "", cost: "", category: "" });
-    } catch (error) {
-      console.error("Error saving lab test:", error);
+  // handle input change
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  // handle form submit
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.id || !formData.patientName || !formData.testName) {
+      alert("Please fill required fields (ID, Patient, Test)");
+      return;
     }
+    onAddTest(formData);
+    setFormData({
+      id: "",
+      patientName: "",
+      testName: "",
+      category: "",
+      doctor: "",
+      dateRequested: "",
+      dateCompleted: "",
+      status: "Pending",
+      result: "",
+    });
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-gray-100 p-4 rounded-lg shadow-md"
-    >
-      <h2 className="text-lg font-semibold mb-3">
-        {editingTest ? "Edit Lab Test" : "Add Lab Test"}
-      </h2>
+    <div className="p-6 bg-white rounded-lg shadow-lg">
+      <h2 className="text-2xl font-bold mb-4 text-center">Add New Lab Test</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Test ID */}
+        <div>
+          <label className="block text-sm font-medium">Test ID *</label>
+          <input
+            type="text"
+            name="id"
+            value={formData.id}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="LT001"
+            required
+          />
+        </div>
 
-      <input
-        type="text"
-        name="testName"
-        placeholder="Test Name"
-        value={formData.testName}
-        onChange={handleChange}
-        required
-        className="w-full p-2 mb-3 border rounded"
-      />
+        {/* Patient Name */}
+        <div>
+          <label className="block text-sm font-medium">Patient Name *</label>
+          <input
+            type="text"
+            name="patientName"
+            value={formData.patientName}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="Ravi Kumar"
+            required
+          />
+        </div>
 
-      <input
-        type="number"
-        name="cost"
-        placeholder="Cost"
-        value={formData.cost}
-        onChange={handleChange}
-        required
-        className="w-full p-2 mb-3 border rounded"
-      />
+        {/* Test Name */}
+        <div>
+          <label className="block text-sm font-medium">Test Name *</label>
+          <input
+            type="text"
+            name="testName"
+            value={formData.testName}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="Complete Blood Count (CBC)"
+            required
+          />
+        </div>
 
-      <input
-        type="text"
-        name="category"
-        placeholder="Category (e.g., Blood, Urine, Imaging)"
-        value={formData.category}
-        onChange={handleChange}
-        required
-        className="w-full p-2 mb-3 border rounded"
-      />
+        {/* Category */}
+        <div>
+          <label className="block text-sm font-medium">Category</label>
+          <input
+            type="text"
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="Hematology / Biochemistry"
+          />
+        </div>
 
-      <button
-        type="submit"
-        className="bg-green-500 text-white px-4 py-2 rounded"
-      >
-        {editingTest ? "Update" : "Add"}
-      </button>
-    </form>
+        {/* Doctor Name */}
+        <div>
+          <label className="block text-sm font-medium">Doctor</label>
+          <input
+            type="text"
+            name="doctor"
+            value={formData.doctor}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="Dr. Meera Sharma"
+          />
+        </div>
+
+        {/* Dates */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium">Date Requested</label>
+            <input
+              type="date"
+              name="dateRequested"
+              value={formData.dateRequested}
+              onChange={handleChange}
+              className="mt-1 w-full p-2 border rounded-md"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium">Date Completed</label>
+            <input
+              type="date"
+              name="dateCompleted"
+              value={formData.dateCompleted}
+              onChange={handleChange}
+              className="mt-1 w-full p-2 border rounded-md"
+            />
+          </div>
+        </div>
+
+        {/* Status */}
+        <div>
+          <label className="block text-sm font-medium">Status</label>
+          <select
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+          >
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        {/* Result */}
+        <div>
+          <label className="block text-sm font-medium">Result</label>
+          <input
+            type="text"
+            name="result"
+            value={formData.result}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border rounded-md"
+            placeholder="Normal / Abnormal / Negative"
+          />
+        </div>
+
+        {/* Submit */}
+        <div className="text-center">
+          <button
+            type="submit"
+            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+          >
+            Save Lab Test
+          </button>
+        </div>
+      </form>
+    </div>
   );
-};
-
-export default LabTestForm;
+}

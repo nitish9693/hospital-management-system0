@@ -9,7 +9,7 @@ const MedicalDashboard = () => {
     { id: 2, name: "Amoxicillin", stock: 8, expiry: "2025-10-01", status: "Low Stock" },
   ]);
 
-  // Function to add a new medicine
+  // // Function to add a new medicine
   const addMedicine = (newMed) => {
     setMedicines([...medicines, { id: Date.now(), ...newMed }]);
   };
