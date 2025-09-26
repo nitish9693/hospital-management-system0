@@ -73,7 +73,6 @@ const Navbar = () => {
       title: "Admin",
       parentTo: "/dashboard",
       links: [
-        { to: "/lab-dashboard", label: "Lab Dashboard" },
         { to: "/medical-dashboard", label: "Medical Dashboard" },
         { to: "/nurse-dashboard", label: "Nurse Dashboard" },
         { to: "/pharmacy-dashboard", label: "Pharmacy Dashboard" },
@@ -109,7 +108,6 @@ const Navbar = () => {
           {mobileOpen ? <FaTimes /> : <FaBars />}
         </button>
 
-        {/* Desktop Menu */}
         <nav ref={navRef} className="hidden md:block">
           <ul className="flex gap-7 items-center font-semibold text-sm">
             {menuList.map((menu) =>
@@ -137,7 +135,6 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        {/* Desktop User Section */}
         <div className="hidden md:block">
           {user ? (
             <div className="flex items-center gap-2">

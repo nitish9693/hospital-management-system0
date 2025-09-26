@@ -26,7 +26,7 @@ function LabDashboard() {
             <div className="w-full max-w-7xl">
                 {/* --- Header --- */}
                 <h1 className="text-4xl font-bold text-center text-gray-800 mb-12">
-                    Lab Dashboard
+                    Lab
                 </h1>
 
                 {/* --- Stats Cards --- */}
@@ -56,9 +56,6 @@ function LabDashboard() {
 
                 {/* --- Lab Test Form --- */}
                 <div className="bg-white rounded-2xl shadow p-8 mb-12">
-                    <h2 className="text-2xl font-semibold mb-6 text-gray-800 text-center">
-                        Add New Lab Test
-                    </h2>
                     <LabTestForm />
                 </div>
 
