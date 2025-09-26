@@ -32,6 +32,7 @@ const Navbar = () => {
     setUser(null);
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+    navigate("/login");
   };
 
   const Dropdown = ({ menuKey, title, links, parentTo }) => (
