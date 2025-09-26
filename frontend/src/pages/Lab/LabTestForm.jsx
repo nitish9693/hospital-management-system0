@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 
-// function to add new test
-  const handleAddTest = (newTest) => {
-    setLabTests([...labTests, newTest]);
-  };
-
-export default function LabTestForm({ onAddTest }) {
+  function LabTestForm ({ onAddTest }) {
   const [formData, setFormData] = useState({
     id: "",
     patientName: "",
@@ -168,7 +163,7 @@ export default function LabTestForm({ onAddTest }) {
           />
         </div>
 
-        {/* Submit */}
+        {/* submit button */}
         <div className="text-center">
           <button
             type="submit"
@@ -181,3 +176,4 @@ export default function LabTestForm({ onAddTest }) {
     </div>
   );
 }
+export default LabTestForm;

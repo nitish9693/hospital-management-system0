@@ -82,7 +82,7 @@ const labTestsData = [
   },
 ];
 
-export default function LabTest() {
+function LabTest() {
   return (
     <div className="p-6">
       <h2 className="text-2xl font-bold mb-6 text-center">Lab Tests</h2>
@@ -130,4 +130,5 @@ export default function LabTest() {
     </div>
   );
 }
+export default LabTest;
 

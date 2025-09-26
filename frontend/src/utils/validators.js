@@ -14,7 +14,7 @@ export const isValidPhone = (phone) => {
 
 // ✅ Password strength (min 6 characters)
 export const isValidPassword = (password) => {
-  return typeof password === 'string' && password.length >= 6;
+  return typeof password === 'string' && password.length >= 8;
 };
 
 // ✅ Name validation (only letters and spaces, min 2 chars)
