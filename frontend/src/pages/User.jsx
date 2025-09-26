@@ -1,22 +1,22 @@
-import { useState } from "react";
-import { FaUserShield, FaUserMd, FaHospital, FaCog } from "react-icons/fa";
+import { useState, useEffect } from "react";
+import { FaUserShield, FaUserMd, FaHospital, FaCog, FaPhone, FaHome } from "react-icons/fa";
 import axios from "axios";
 
-// Simulating logged in user (replace with your auth logic)
-const loggedInUser = {
-    role: "admin", // change to "doctor" to test doctor profile
-    name: "Dr. John Doe",
-    email: "johndoe@example.com",
-    hospital: "City Hospital",
-    specialization: "Cardiologist"
-};
-
 export default function UserProfile() {
-    const [user, setUser] = useState(loggedInUser);
+    const [user, setUser] = useState(null); // Logged-in user
     const [editMode, setEditMode] = useState(false);
-    const [formData, setFormData] = useState(user);
+    const [formData, setFormData] = useState({});
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
+
+    useEffect(() => {
+        const savedUser = localStorage.getItem("user");
+        if (savedUser) {
+            const parsedUser = JSON.parse(savedUser);
+            setUser(parsedUser);
+            setFormData(parsedUser);
+        }
+    }, []);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,14 +25,10 @@ export default function UserProfile() {
     const handleSave = async () => {
         setLoading(true);
         try {
-            // Replace with your API endpoint
-            const response = await axios.put(
-                "YOUR_API_ENDPOINT",
-                formData
-            );
-
+            const response = await axios.put("YOUR_API_ENDPOINT", formData);
             if (response.status === 200) {
                 setUser(formData);
+                localStorage.setItem("user", JSON.stringify(formData));
                 setMessage("Profile updated successfully!");
                 setEditMode(false);
             } else {
@@ -46,6 +42,8 @@ export default function UserProfile() {
         setTimeout(() => setMessage(""), 3000);
     };
 
+    if (!user) return <p>Loading...</p>;
+
     return (
         <div className="min-h-screen bg-gray-50 py-16 px-6 flex flex-col items-center">
             <div className="w-full max-w-3xl bg-white shadow-lg rounded-2xl p-8 border border-gray-100">
@@ -56,21 +54,26 @@ export default function UserProfile() {
                     ) : (
                         <FaUserMd className="text-rose-600 text-6xl mx-auto mb-4" />
                     )}
-                    <h2 className="text-3xl font-bold text-gray-800">
-                        {user.role === "admin" ? "Admin Profile" : "Doctor Profile"}
+
+                    {/* Updated: Name above email */}
+                    <h1 className="text-2xl font-semibold text-gray-800">{user.name}</h1>
+                    <p className="text-gray-600 mt-1">{user.email}</p>
+
+                    <h2 className="text-xl font-bold text-gray-800 mt-2">
+                        {user.role === "admin" ? "Admin Profile" : "User Profile"}
                     </h2>
-                    <p className="text-gray-600 mt-2">{user.email}</p>
                 </div>
 
                 {/* Profile Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {/* Name */}
                     <div className="p-4 border rounded-lg bg-gray-50 shadow-sm">
                         <h3 className="text-lg font-semibold text-gray-700">Name</h3>
                         {editMode ? (
                             <input
                                 type="text"
                                 name="name"
-                                value={formData.name}
+                                value={formData.name || ""}
                                 onChange={handleChange}
                                 className="w-full border p-2 rounded mt-1"
                             />
@@ -79,6 +82,43 @@ export default function UserProfile() {
                         )}
                     </div>
 
+                    {/* Contact */}
+                    <div className="p-4 border rounded-lg bg-gray-50 shadow-sm">
+                        <h3 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+                            <FaPhone /> Contact
+                        </h3>
+                        {editMode ? (
+                            <input
+                                type="text"
+                                name="contact"
+                                value={formData.contact || ""}
+                                onChange={handleChange}
+                                className="w-full border p-2 rounded mt-1"
+                            />
+                        ) : (
+                            <p className="text-gray-600">{user.contact}</p>
+                        )}
+                    </div>
+
+                    {/* Address */}
+                    <div className="p-4 border rounded-lg bg-gray-50 shadow-sm col-span-1 sm:col-span-2">
+                        <h3 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+                            <FaHome /> Address
+                        </h3>
+                        {editMode ? (
+                            <input
+                                type="text"
+                                name="address"
+                                value={formData.address || ""}
+                                onChange={handleChange}
+                                className="w-full border p-2 rounded mt-1"
+                            />
+                        ) : (
+                            <p className="text-gray-600">{user.address}</p>
+                        )}
+                    </div>
+
+                    {/* Doctor Fields */}
                     {user.role === "doctor" && (
                         <>
                             <div className="p-4 border rounded-lg bg-gray-50 shadow-sm">
@@ -89,7 +129,7 @@ export default function UserProfile() {
                                     <input
                                         type="text"
                                         name="hospital"
-                                        value={formData.hospital}
+                                        value={formData.hospital || ""}
                                         onChange={handleChange}
                                         className="w-full border p-2 rounded mt-1"
                                     />
@@ -98,14 +138,12 @@ export default function UserProfile() {
                                 )}
                             </div>
                             <div className="p-4 border rounded-lg bg-gray-50 shadow-sm">
-                                <h3 className="text-lg font-semibold text-gray-700">
-                                    Specialization
-                                </h3>
+                                <h3 className="text-lg font-semibold text-gray-700">Specialization</h3>
                                 {editMode ? (
                                     <input
                                         type="text"
                                         name="specialization"
-                                        value={formData.specialization}
+                                        value={formData.specialization || ""}
                                         onChange={handleChange}
                                         className="w-full border p-2 rounded mt-1"
                                     />
@@ -116,19 +154,32 @@ export default function UserProfile() {
                         </>
                     )}
 
+                    {/* Admin Controls */}
                     {user.role === "admin" && (
                         <div className="p-4 border rounded-lg bg-gray-50 shadow-sm col-span-2">
                             <h3 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
                                 <FaCog /> Admin Controls
                             </h3>
-                            <p className="text-gray-600">
-                                Manage doctors, patients, appointments, inventory, and hospital settings.
-                            </p>
+                            {editMode ? (
+                                <textarea
+                                    name="adminControls"
+                                    value={
+                                        formData.adminControls ||
+                                        "Manage doctors, patients, appointments, inventory, hospital settings."
+                                    }
+                                    onChange={handleChange}
+                                    className="w-full border p-2 rounded mt-1"
+                                />
+                            ) : (
+                                <p className="text-gray-600">
+                                    Manage doctors, patients, appointments, inventory, and hospital settings.
+                                </p>
+                            )}
                         </div>
                     )}
                 </div>
 
-                {/* Footer Button */}
+                {/* Footer Buttons */}
                 <div className="mt-10 text-center">
                     {editMode ? (
                         <button
