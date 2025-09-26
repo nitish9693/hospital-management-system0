@@ -46,59 +46,19 @@ const Home = () => {
     const [showMore, setShowMore] = useState(false);
 
     const features = [
-        {
-            icon: <FaUsers className="text-rose-600 text-4xl mb-4" />,
-            title: "Patient Management",
-            desc: "Easily manage patient records, admissions, and medical history."
-        },
-        {
-            icon: <FaUserMd className="text-rose-600 text-4xl mb-4" />,
-            title: "Doctor Management",
-            desc: "Schedule, manage, and track doctors and their specializations."
-        },
-        {
-            icon: <FaCalendarCheck className="text-rose-600 text-4xl mb-4" />,
-            title: "Appointments",
-            desc: "Book and manage appointments efficiently with real-time tracking."
-        },
-        {
-            icon: <FaFlask className="text-rose-600 text-4xl mb-4" />,
-            title: "Lab Management",
-            desc: "Track lab tests, requests, and patient results in one dashboard."
-        },
-        {
-            icon: <FaPills className="text-rose-600 text-4xl mb-4" />,
-            title: "Pharmacy",
-            desc: "Maintain pharmacy inventory, orders, and billing with ease."
-        }
+        { icon: <FaUsers className="text-rose-600 text-4xl mb-4" />, title: "Patient Management", desc: "Easily manage patient records, admissions, and medical history." },
+        { icon: <FaUserMd className="text-rose-600 text-4xl mb-4" />, title: "Doctor Management", desc: "Schedule, manage, and track doctors and their specializations." },
+        { icon: <FaCalendarCheck className="text-rose-600 text-4xl mb-4" />, title: "Appointments", desc: "Book and manage appointments efficiently with real-time tracking." },
+        { icon: <FaFlask className="text-rose-600 text-4xl mb-4" />, title: "Lab Management", desc: "Track lab tests, requests, and patient results in one dashboard." },
+        { icon: <FaPills className="text-rose-600 text-4xl mb-4" />, title: "Pharmacy", desc: "Maintain pharmacy inventory, orders, and billing with ease." }
     ];
 
     const moreFeatures = [
-        {
-            icon: <FaHospital className="text-rose-600 text-4xl mb-4" />,
-            title: "Ward Management",
-            desc: "Manage hospital wards, bed allocations, and occupancy."
-        },
-        {
-            icon: <FaStethoscope className="text-rose-600 text-4xl mb-4" />,
-            title: "Nursing Staff",
-            desc: "Organize and manage nursing staff and their schedules."
-        },
-        {
-            icon: <FaFileMedical className="text-rose-600 text-4xl mb-4" />,
-            title: "Medical Reports",
-            desc: "Generate and manage detailed patient medical reports with history."
-        },
-        {
-            icon: <FaFileInvoiceDollar className="text-rose-600 text-4xl mb-4" />,
-            title: "Billing & Payments",
-            desc: "Automated billing, invoices, and payment tracking for patients."
-        },
-        {
-            icon: <FaBoxes className="text-rose-600 text-4xl mb-4" />,
-            title: "Inventory Management",
-            desc: "Manage medicines, equipment, and other hospital stock efficiently."
-        }
+        { icon: <FaHospital className="text-rose-600 text-4xl mb-4" />, title: "Ward Management", desc: "Manage hospital wards, bed allocations, and occupancy." },
+        { icon: <FaStethoscope className="text-rose-600 text-4xl mb-4" />, title: "Nursing Staff", desc: "Organize and manage nursing staff and their schedules." },
+        { icon: <FaFileMedical className="text-rose-600 text-4xl mb-4" />, title: "Medical Reports", desc: "Generate and manage detailed patient medical reports with history." },
+        { icon: <FaFileInvoiceDollar className="text-rose-600 text-4xl mb-4" />, title: "Billing & Payments", desc: "Automated billing, invoices, and payment tracking for patients." },
+        { icon: <FaBoxes className="text-rose-600 text-4xl mb-4" />, title: "Inventory Management", desc: "Manage medicines, equipment, and other hospital stock efficiently." }
     ];
 
     const stats = [
@@ -110,25 +70,18 @@ const Home = () => {
 
     return (
         <>
-            <section className="py-20 bg-gray-50">
-                <div className="max-w-7xl mx-auto px-6">
+            <section className="py-20 bg-gray-50 min-h-screen flex flex-col items-center">
+                <div className="max-w-7xl w-full px-6">
                     <h2 className="text-4xl font-bold text-center mb-14 text-gray-800">
                         Key Features of Our Platform
                     </h2>
 
-                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
                         {[...features, ...(showMore ? moreFeatures : [])].map((feature, index) => (
-                            <div
-                                key={index}
-                                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100"
-                            >
-                                <div className="mb-4">{feature.icon}</div>
-                                <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                                    {feature.title}
-                                </h3>
-                                <p className="text-gray-600 text-sm leading-relaxed">
-                                    {feature.desc}
-                                </p>
+                            <div key={index} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100">
+                                <div className="mb-4 flex justify-center">{feature.icon}</div>
+                                <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">{feature.title}</h3>
+                                <p className="text-gray-600 text-sm leading-relaxed text-center">{feature.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -144,13 +97,11 @@ const Home = () => {
                 </div>
             </section>
 
-            <section className="bg-white py-16">
+            <section className="bg-white py-16 w-full">
                 <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center px-6">
                     {stats.map((stat, index) => (
                         <div key={index}>
-                            <h3 className="text-4xl font-extrabold text-rose-600">
-                                <AnimatedCounter target={stat.value} />
-                            </h3>
+                            <h3 className="text-4xl font-extrabold text-rose-600"><AnimatedCounter target={stat.value} /></h3>
                             <p className="text-gray-600 mt-2 text-sm">{stat.label}</p>
                         </div>
                     ))}

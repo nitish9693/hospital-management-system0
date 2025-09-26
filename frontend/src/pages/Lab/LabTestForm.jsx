@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 
 // function to add new test
-  const handleAddTest = (newTest) => {
-    setLabTests([...labTests, newTest]);
-  };
+const handleAddTest = (newTest) => {
+  setLabTests([...labTests, newTest]);
+};
 
 export default function LabTestForm({ onAddTest }) {
   const [formData, setFormData] = useState({

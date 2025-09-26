@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { FaPills, FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
 const loggedInUser = { role: "admin" };
-
 const dummyApi = "https://jsonplaceholder.typicode.com/posts";
 
 export default function Pharmacy() {
@@ -74,99 +74,113 @@ export default function Pharmacy() {
     };
 
     return (
-        <div className="max-w-6xl mx-auto p-4 md:p-6">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center text-gray-800">
-                Pharmacy
-            </h2>
-
-            <form
-                onSubmit={handleSubmit}
-                className="bg-white shadow-md rounded-lg p-4 md:p-6 mb-6"
-            >
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-                    <input
-                        type="text"
-                        placeholder="Medicine Name"
-                        className="border border-gray-300 rounded-lg p-2"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    />
-                    <input
-                        type="number"
-                        placeholder="Quantity"
-                        className="border border-gray-300 rounded-lg p-2"
-                        value={formData.quantity}
-                        onChange={(e) =>
-                            setFormData({ ...formData, quantity: e.target.value })
-                        }
-                    />
-                    <input
-                        type="date"
-                        className="border border-gray-300 rounded-lg p-2"
-                        value={formData.expiry}
-                        onChange={(e) =>
-                            setFormData({ ...formData, expiry: e.target.value })
-                        }
-                    />
-                    <input
-                        type="number"
-                        step="0.01"
-                        placeholder="Price (₹)"
-                        className="border border-gray-300 rounded-lg p-2"
-                        value={formData.price}
-                        onChange={(e) =>
-                            setFormData({ ...formData, price: e.target.value })
-                        }
-                    />
-                    <button
-                        type="submit"
-                        className="bg-blue-600 text-white rounded-lg px-4 py-2 hover:bg-blue-700 transition"
-                    >
-                        {editingId ? "Update" : "Add"} Medicine
-                    </button>
+        <div className="min-h-screen bg-gray-50 py-16 px-6 flex flex-col items-center">
+            <div className="w-full max-w-7xl">
+                {/* Header */}
+                <div className="text-center mb-14">
+                    <FaPills className="text-rose-600 text-6xl mx-auto mb-4" />
+                    <h2 className="text-4xl font-bold text-gray-800">Pharmacy Management</h2>
+                    <p className="text-gray-600 mt-2 text-lg">
+                        Manage your medicines, stock, and pricing with ease
+                    </p>
                 </div>
-            </form>
 
-            <div className="overflow-x-auto">
-                <table className="min-w-full bg-white shadow-md rounded-lg">
-                    <thead className="bg-green-600 text-white text-sm sm:text-base">
-                        <tr>
-                            <th className="py-2 px-3">ID</th>
-                            <th className="py-2 px-3">Name</th>
-                            <th className="py-2 px-3">Quantity</th>
-                            <th className="py-2 px-3">Expiry Date</th>
-                            <th className="py-2 px-3">Price (₹)</th>
-                            <th className="py-2 px-3">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody className="text-gray-700 text-sm sm:text-base">
-                        {medicines.map((medicine) => (
-                            <tr key={medicine.id} className="border-b hover:bg-gray-100">
-                                <td className="py-2 px-3">{medicine.id}</td>
-                                <td className="py-2 px-3">{medicine.name}</td>
-                                <td className="py-2 px-3">{medicine.quantity}</td>
-                                <td className="py-2 px-3">{medicine.expiry}</td>
-                                <td className="py-2 px-3">₹{medicine.price}</td>
-                                <td className="py-2 px-3 flex gap-2">
-                                    <button
-                                        className="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500 transition"
-                                        onClick={() => handleEdit(medicine)}
-                                    >
-                                        Edit
-                                    </button>
-                                    {loggedInUser.role === "admin" && (
-                                        <button
-                                            className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
-                                            onClick={() => handleDelete(medicine.id)}
-                                        >
-                                            Delete
-                                        </button>
-                                    )}
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                {/* --- Form Section --- */}
+                <div className="bg-white shadow-md rounded-2xl p-8 mb-12 border border-gray-100">
+                    <h3 className="text-2xl font-semibold text-gray-800 mb-6 text-center">
+                        {editingId ? "Update Medicine" : "Add New Medicine"}
+                    </h3>
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <input
+                            type="text"
+                            placeholder="Medicine Name"
+                            className="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-rose-500"
+                            value={formData.name}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        />
+                        <input
+                            type="number"
+                            placeholder="Quantity"
+                            className="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-rose-500"
+                            value={formData.quantity}
+                            onChange={(e) =>
+                                setFormData({ ...formData, quantity: e.target.value })
+                            }
+                        />
+                        <input
+                            type="date"
+                            className="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-rose-500"
+                            value={formData.expiry}
+                            onChange={(e) =>
+                                setFormData({ ...formData, expiry: e.target.value })
+                            }
+                        />
+                        <input
+                            type="number"
+                            step="0.01"
+                            placeholder="Price (₹)"
+                            className="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-rose-500"
+                            value={formData.price}
+                            onChange={(e) =>
+                                setFormData({ ...formData, price: e.target.value })
+                            }
+                        />
+                        <button
+                            type="submit"
+                            className="bg-rose-600 text-white rounded-lg px-4 py-3 hover:bg-rose-700 transition flex items-center justify-center gap-2"
+                        >
+                            <FaPlus /> {editingId ? "Update" : "Add"}
+                        </button>
+                    </form>
+                </div>
+
+                {/* --- Medicines Table --- */}
+                <div className="bg-white shadow-md rounded-2xl p-8 border border-gray-100">
+                    <h3 className="text-2xl font-semibold text-gray-800 mb-6 text-center">
+                        Medicines Inventory
+                    </h3>
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full text-sm md:text-base border border-gray-200 rounded-lg overflow-hidden">
+                            <thead className="bg-rose-600 text-white">
+                                <tr>
+                                    <th className="py-3 px-4">ID</th>
+                                    <th className="py-3 px-4">Name</th>
+                                    <th className="py-3 px-4">Quantity</th>
+                                    <th className="py-3 px-4">Expiry Date</th>
+                                    <th className="py-3 px-4">Price (₹)</th>
+                                    <th className="py-3 px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody className="text-gray-700">
+                                {medicines.map((medicine) => (
+                                    <tr key={medicine.id} className="border-b hover:bg-gray-50">
+                                        <td className="py-3 px-4">{medicine.id}</td>
+                                        <td className="py-3 px-4">{medicine.name}</td>
+                                        <td className="py-3 px-4">{medicine.quantity}</td>
+                                        <td className="py-3 px-4">{medicine.expiry}</td>
+                                        <td className="py-3 px-4">₹{medicine.price}</td>
+                                        <td className="py-3 px-4 flex gap-2 flex-wrap">
+                                            <button
+                                                className="bg-yellow-500 text-white px-3 py-1 rounded-lg flex items-center gap-1 hover:bg-yellow-600 transition"
+                                                onClick={() => handleEdit(medicine)}
+                                            >
+                                                <FaEdit /> Edit
+                                            </button>
+                                            {loggedInUser.role === "admin" && (
+                                                <button
+                                                    className="bg-red-500 text-white px-3 py-1 rounded-lg flex items-center gap-1 hover:bg-red-600 transition"
+                                                    onClick={() => handleDelete(medicine.id)}
+                                                >
+                                                    <FaTrash /> Delete
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     );

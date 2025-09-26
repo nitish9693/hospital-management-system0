@@ -46,12 +46,15 @@ import AppointmentForm from "./components/forms/AppointmentForm"
 import PatientForm from "./components/forms/PatientForm"
 import LabTest from "./pages/Lab/LabTest.jsx"
 import LabTestForm from "./pages/Lab/LabTestForm.jsx"
-import MedicalStoreForm from "./pages/MedicalStore/MedicalStoreForm.jsx"
-import MedicalStoreList from "./pages/MedicalStore/MedicalStoreList.jsx"
+import MedicalForm from "./pages/MedicalStore/MedicalStoreForm.jsx"
+import MedicalList from "./pages/MedicalStore/MedicalStoreList.jsx"
 import ReportList from "./pages/Reports/ReportList.jsx"
 import ReportView from "./pages/Reports/ReportView.jsx"
 
+
 import Staff from "./pages/Staff.jsx"
+import User from "./pages/User.jsx"
+import PrescriptionPage from "./pages/Prescription.jsx";
 
 function App() {
   return (
@@ -102,14 +105,18 @@ function App() {
           <Route path="/prescription-form" element={<PrescriptionForm />} />
 
           <Route path="/appointment-form" element={<AppointmentForm />} />
+          <Route path="/appointment-form/:id" element={<AppointmentForm />} />
           <Route path="/lab-tests" element={<LabTest />} />
           <Route path="/lab-test-form" element={<LabTestForm />} />
-          <Route path="/medical-store-form" element={<MedicalStoreForm />} />
-          <Route path="/medical-store-list" element={<MedicalStoreList />} />
+          <Route path="/medical-store-form" element={<MedicalForm />} />
+          <Route path="/medical-store-list" element={<MedicalList />} />
           <Route path="/reports" element={<ReportList />} />
           <Route path="/reports/:id" element={<ReportView />} />
 
           <Route path="/staff-management" element={<Staff />} />
+          <Route path="/prescription/:id" element={<PrescriptionPage />} />
+
+          <Route path="/user" element={<User />} />
 
           <Route path="*" element={<PageNotFound />} />
         </Route>

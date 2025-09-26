@@ -44,19 +44,19 @@ const ModuleCard = ({ icon: Icon, label, color, path }) => {
             <div className={`p-5 rounded-full text-white mb-4 bg-gradient-to-br ${color} flex items-center justify-center`}>
                 <Icon size={28} />
             </div>
-            <p className="text-lg font-semibold text-gray-800">{label}</p>
+            <p className="text-lg font-semibold text-gray-800 text-center">{label}</p>
         </div>
     );
 };
 
 const DataCard = ({ title, data }) => {
     return (
-        <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
-            <h3 className="text-lg font-semibold text-gray-700 mb-3">{title}</h3>
+        <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition w-full">
+            <h3 className="text-lg font-semibold text-gray-700 mb-3 text-center">{title}</h3>
             {data.length > 0 ? (
                 <ul className="space-y-2">
                     {data.map((item, idx) => (
-                        <li key={idx} className="text-gray-600">
+                        <li key={idx} className="text-gray-600 border-b pb-1 mb-1">
                             {Object.entries(item).map(([key, value], i) => (
                                 <span key={i} className="block">
                                     <span className="font-medium capitalize">{key}:</span> {value}
@@ -66,7 +66,7 @@ const DataCard = ({ title, data }) => {
                     ))}
                 </ul>
             ) : (
-                <p className="text-gray-400">No data available</p>
+                <p className="text-gray-400 text-center">No data available</p>
             )}
         </div>
     );
@@ -90,18 +90,23 @@ const Dashboard = () => {
     }, []);
 
     return (
-        <div className="p-8 min-h-screen bg-blue-50">
-            <h1 className="text-4xl font-bold text-gray-800 mb-10">Welcome to HMS Admin</h1>
+        <div className="min-h-screen p-12 bg-gray-50 flex flex-col items-center">
+            {/* Centered Header */}
+            <header className="mb-10 text-center">
+                <h1 className="text-4xl font-bold text-gray-800">Welcome to HMS Admin</h1>
+            </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {/* Centered Module Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl mb-12">
                 {modules.map((mod) => (
                     <ModuleCard key={mod.id} {...mod} />
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Centered Data Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-7xl">
                 {Object.keys(data).length === 0 ? (
-                    <p className="text-gray-600">Loading...</p>
+                    <p className="text-gray-600 col-span-full text-center">Loading...</p>
                 ) : (
                     Object.entries(data).map(([key, items]) => (
                         <DataCard key={key} title={key.replace("-", " ").toUpperCase()} data={items} />

@@ -1,18 +1,15 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const loggedInUser = { role: "admin", id: 1 };
-
 const formatDate = (date) => new Date(date).toISOString().split("T")[0];
-
 const dummyApi = "https://jsonplaceholder.typicode.com/posts";
 
 export default function AppointmentsPage() {
     const [appointments, setAppointments] = useState([]);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [formData, setFormData] = useState({ patient: "", doctor: "", date: "", notes: "" });
-    const [editingId, setEditingId] = useState(null);
     const [filter, setFilter] = useState("all");
+    const navigate = useNavigate();
 
     const today = formatDate(new Date());
     const tomorrow = formatDate(new Date(Date.now() + 86400000));
@@ -51,51 +48,15 @@ export default function AppointmentsPage() {
         return true;
     });
 
-    const openModal = (appointment = null) => {
-        if (appointment) {
-            setEditingId(appointment.id);
-            setFormData(appointment);
-        } else {
-            setEditingId(null);
-            setFormData({ patient: "", doctor: "", date: "", notes: "" });
-        }
-        setIsModalOpen(true);
-    };
-
-    const closeModal = () => setIsModalOpen(false);
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        if (!formData.patient || !formData.doctor || !formData.date) {
-            return alert("All fields required");
-        }
-
-        if (editingId) {
-            setAppointments(
-                appointments.map((a) => (a.id === editingId ? { ...a, ...formData } : a))
-            );
-
-        } else {
-            const newAppointment = { id: Date.now(), ...formData };
-            setAppointments([...appointments, newAppointment]);
-        }
-
-        closeModal();
-    };
-
-    const handleDelete = async (id) => {
-        if (loggedInUser.role !== "admin") {
-            return alert("Only admin can delete appointments");
-        }
+    const handleDelete = (id) => {
+        if (loggedInUser.role !== "admin") return alert("Only admin can delete appointments");
         setAppointments(appointments.filter((a) => a.id !== id));
-
     };
 
     return (
         <div className="max-w-6xl mx-auto p-6">
             <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
                 <h2 className="text-3xl font-bold text-gray-800">Appointments</h2>
-
                 <div className="flex gap-2">
                     <select
                         value={filter}
@@ -108,7 +69,7 @@ export default function AppointmentsPage() {
                         <option value="upcoming">Upcoming</option>
                     </select>
                     <button
-                        onClick={() => openModal()}
+                        onClick={() => navigate("/appointment-form")}
                         className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
                     >
                         + New Appointment
@@ -116,7 +77,6 @@ export default function AppointmentsPage() {
                 </div>
             </div>
 
-            {/* Appointment List */}
             <div className="overflow-x-auto shadow-md rounded-lg">
                 <table className="w-full bg-white">
                     <thead className="bg-blue-600 text-white">
@@ -141,7 +101,7 @@ export default function AppointmentsPage() {
                                     <td className="py-2 px-4 flex gap-2">
                                         <button
                                             className="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500"
-                                            onClick={() => openModal(a)}
+                                            onClick={() => navigate(`/appointment-form/${a.id}`)}
                                         >
                                             Edit
                                         </button>
@@ -166,61 +126,6 @@ export default function AppointmentsPage() {
                     </tbody>
                 </table>
             </div>
-
-            {/* Modal */}
-            {isModalOpen && (
-                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-                    <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
-                        <h3 className="text-xl font-bold mb-4">
-                            {editingId ? "Edit Appointment" : "New Appointment"}
-                        </h3>
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <input
-                                type="text"
-                                placeholder="Patient Name"
-                                className="w-full border p-2 rounded"
-                                value={formData.patient}
-                                onChange={(e) => setFormData({ ...formData, patient: e.target.value })}
-                            />
-                            <input
-                                type="text"
-                                placeholder="Doctor Name"
-                                className="w-full border p-2 rounded"
-                                value={formData.doctor}
-                                onChange={(e) => setFormData({ ...formData, doctor: e.target.value })}
-                            />
-                            <input
-                                type="date"
-                                className="w-full border p-2 rounded"
-                                value={formData.date}
-                                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                            />
-                            <textarea
-                                placeholder="Notes"
-                                className="w-full border p-2 rounded"
-                                value={formData.notes}
-                                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                            />
-                            <div className="flex justify-end gap-2">
-                                <button
-                                    type="button"
-                                    onClick={closeModal}
-                                    className="px-4 py-2 border rounded hover:bg-gray-100"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-                                >
-                                    {editingId ? "Update" : "Create"}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
         </div>
-
     );
 }

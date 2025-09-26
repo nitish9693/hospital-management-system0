@@ -46,7 +46,7 @@ function Register() {
       console.error("REGISTER ERROR:", error.response?.data || error.message);
       toast.error(
         error.response?.data?.message ||
-          "Something went wrong. Please try again."
+        "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -62,7 +62,6 @@ function Register() {
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Name */}
           <div>
             <label className="block text-gray-700 text-sm font-medium mb-1">
               Full Name
@@ -78,7 +77,6 @@ function Register() {
             />
           </div>
 
-          {/* Email */}
           <div>
             <label className="block text-gray-700 text-sm font-medium mb-1">
               Email
@@ -93,7 +91,6 @@ function Register() {
             />
           </div>
 
-          {/* Password */}
           <div>
             <label className="block text-gray-700 text-sm font-medium mb-1">
               Password
@@ -149,9 +146,8 @@ function Register() {
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${
-              loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
-            }`}
+            className={`w-full py-3 text-white font-semibold rounded-lg transition duration-200 ${loading ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
+              }`}
           >
             {loading ? "Registering..." : "Register"}
           </button>

@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function AppointmentForm() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+
     const [formData, setFormData] = useState({
         patientId: "",
         doctorId: "",
@@ -28,6 +32,26 @@ function AppointmentForm() {
         fetchData();
     }, []);
 
+    useEffect(() => {
+        const fetchAppointment = async () => {
+            if (id) {
+                try {
+                    const res = await axios.get(`http://localhost:5000/api/appointments/${id}`);
+                    setFormData({
+                        patientId: res.data.patientId,
+                        doctorId: res.data.doctorId,
+                        appointmentDate: res.data.appointmentDate,
+                        appointmentTime: res.data.appointmentTime,
+                        reason: res.data.reason,
+                    });
+                } catch (err) {
+                    console.error("Error fetching appointment", err);
+                }
+            }
+        };
+        fetchAppointment();
+    }, [id]);
+
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
@@ -35,26 +59,25 @@ function AppointmentForm() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post("http://localhost:5000/api/appointments", formData);
-            alert("Appointment scheduled successfully!");
-            console.log("Saved Appointment:", res.data);
-
-            setFormData({
-                patientId: "",
-                doctorId: "",
-                appointmentDate: "",
-                appointmentTime: "",
-                reason: "",
-            });
+            if (id) {
+                await axios.put(`http://localhost:5000/api/appointments/${id}`, formData);
+                alert("Appointment updated successfully!");
+            } else {
+                await axios.post("http://localhost:5000/api/appointments", formData);
+                alert("Appointment scheduled successfully!");
+            }
+            navigate("/appointment");
         } catch (error) {
             console.error("Error saving appointment:", error);
-            alert("Failed to schedule appointment!");
+            alert("Failed to save appointment!");
         }
     };
 
     return (
         <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-md">
-            <h2 className="text-2xl font-semibold mb-6">Schedule Appointment</h2>
+            <h2 className="text-2xl font-semibold mb-6">
+                {id ? "Edit Appointment" : "Schedule Appointment"}
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <select
@@ -66,9 +89,7 @@ function AppointmentForm() {
                     >
                         <option value="">Select Patient</option>
                         {patients.map((p) => (
-                            <option key={p._id} value={p._id}>
-                                {p.name}
-                            </option>
+                            <option key={p._id} value={p._id}>{p.name}</option>
                         ))}
                     </select>
 
@@ -81,9 +102,7 @@ function AppointmentForm() {
                     >
                         <option value="">Select Doctor</option>
                         {doctors.map((d) => (
-                            <option key={d._id} value={d._id}>
-                                {d.name}
-                            </option>
+                            <option key={d._id} value={d._id}>{d.name}</option>
                         ))}
                     </select>
 
@@ -118,7 +137,7 @@ function AppointmentForm() {
                     type="submit"
                     className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition"
                 >
-                    Schedule Appointment
+                    {id ? "Update Appointment" : "Schedule Appointment"}
                 </button>
             </form>
         </div>
