@@ -24,8 +24,9 @@ function Login() {
                 : "http://localhost:5000/api/auth/login";
 
             const res = await axios.post(apiUrl, { email, password });
+            console.log("LOGIN RESPONSE:", res.data);
 
-            if (res.data.success) {
+            if (res.data.user && res.data.token) {
                 toast.success(res.data.message);
 
                 localStorage.setItem("token", res.data.token);
@@ -43,7 +44,8 @@ function Login() {
                 } else {
                     navigate("/");
                 }
-            } else {
+            } 
+            else {
                 toast.error(res.data.message || "Login failed");
             }
         } catch (error) {
