@@ -24,7 +24,6 @@ import ReceptionistDashboard from "./pages/dashboard/ReceptionistDashboard";
 
 import DoctorList from "./pages/Doctor/DoctorList";
 import DoctorProfile from "./pages/Doctor/DoctorProfile";
-import DoctorSpecializations from "./pages/Doctor/DoctorProfile"
 
 import PatientList from "./pages/Patient/PatientList";
 import PatientProfile from "./pages/Patient/PatientProfile.jsx";
@@ -46,8 +45,6 @@ import AppointmentForm from "./components/forms/AppointmentForm"
 import PatientForm from "./components/forms/PatientForm"
 import LabTest from "./pages/Lab/LabTest.jsx"
 import LabTestForm from "./pages/Lab/LabTestForm.jsx"
-import MedicalForm from "./pages/MedicalStore/MedicalStoreForm.jsx"
-import MedicalList from "./pages/MedicalStore/MedicalStoreList.jsx"
 import ReportList from "./pages/Reports/ReportList.jsx"
 import ReportView from "./pages/Reports/ReportView.jsx"
 
@@ -80,7 +77,6 @@ function App() {
 
           <Route path="/doctor-list" element={<DoctorList />} />
           <Route path="/doctor/:id" element={<DoctorProfile />} />
-          <Route path="/doctor-specializations" element={<DoctorSpecializations />} />
 
 
 
@@ -108,8 +104,6 @@ function App() {
           <Route path="/appointment-form/:id" element={<AppointmentForm />} />
           <Route path="/lab-tests" element={<LabTest />} />
           <Route path="/lab-test-form" element={<LabTestForm />} />
-          <Route path="/medical-store-form" element={<MedicalForm />} />
-          <Route path="/medical-store-list" element={<MedicalList />} />
           <Route path="/reports" element={<ReportList />} />
           <Route path="/reports/:id" element={<ReportView />} />
 
