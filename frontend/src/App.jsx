@@ -30,9 +30,9 @@ import PatientProfile from "./pages/Patient/PatientProfile.jsx";
 
 import PrescriptionForm from "./components/forms/PrescriptionForm.jsx"
 
-import Appointments from "./pages/Appointmant/AppointmentList";
+import Appointments from "./pages/Appointment/AppointmentList.jsx";
 
-import Inventory from "./pages/Pharmacy/Inventry"
+import Inventry from "./pages/Pharmacy/Inventry"
 import BillingList from "./pages/Billing/BillingList.jsx"
 import BillForm from "./pages/Billing/BillForm.jsx"
 import Orders from "./pages/Pharmacy/Order";
@@ -73,12 +73,10 @@ function App() {
           <Route path="/medical-dashboard" element={<MedicalStoreDashboard />} />
           <Route path="/nurse-dashboard" element={<NurseDashboard />} />
           <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
-          <Route path="/receptionist-dashboard" element={<ReceptionistDashboard />} />  {/* ✅ FIXED */}
+          <Route path="/receptionist-dashboard" element={<ReceptionistDashboard />} />
 
           <Route path="/doctor-list" element={<DoctorList />} />
           <Route path="/doctor/:id" element={<DoctorProfile />} />
-
-
 
           <Route path="/patient-list" element={<PatientList />} />
           <Route path="/patient-form" element={<PatientForm />} />
@@ -89,7 +87,7 @@ function App() {
           <Route path="/forgot-password" element={<ForgetPassword />} />
           <Route path="/login" element={<Login />} />
 
-          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/inventory" element={<Inventry />} />
           <Route path="/billing" element={<Billing />} />
           <Route path="/billing-list" element={<BillingList />} />
           <Route path="/bill-form" element={<BillForm />} />
@@ -99,9 +97,9 @@ function App() {
           <Route path="/nurse-form" element={<NurseForm />} />
           <Route path="/patient-form" element={<PatientForm />} />
           <Route path="/prescription-form" element={<PrescriptionForm />} />
-
           <Route path="/appointment-form" element={<AppointmentForm />} />
           <Route path="/appointment-form/:id" element={<AppointmentForm />} />
+
           <Route path="/lab-tests" element={<LabTest />} />
           <Route path="/lab-test-form" element={<LabTestForm />} />
           <Route path="/reports" element={<ReportList />} />
